@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI4Industry 2026 — Offline RAG Assistant (≤7B)</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #111b2e;
+      --panel-2: #16233b;
+      --border: #253657;
+      --text: #e6eefb;
+      --muted: #93a7c8;
+      --accent: #3b82f6;
+      --accent-2: #2563eb;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text);
+      line-height: 1.5; min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(90deg, #0d1d3a, #112a52);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .badge-logo {
+      background: #f59e0b; color: #0b1220; font-weight: 800; padding: 6px 10px;
+      border-radius: 8px; font-size: 14px; letter-spacing: 0.5px;
+    }
+    .brand h1 { margin: 0; font-size: 18px; }
+    .brand small { color: var(--muted); font-size: 12px; display: block; }
+    .status-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; }
+    .pill {
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--muted); display: inline-flex; align-items: center; gap: 6px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+    .dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .dot.warn { background: var(--amber); }
+    .dot.err { background: var(--red); }
+
+    .container { max-width: 1440px; margin: 0 auto; padding: 16px 20px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px;
+    }
+    .tab-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+    .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 12px 0; font-size: 15px; display: flex; align-items: center;
+      justify-content: space-between; color: #dbeafe;
+    }
+
+    textarea, input[type="text"], select {
+      width: 100%; background: #0a101d; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-family: inherit; font-size: 14px;
+    }
+    textarea:focus, input:focus, select:focus { outline: none; border-color: var(--accent); }
+    textarea.raw-input { min-height: 185px; resize: vertical; font-size: 14px; }
+
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px;
+    }
+    .controls label { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .controls select { width: auto; padding: 6px 10px; font-size: 13px; }
+
+    .btn {
+      padding: 10px 18px; border-radius: 8px; border: none; font-weight: 700;
+      cursor: pointer; font-size: 14px; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { background: var(--accent-2); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-ghost { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); font-weight: 600; font-size: 13px; padding: 8px 12px; }
+
+    .timer-box {
+      font-family: var(--mono); font-size: 18px; font-weight: 800; padding: 4px 12px;
+      border-radius: 8px; background: #0a101d; border: 1px solid var(--border); color: var(--green);
+    }
+    .timer-box.warn { color: var(--amber); border-color: var(--amber); }
+    .timer-box.danger { color: var(--red); border-color: var(--red); }
+
+    .parsed-preview {
+      margin-top: 12px; padding: 10px 12px; background: #0c1526; border: 1px dashed var(--border);
+      border-radius: 8px; font-size: 13px;
+    }
+    .tag {
+      display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
+      background: #1e3a5f; color: #93c5fd; margin-right: 6px;
+    }
+    .tag.calc { background: #422006; color: #fcd34d; }
+    .tag.multi { background: #3b0764; color: #e9d5ff; }
+    .tag.tf { background: #064e3b; color: #6ee7b7; }
+
+    .answer-hero {
+      background: linear-gradient(135deg, #064e3b, #0f2942);
+      border: 2px solid var(--green); border-radius: 12px; padding: 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      margin-bottom: 14px;
+    }
+    .answer-hero.warn-hero {
+      background: linear-gradient(135deg, #451a03, #1e293b);
+      border-color: var(--amber);
+    }
+    .answer-letters {
+      font-size: 46px; font-weight: 900; color: #34d399; letter-spacing: 2px;
+      line-height: 1; min-width: 90px; text-align: center;
+    }
+    .answer-hero.warn-hero .answer-letters { color: #fbbf24; font-size: 28px; }
+    .answer-meta { flex: 1; }
+    .answer-meta .title { font-size: 12px; text-transform: uppercase; color: #a7f3d0; letter-spacing: 0.8px; }
+    .answer-meta .text { font-size: 16px; font-weight: 700; margin-top: 4px; color: white; }
+    .answer-meta .sub { font-size: 12px; color: #cbd5e1; margin-top: 6px; }
+
+    .opt-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    .opt-table th, .opt-table td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+    .opt-table th { background: var(--panel-2); color: var(--muted); }
+    .ok-cell { color: var(--green); font-weight: 700; }
+    .no-cell { color: var(--red); font-weight: 700; }
+
+    pre.code-box {
+      background: #070c16; border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 12px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px;
+      color: #a5f3fc; margin: 6px 0;
+    }
+    .chunk-item {
+      background: #0c1526; border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 12px; margin-bottom: 8px; font-size: 13px;
+    }
+    .chunk-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      color: #93c5fd; font-weight: 600; font-size: 12px; margin-bottom: 6px;
+    }
+    .chunk-body { white-space: pre-wrap; color: #cbd5e1; font-size: 12.5px; max-height: 170px; overflow-y: auto; }
+
+    .samples-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .sample-chip {
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+      padding: 4px 10px; border-radius: 6px; font-size: 12px; cursor: pointer;
+    }
+    .sample-chip:hover { border-color: var(--accent); color: #93c5fd; }
+    .hidden { display: none; }
+    .spinner {
+      display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="badge-logo">HIBISCUS</div>
+      <div>
+        <h1>Hibiscus Company — Offline RAG + LLM ≤ 7B</h1>
+        <small>Giáo trình Mạng truyền thông công nghiệp (Hoàng Minh Sơn, 2006 — 271 trang)</small>
+      </div>
+    </div>
+    <div class="status-bar" id="statusBar">
+      <span class="pill"><span class="dot" id="dotKb"></span><span id="txtKb">Đang tải KB...</span></span>
+      <span class="pill"><span class="dot" id="dotDense"></span><span id="txtDense">Dense/Rerank...</span></span>
+      <span class="pill"><span class="dot" id="dotLlm"></span><span id="txtLlm">vLLM...</span></span>
+      <span class="pill"><span class="dot ok"></span>100% Offline</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('solve')">⚡ Thi đấu giải câu hỏi (90s)</button>
+      <button class="tab-btn" onclick="switchTab('search')">🔍 Tra cứu nhanh giáo trình</button>
+    </div>
+
+    <!-- TAB 1: SOLVE -->
+    <div id="tab-solve" class="grid">
+      <div>
+        <div class="card">
+          <h2>
+            <span>Nhập / Dán câu hỏi trắc nghiệm</span>
+            <span class="timer-box" id="timerBox">90.0s</span>
+          </h2>
+          <textarea id="rawInput" class="raw-input" placeholder="Dán nguyên khối câu hỏi vào đây (VD: Câu 4. (Chọn 1 đáp án) Một tuyến cáp ...&#10;A. ...&#10;B. ...&#10;C. ...&#10;D. ...)&#10;&#10;Mẹo: Nhấn Ctrl+Enter để giải ngay!"></textarea>
+
+          <div class="controls">
+            <label>Loại câu hỏi:
+              <select id="qType">
+                <option value="auto">Tự nhận diện</option>
+                <option value="single">Chọn 1 đáp án</option>
+                <option value="multi">Chọn nhiều đáp án</option>
+                <option value="true_false">Đúng / Sai</option>
+              </select>
+            </label>
+            <label>Tính toán Python:
+              <select id="calcMode">
+                <option value="auto">Tự động</option>
+                <option value="on">Luôn bật</option>
+                <option value="off">Tắt</option>
+              </select>
+            </label>
+            <button class="btn btn-primary" id="solveBtn" onclick="solveQuestion()">
+              ▶ Giải ngay (Ctrl+Enter)
+            </button>
+            <button class="btn btn-ghost" onclick="clearInput()">Xóa</button>
+          </div>
+
+          <div id="parsedPreview" class="parsed-preview hidden"></div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>Bộ 10 câu hỏi mẫu (kiểm thử nhanh)</span>
+            <small style="color:var(--muted); font-weight:400;">Click để nạp vào ô nhập</small>
+          </h2>
+          <div id="samplesGrid" class="samples-grid">Đang tải...</div>
+        </div>
+      </div>
+
+      <div>
+        <div id="resultPlaceholder" class="card" style="text-align:center; padding: 48px 20px; color: var(--muted);">
+          <div style="font-size: 36px; margin-bottom: 8px;">🎯</div>
+          <div>Dán câu hỏi bên trái và bấm <b>Giải ngay</b> (hoặc <b>Ctrl+Enter</b>).</div>
+          <div style="font-size: 12px; margin-top: 6px;">Hệ thống tự phân loại dạng câu hỏi, truy xuất Hybrid RAG + Reranker, chạy Python Calculator nếu có công thức, và đối chiếu trang sách.</div>
+        </div>
+
+        <div id="resultArea" class="hidden">
+          <div id="answerHero" class="answer-hero">
+            <div class="answer-letters" id="ansLetters">-</div>
+            <div class="answer-meta">
+              <div class="title" id="ansTypeLabel">ĐÁP ÁN ĐỀ XUẤT</div>
+              <div class="text" id="ansText"></div>
+              <div class="sub" id="ansSub"></div>
+            </div>
+          </div>
+
+          <div id="calcCard" class="card hidden">
+            <h2>🧮 Kết quả tính toán Python Sandbox (Offline)</h2>
+            <pre class="code-box" id="calcCode"></pre>
+            <pre class="code-box" id="calcOut" style="color:#86efac;"></pre>
+          </div>
+
+          <div id="multiCard" class="card hidden">
+            <h2>✅ Kiểm chứng độc lập từng phương án</h2>
+            <table class="opt-table">
+              <thead><tr><th style="width:60px;">Phương án</th><th style="width:90px;">Kết luận</th><th>Căn cứ từ giáo trình</th></tr></thead>
+              <tbody id="multiTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h2>💡 Giải thích & Trích dẫn</h2>
+            <div id="reasoningText" style="white-space:pre-wrap; font-size:14px;"></div>
+            <div id="citationsBox" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="card">
+            <h2>📚 Bằng chứng truy xuất từ Giáo trình (<span id="chunkCount">0</span> đoạn)</h2>
+            <div id="chunksList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: SEARCH -->
+    <div id="tab-search" class="hidden">
+      <div class="card">
+        <h2>Tra cứu trực tiếp Hybrid RAG (BM25 + BGE-M3 + Reranker)</h2>
+        <div style="display:flex; gap:10px;">
+          <input type="text" id="searchQuery" placeholder="Nhập từ khóa kỹ thuật (VD: 10BASE-T, khoảng cách Hamming, hệ số điện môi cáp Polyethylen, PROFIBUS)..." onkeydown="if(event.key==='Enter') runSearch()" />
+          <button class="btn btn-primary" onclick="runSearch()">Tìm kiếm</button>
+        </div>
+      </div>
+      <div id="searchResults"></div>
+    </div>
+  </div>
+
+  <script>
+    let timerInterval = null;
+    let timerStart = null;
+    let samplesCache = [];
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach((b, i) => {
+        b.classList.toggle('active', (tab === 'solve' && i === 0) || (tab === 'search' && i === 1));
+      });
+      document.getElementById('tab-solve').classList.toggle('hidden', tab !== 'solve');
+      document.getElementById('tab-search').classList.toggle('hidden', tab !== 'search');
+    }
+
+    function startTimer() {
+      stopTimer();
+      timerStart = performance.now();
+      const box = document.getElementById('timerBox');
+      box.className = 'timer-box';
+      timerInterval = setInterval(() => {
+        const elapsed = (performance.now() - timerStart) / 1000;
+        const left = Math.max(0, 90 - elapsed);
+        box.textContent = left.toFixed(1) + 's';
+        if (left <= 15) box.className = 'timer-box danger';
+        else if (left <= 30) box.className = 'timer-box warn';
+      }, 100);
+    }
+
+    function stopTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    }
+
+    async function loadHealth() {
+      try {
+        const res = await fetch('/api/health');
+        const d = await res.json();
+        document.getElementById('dotKb').className = 'dot ' + (d.chunks_loaded > 0 ? 'ok' : 'err');
+        document.getElementById('txtKb').textContent = `KB: ${d.chunks_loaded} chunks`;
+
+        const denseInfo = (d.dense_ready ? 'BGE-M3' : 'BM25-only') + (d.reranker_ready ? ' + Rerank' : '');
+        document.getElementById('dotDense').className = 'dot ' + (d.dense_ready ? 'ok' : 'warn');
+        document.getElementById('txtDense').textContent = `${denseInfo} (${d.device})`;
+
+        const llmOk = d.llm && d.llm.connected;
+        document.getElementById('dotLlm').className = 'dot ' + (llmOk ? 'ok' : 'warn');
+        document.getElementById('txtLlm').textContent = llmOk ? `vLLM: ${d.llm_model}` : `vLLM chưa kết nối`;
+      } catch (e) {
+        document.getElementById('dotKb').className = 'dot err';
+      }
+    }
+
+    async function loadSamples() {
+      try {
+        const res = await fetch('/api/samples');
+        const d = await res.json();
+        samplesCache = d.samples || [];
+        const grid = document.getElementById('samplesGrid');
+        if (!samplesCache.length) { grid.textContent = 'Không có file câu hỏi mẫu.'; return; }
+        grid.innerHTML = '';
+        samplesCache.forEach(s => {
+          const btn = document.createElement('button');
+          btn.className = 'sample-chip';
+          btn.textContent = `Câu ${s.id}`;
+          btn.onclick = () => {
+            document.getElementById('rawInput').value = s.raw_text;
+            document.getElementById('qType').value = 'auto';
+            document.getElementById('calcMode').value = 'auto';
+            previewParse();
+          };
+          grid.appendChild(btn);
+        });
+      } catch (e) {}
+    }
+
+    let parseTimer = null;
+    async function previewParse() {
+      const raw = document.getElementById('rawInput').value.trim();
+      const box = document.getElementById('parsedPreview');
+      if (!raw) { box.classList.add('hidden'); return; }
+      try {
+        const res = await fetch('/api/parse', {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ raw_text: raw, question_type: document.getElementById('qType').value })
+        });
+        const d = await res.json();
+        const typeBadge = d.question_type === 'multi'
+          ? '<span class="tag multi">Chọn nhiều đáp án</span>'
+          : d.question_type === 'true_false'
+            ? '<span class="tag tf">Đúng / Sai</span>'
+            : '<span class="tag">Chọn 1 đáp án</span>';
+        const calcBadge = d.needs_calculation ? '<span class="tag calc">🧮 Có tính toán (Python)</span>' : '';
+        const optKeys = Object.keys(d.options || {}).join(', ') || 'Chưa tách được';
+        box.innerHTML = `${typeBadge}${calcBadge}<span style="color:var(--muted);">Phương án: <b>${optKeys}</b></span>`;
+        box.classList.remove('hidden');
+      } catch (e) {}
+    }
+
+    document.getElementById('rawInput').addEventListener('input', () => {
+      clearTimeout(parseTimer);
+      parseTimer = setTimeout(previewParse, 250);
+    });
+    document.getElementById('rawInput').addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        solveQuestion();
+      }
+    });
+
+    function clearInput() {
+      document.getElementById('rawInput').value = '';
+      document.getElementById('parsedPreview').classList.add('hidden');
+      stopTimer();
+      document.getElementById('timerBox').textContent = '90.0s';
+      document.getElementById('timerBox').className = 'timer-box';
+    }
+
+    async function solveQuestion() {
+      const raw = document.getElementById('rawInput').value.trim();
+      if (!raw) return;
+      const btn = document.getElementById('solveBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Đang truy xuất & suy luận...';
+      startTimer();
+
+      const calcMode = document.getElementById('calcMode').value;
+      const force_calculator = calcMode === 'on' ? true : (calcMode === 'off' ? false : null);
+
+      try {
+        const res = await fetch('/api/solve', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            raw_text: raw,
+            question_type: document.getElementById('qType').value,
+            force_calculator
+          })
+        });
+        const d = await res.json();
+        renderResult(d);
+      } catch (e) {
+        alert('Lỗi gọi server: ' + e);
+      } finally {
+        stopTimer();
+        btn.disabled = false;
+        btn.innerHTML = '▶ Giải ngay (Ctrl+Enter)';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function renderResult(d) {
+      document.getElementById('resultPlaceholder').classList.add('hidden');
+      document.getElementById('resultArea').classList.remove('hidden');
+
+      const hero = document.getElementById('answerHero');
+      const hasAns = d.answers && d.answers.length > 0;
+      hero.className = 'answer-hero' + (hasAns ? '' : ' warn-hero');
+      document.getElementById('ansLetters').textContent = hasAns ? d.answers.join(', ') : 'N/A';
+
+      const typeMap = { single: 'CHỌN 1 ĐÁP ÁN', multi: 'CHỌN NHIỀU ĐÁP ÁN', true_false: 'ĐÚNG / SAI' };
+      document.getElementById('ansTypeLabel').textContent =
+        `ĐÁP ÁN ĐỀ XUẤT • ${typeMap[d.question_type] || d.question_type}` + (d.used_calculator ? ' • 🧮 PYTHON CALC' : '');
+      document.getElementById('ansText').textContent = d.answer_text || '';
+      document.getElementById('ansSub').textContent =
+        `Thời gian xử lý: ${(d.latency_ms / 1000).toFixed(2)}s • Model: ${d.model || ''}` + (d.warning ? ` • ⚠️ ${d.warning}` : '');
+
+      // Calculator card
+      const calcCard = document.getElementById('calcCard');
+      if (d.calc_code || d.calc_output) {
+        calcCard.classList.remove('hidden');
+        document.getElementById('calcCode').textContent = d.calc_code || '# none';
+        document.getElementById('calcOut').textContent = d.calc_output || '';
+      } else {
+        calcCard.classList.add('hidden');
+      }
+
+      // Multi-choice verification table
+      const multiCard = document.getElementById('multiCard');
+      const checks = d.option_checks || {};
+      const keys = Object.keys(checks).sort();
+      if (keys.length > 0) {
+        multiCard.classList.remove('hidden');
+        document.getElementById('multiTableBody').innerHTML = keys.map(k => {
+          const item = checks[k] || {};
+          const ok = item.correct === true;
+          return `<tr><td><b>${escapeHtml(k)}</b></td><td class="${ok ? 'ok-cell' : 'no-cell'}">${ok ? '✓ ĐÚNG' : '✗ SAI'}</td><td>${escapeHtml(item.reason || '')}</td></tr>`;
+        }).join('');
+      } else {
+        multiCard.classList.add('hidden');
+      }
+
+      // Reasoning & Citations
+      document.getElementById('reasoningText').textContent = d.reasoning || '';
+      const cits = d.citations || [];
+      document.getElementById('citationsBox').innerHTML = cits.map(c => `<span class="tag">📖 ${escapeHtml(c)}</span>`).join('');
+
+      // Retrieved chunks
+      const chunks = d.retrieved_chunks || [];
+      document.getElementById('chunkCount').textContent = chunks.length;
+      document.getElementById('chunksList').innerHTML = chunks.map((c, idx) => `
+        <div class="chunk-item">
+          <div class="chunk-head">
+            <span>#${idx + 1} • ${escapeHtml(c.chapter)} ${c.section ? '› ' + escapeHtml(c.section) : ''}</span>
+            <span>Trang sách ${escapeHtml(c.book_page)} (PDF ${c.pdf_page}) • score=${c.score}</span>
+          </div>
+          <div class="chunk-body">${escapeHtml(c.text)}</div>
+        </div>
+      `).join('');
+    }
+
+    async function runSearch() {
+      const q = document.getElementById('searchQuery').value.trim();
+      if (!q) return;
+      const box = document.getElementById('searchResults');
+      box.innerHTML = '<div class="card">Đang tìm kiếm...</div>';
+      const res = await fetch('/api/search', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ query: q, top_k: 10 })
+      });
+      const d = await res.json();
+      box.innerHTML = (d.results || []).map((c, idx) => `
+        <div class="chunk-item">
+          <div class="chunk-head">
+            <span>#${idx + 1} • ${escapeHtml(c.chapter)} ${c.section ? '› ' + escapeHtml(c.section) : ''}</span>
+            <span>Trang sách ${escapeHtml(c.book_page)} (PDF ${c.pdf_page}) • score=${c.score}</span>
+          </div>
+          <div class="chunk-body" style="max-height:240px;">${escapeHtml(c.text)}</div>
+        </div>
+      `).join('') || '<div class="card">Không tìm thấy kết quả.</div>';
+    }
+
+    loadHealth();
+    loadSamples();
+    setInterval(loadHealth, 15000);
+  </script>
+</body>
+</html>

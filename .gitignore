@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw_pages/
+data/cropped_pages/
+data/ocr_pages/
+data/index/embeddings.npy
+data/Data-AI4I-Hackathon.pdf
+data/cropped_pages/
+data/ocr_pages/
+cropped_pages.zip
+*.log
+.env
