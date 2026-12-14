@@ -1,30 +1,31 @@
 """
-Hybrid Offline Retriever:
+v2 Hybrid Offline Retriever with Parent-Child Context Expansion:
   1. Dual-View BM25 (accented + Vietnamese accent-folded tokens, preserving technical codes
      like 10BASE-T, RS-485, PROFIBUS-DP, AS-i, IPX/SPX, kbit/s)
-  2. Dense Semantic Retrieval (BAAI/bge-m3, cached numpy matrix on disk, CUDA-accelerated on L40S)
-  3. Reciprocal Rank Fusion (RRF)
-  4. Cross-Encoder Reranking (BAAI/bge-reranker-v2-m3, CUDA-accelerated on L40S)
-  5. Option-Aware Query Expansion for Multiple-Choice & Multi-Select questions
+  2. Dense Semantic Retrieval (BAAI/bge-m3, SHA-256 cache-validated numpy matrix on disk)
+  3. Reciprocal Rank Fusion (RRF) across multi-query + option-aware queries
+  4. Cross-Encoder Reranking (BAAI/bge-reranker-v2-m3)
+  5. Parent-Child Expansion: expand top child matches to their full parent page/section so
+     tables and multi-line formulas are never truncated before reaching the <=7B LLM.
 """
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import re
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Iterable
 
 import numpy as np
 from rank_bm25 import BM25Okapi
 
-from .chunking import Chunk, load_chunks, strip_accents
+from .chunking import Chunk, load_chunks, load_parents, strip_accents
 from .config import Settings, settings
+from .query_expand import expand_technical_query
 
 logger = logging.getLogger(__name__)
 
-# Token pattern keeping technical identifiers intact: 10BASE-T, RS-485, AS-i, TCP/IP, 802.3, kbit/s
 TOKEN_RE = re.compile(r"[0-9A-Za-zÀ-ỹ]+(?:[-./][0-9A-Za-zÀ-ỹ]+)*")
 
 VI_STOPWORDS = {
@@ -32,10 +33,9 @@ VI_STOPWORDS = {
     "sau", "đây", "nào", "như", "thế", "về", "từ", "đến", "tại", "bằng", "theo",
     "hay", "hoặc", "khi", "thì", "mà", "để", "này", "đó", "nhiều", "bao", "nhiêu",
     "câu", "chọn", "đáp", "án", "đúng", "sai",
-    # Folded forms
     "la", "cua", "va", "cac", "co", "duoc", "voi", "mot", "nhung", "day", "nao",
     "nhu", "the", "ve", "tu", "den", "tai", "bang", "hoac", "thi", "ma", "de",
-    "nay", "do", "nhieu", "nhieu", "cau", "chon", "dap", "an", "dung",
+    "nay", "do", "nhieu", "cau", "chon", "dap", "an", "dung",
 }
 
 
@@ -49,7 +49,6 @@ def tokenize_tech_vi(text: str, fold_accents: bool = False) -> list[str]:
         if tok in VI_STOPWORDS or len(tok) == 0:
             continue
         tokens.append(tok)
-        # Also split compound tech tokens like "10base-t" -> ["10base", "t"], "tcp/ip" -> ["tcp", "ip"]
         if any(sep in tok for sep in ("-", "/", ".")):
             for sub in re.split(r"[-/.]", tok):
                 if len(sub) >= 2 and sub not in VI_STOPWORDS:
@@ -64,6 +63,7 @@ class RetrievedChunk:
     bm25_rank: int | None = None
     dense_rank: int | None = None
     rerank_score: float | None = None
+    parent_text: str = ""
 
 
 def _resolve_device(pref: str) -> str:
@@ -78,11 +78,12 @@ def _resolve_device(pref: str) -> str:
 
 
 class HybridRetriever:
-    """Offline Hybrid Retriever combining Dual-BM25, BGE-M3 Dense, RRF, and BGE-Reranker-v2-M3."""
+    """Offline Hybrid Retriever combining Dual-BM25, BGE-M3 Dense, RRF, BGE-Reranker-v2-M3, and Parent-Child."""
 
     def __init__(self, cfg: Settings = settings):
         self.cfg = cfg
         self.chunks: list[Chunk] = []
+        self.parents: dict[str, dict] = {}
         self.bm25_exact: BM25Okapi | None = None
         self.bm25_folded: BM25Okapi | None = None
 
@@ -99,24 +100,28 @@ class HybridRetriever:
                 f"Chunks file not found at {self.cfg.chunks_path}. Run scripts/02_build_index.py first."
             )
         self.chunks = load_chunks(self.cfg.chunks_path)
-        logger.info("Loaded %d chunks from %s", len(self.chunks), self.cfg.chunks_path)
+        self.parents = load_parents(self.cfg.parents_path)
+        logger.info(
+            "Loaded %d child chunks and %d parent pages from %s",
+            len(self.chunks),
+            len(self.parents),
+            self.cfg.chunks_path.parent,
+        )
 
-        # 1. Dual-view BM25 (exact accented + accent-folded for OCR tolerance)
+        # 1. Dual-view BM25
         exact_corpus = [tokenize_tech_vi(c.search_text, fold_accents=False) for c in self.chunks]
         folded_corpus = [tokenize_tech_vi(c.search_text, fold_accents=True) for c in self.chunks]
         self.bm25_exact = BM25Okapi(exact_corpus)
         self.bm25_folded = BM25Okapi(folded_corpus)
         logger.info("Dual-view BM25 index ready.")
 
-        # 2. Dense embeddings (BAAI/bge-m3)
+        # 2. Dense embeddings (BAAI/bge-m3) with SHA-256 auto-invalidation
         if self.cfg.enable_dense:
             try:
                 from sentence_transformers import SentenceTransformer
 
                 logger.info("Loading embedding model %s on %s...", self.cfg.embed_model, self.device)
                 self.embed_model = SentenceTransformer(self.cfg.embed_model, device=self.device)
-                import hashlib
-
                 chunks_hash = hashlib.sha256(self.cfg.chunks_path.read_bytes()).hexdigest()[:16]
                 hash_file = self.cfg.embeddings_path.with_suffix(".sha256")
                 if (
@@ -160,6 +165,11 @@ class HybridRetriever:
                 logger.warning("Reranker unavailable (%s). Using RRF ranking directly.", e)
                 self.reranker_ready = False
 
+    def _attach_parent(self, rc: RetrievedChunk) -> RetrievedChunk:
+        if rc.chunk.parent_id and rc.chunk.parent_id in self.parents:
+            rc.parent_text = self.parents[rc.chunk.parent_id].get("text", "")
+        return rc
+
     def _bm25_rank_list(self, query: str, top_k: int) -> list[int]:
         assert self.bm25_exact is not None and self.bm25_folded is not None
         q_exact = tokenize_tech_vi(query, fold_accents=False)
@@ -168,7 +178,6 @@ class HybridRetriever:
             return []
         s_exact = self.bm25_exact.get_scores(q_exact) if q_exact else np.zeros(len(self.chunks))
         s_folded = self.bm25_folded.get_scores(q_folded)
-        # Normalize & blend: exact accented match gets 0.55 weight, accent-folded gets 0.45
         max_e = float(np.max(s_exact)) or 1.0
         max_f = float(np.max(s_folded)) or 1.0
         combined = 0.55 * (s_exact / max_e) + 0.45 * (s_folded / max_f)
@@ -191,9 +200,7 @@ class HybridRetriever:
         extra_queries: Iterable[str] = (),
         top_k: int | None = None,
     ) -> list[RetrievedChunk]:
-        """
-        Retrieve top-k most relevant chunks using multi-query Hybrid RRF + Cross-Encoder Reranking.
-        """
+        """Multi-query Hybrid RRF + Cross-Encoder Reranking with Parent attachment."""
         k_final = top_k or self.cfg.final_top_k
         rrf_k = self.cfg.rrf_k
 
@@ -203,7 +210,6 @@ class HybridRetriever:
         dense_best_rank: dict[int, int] = {}
 
         for qi, q in enumerate(all_queries):
-            # Primary query gets full weight; expansion/per-option queries get 0.55 weight
             weight = 1.0 if qi == 0 else 0.55
 
             bm_ids = self._bm25_rank_list(q, self.cfg.bm25_top_k)
@@ -226,13 +232,11 @@ class HybridRetriever:
             : self.cfg.rerank_candidates
         ]
 
-        # Optional Cross-Encoder Reranking against the primary query
         if self.reranker_ready and self.reranker is not None and len(candidate_ids) > 1:
             pairs = [(query, self.chunks[idx].search_text) for idx in candidate_ids]
             ce_scores = self.reranker.predict(pairs, batch_size=16, show_progress_bar=False)
-            scored = []
-            for idx, ce_s in zip(candidate_ids, ce_scores):
-                scored.append(
+            scored = [
+                self._attach_parent(
                     RetrievedChunk(
                         chunk=self.chunks[idx],
                         score=float(ce_s),
@@ -241,15 +245,19 @@ class HybridRetriever:
                         rerank_score=float(ce_s),
                     )
                 )
+                for idx, ce_s in zip(candidate_ids, ce_scores)
+            ]
             scored.sort(key=lambda r: r.score, reverse=True)
             return scored[:k_final]
 
         return [
-            RetrievedChunk(
-                chunk=self.chunks[idx],
-                score=rrf_scores[idx],
-                bm25_rank=bm25_best_rank.get(idx),
-                dense_rank=dense_best_rank.get(idx),
+            self._attach_parent(
+                RetrievedChunk(
+                    chunk=self.chunks[idx],
+                    score=rrf_scores[idx],
+                    bm25_rank=bm25_best_rank.get(idx),
+                    dense_rank=dense_best_rank.get(idx),
+                )
             )
             for idx in candidate_ids[:k_final]
         ]
@@ -263,20 +271,38 @@ class HybridRetriever:
     ) -> list[RetrievedChunk]:
         """
         Option-aware retrieval tailored for technical MCQ:
-          - Primary query: question + concatenated option keywords
-          - Extra queries: question alone, and for multi-select (or dense technical options),
-            each option paired with the question stem so no option lacks textbook evidence.
+          - For Multi-Choice: guarantees at least 1-2 dedicated evidence chunks per option A/B/C/D
+            merged with main question retrieval so no protocol/bus is left unverified.
         """
-        opt_values = [v.strip() for v in options.values() if v and v.strip()]
-        # Don't bloat query with "Đúng" / "Sai"
-        meaningful_opts = [v for v in opt_values if strip_accents(v).lower() not in {"dung", "sai", "true", "false"}]
+        opt_items = [(k, v.strip()) for k, v in sorted(options.items()) if v and v.strip()]
+        meaningful_opts = [
+            (k, v)
+            for k, v in opt_items
+            if strip_accents(v).lower() not in {"dung", "sai", "true", "false"}
+        ]
 
-        primary = question if not meaningful_opts else f"{question}\n" + " ; ".join(meaningful_opts)
+        primary = question if not meaningful_opts else f"{question}\n" + " ; ".join(v for _, v in meaningful_opts)
         extras: list[str] = [question]
+        expanded = expand_technical_query(primary)
+        if expanded:
+            extras.append(expanded)
+        for _, opt_text in meaningful_opts:
+            extras.append(f"{question[:180]} {opt_text}")
 
-        if question_type == "multi" or len(meaningful_opts) >= 3:
-            for opt_text in meaningful_opts:
-                # Focus query on option terms + question core
-                extras.append(f"{question[:180]} {opt_text}")
+        k_target = top_k or self.cfg.final_top_k
+        base_hits = self.retrieve(primary, extra_queries=extras, top_k=k_target)
 
-        return self.retrieve(primary, extra_queries=extras, top_k=top_k)
+        if question_type != "multi" or not meaningful_opts:
+            return base_hits
+
+        # Ensure every option in multi-choice gets direct evidence coverage
+        seen_ids = {h.chunk.chunk_id for h in base_hits}
+        merged = list(base_hits)
+        for _, opt_text in meaningful_opts:
+            opt_hits = self.retrieve(f"{question[:140]} {opt_text}", top_k=2)
+            for oh in opt_hits[:1]:
+                if oh.chunk.chunk_id not in seen_ids:
+                    seen_ids.add(oh.chunk.chunk_id)
+                    merged.append(oh)
+
+        return merged[: k_target + 3]

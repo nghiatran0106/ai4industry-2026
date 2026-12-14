@@ -1,0 +1,563 @@
+[
+  {
+    "id": "G01",
+    "chapter": "Chương 1",
+    "book_page": "1-3",
+    "category": "single_lookup",
+    "question_type": "single",
+    "raw_text": "Câu G01. (Chọn 1 đáp án) So với phương pháp nối dây điểm-điểm truyền thống, ưu điểm nổi bật của mạng truyền thông công nghiệp là gì?\nA. Loại bỏ hoàn toàn nhu cầu lập trình PLC và máy tính giám sát\nB. Chỉ dùng cho việc truyền thoại và video trong nhà máy\nC. Tăng số lượng cáp tín hiệu tương tự 4-20 mA để tránh phải dùng thiết bị số\nD. Đơn giản hóa cấu trúc liên kết, giảm mạnh dây dẫn, tăng độ tin cậy và khả năng mở rộng hệ thống",
+    "gold": [
+      "D"
+    ]
+  },
+  {
+    "id": "G02",
+    "chapter": "Chương 1",
+    "book_page": "5",
+    "category": "single_lookup",
+    "question_type": "single",
+    "raw_text": "Câu G02. (Chọn 1 đáp án) Trong mô hình phân cấp chức năng của một công ty sản xuất công nghiệp, cấp mạng nào nằm ngay phía trên Bus trường (Fieldbus)?\nA. Bus hệ thống (System bus)\nB. Mạng Internet công cộng\nC. Bus cảm biến/chấp hành\nD. Mạng công ty",
+    "gold": [
+      "A"
+    ]
+  },
+  {
+    "id": "G03",
+    "chapter": "Chương 2",
+    "book_page": "21",
+    "category": "single_lookup",
+    "question_type": "single",
+    "raw_text": "Câu G03. (Chọn 1 đáp án) Phương pháp truyền bit song song được sử dụng phổ biến nhất ở đâu và gặp trở ngại lớn nào khi truyền ở khoảng cách xa?\nA. Dùng phổ biến trong các bus nội bộ máy tính (địa chỉ, dữ liệu, điều khiển); gặp trở ngại lớn về đồng bộ hóa và chi phí dây dẫn khi khoảng cách lớn\nB. Dùng phổ biến trong mọi hệ thống bus trường dài trên 1000 m; không cần đồng bộ hóa\nC. Chỉ dùng trên cáp quang đơn chế độ; bị giới hạn ở tốc độ 9,6 kbit/s\nD. Dùng phổ biến cho AS-i và PROFIBUS-PA vì chỉ cần 2 sợi dây",
+    "gold": [
+      "A"
+    ]
+  },
+  {
+    "id": "G04",
+    "chapter": "Chương 2",
+    "book_page": "25",
+    "category": "true_false",
+    "question_type": "true_false",
+    "raw_text": "Câu G04. (Đúng/sai) Vì đặc điểm phạm vi mạng, giá thành thực hiện và tính năng thời gian, phương thức truyền tải dải rộng (broadband) và kỹ thuật dồn kênh phân tần hầu như không đóng vai trò gì trong các hệ thống truyền thông công nghiệp.\nA. Đúng     B. Sai",
+    "gold": [
+      "A"
+    ]
+  },
+  {
+    "id": "G05",
+    "chapter": "Chương 2",
+    "book_page": "25",
+    "category": "single_lookup",
+    "question_type": "single",
+    "raw_text": "Câu G05. (Chọn 1 đáp án) Trong phương thức truyền tải dải mang (carrierband), số lượng kênh truyền tin được áp dụng là bao nhiêu?\nA. Chỉ dùng được trên mạng viễn thông vệ tinh\nB. Không sử dụng tín hiệu mang để điều chế\nC. Chỉ áp dụng cho một kênh truyền tin duy nhất, giống như truyền tải dải cơ sở\nD. Luôn dồn đồng thời ít nhất 16 kênh tần số khác nhau",
+    "gold": [
+      "C"
+    ]
+  },
+  {
+    "id": "G06",
+    "chapter": "Chương 2",
+    "book_page": "27",
+    "category": "single_lookup",
+    "question_type": "single",
+    "raw_text": "Câu G06. (Chọn 1 đáp án) Trong kiểu liên kết nhiều điểm (multipoint), đặc điểm trao đổi thông tin giữa các đối tác là gì?\nA. Chỉ có duy nhất một trạm được phát cố định, các trạm khác không bao giờ có quyền phát\nB. Bắt buộc phải có bộ định tuyến Router giữa mọi cặp trạm\nC. Chỉ cho phép đúng 2 thiết bị kết nối trực tiếp với nhau\nD. Nhiều đối tác cùng tham gia, bất cứ đối tác nào cũng có quyền phát và bất cứ trạm nào cũng nghe được trên một cáp dẫn chung",
+    "gold": [
+      "D"
+    ]
+  },
+  {
+    "id": "G07",
+    "chapter": "Chương 2",
+    "book_page": "40",
+    "category": "multi_select",
+    "question_type": "multi",
+    "raw_text": "Câu G07. (Chọn nhiều đáp án) Trong 7 lớp của mô hình tham chiếu OSI, những lớp nào sau đây thuộc 3 lớp thấp nhất (liên quan trực tiếp đến truyền dẫn và kết nối mạng)?\nA. Lớp mạng (Network Layer)\nB. Lớp liên kết dữ liệu (Data Link Layer)\nC. Lớp vật lý (Physical Layer)\nD. Lớp ứng dụng (Application Layer)",
+    "gold": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "G08",
+    "chapter": "Chương 2",
+    "book_page": "50",
+    "category": "single_lookup",
+    "question_type": "single",
+    "raw_text": "Câu G08. (Chọn 1 đáp án) Trong kiến trúc TCP/IP, giao thức IP được thực hiện ở những thành phần nào?\nA. Chỉ ở các cảm biến nhị phân AS-i\nB. Chỉ ở bộ lặp tín hiệu Repeater\nC. Không những ở các thiết bị đầu cuối mà còn ở các bộ Router\nD. Chỉ ở lớp ứng dụng cùng với FTP và SMTP",
+    "gold": [
+      "C"
+    ]
+  },
+  {
+    "id": "G09",
+    "chapter": "Chương 2",
+    "book_page": "57",
+    "category": "single_lookup",
+    "question_type": "single",
+    "raw_text": "Câu G09. (Chọn 1 đáp án) Trong phương pháp truy nhập bus Chủ/tớ (Master/Slave), các trạm tớ (slave) có quyền gửi tín hiệu lên bus khi nào?\nA. Đóng vai trò bị động, chỉ có quyền truy nhập bus và gửi tín hiệu đi khi có yêu cầu từ trạm chủ\nB. Phát đồng thời theo khe thời gian cố định không cần trạm chủ\nC. Tự do phát bất cứ lúc nào khi cảm nhận đường truyền rỗi\nD. Phát khi nhận được thẻ bài (token) từ trạm tớ liền kề",
+    "gold": [
+      "A"
+    ]
+  },
+  {
+    "id": "G10",
+    "chapter": "Chương 2",
+    "book_page": "62",
+    "category": "single_lookup",
+    "question_type": "single",
+    "raw_text": "Câu G10. (Chọn 1 đáp án) Phương pháp truy nhập bus CSMA/CD (Carrier Sense Multiple Access with Collision Detection) gắn liền nổi tiếng với chuẩn mạng nào sau đây?\nA. AS-i\nB. Ethernet (IEEE 802.3)\nC. INTERBUS\nD. Modbus RTU",
+    "gold": [
+      "B"
+    ]
+  },
+  {
+    "id": "G11",
+    "chapter": "Chương 2",
+    "book_page": "62",
+    "category": "single_lookup",
+    "question_type": "single",
+    "raw_text": "Câu G11. (Chọn 1 đáp án) Cơ chế truy nhập bus kết hợp nhiều chủ (Multi-Master) trong hệ thống công nghiệp như PROFIBUS phối hợp hai phương pháp nào?\nA. TDMA kết hợp với chuyển mạch kênh điện thoại\nB. CSMA/CD giữa các trạm chủ và FDM giữa các trạm tớ\nC. Token Passing giữa các trạm chủ (tích cực) và Master/Slave giữa trạm chủ với các trạm tớ (không tích cực)\nD. Chỉ dùng CSMA/CA cho mọi trạm mà không phân biệt chủ/tớ",
+    "gold": [
+      "C"
+    ]
+  },
+  {
+    "id": "G12",
+    "chapter": "Chương 2",
+    "book_page": "71-72",
+    "category": "true_false",
+    "question_type": "true_false",
+    "raw_text": "Câu G12. (Đúng/sai) Trong phương pháp kiểm tra bằng bit chẵn lẻ hai chiều (2D parity bit), nếu hai bit bị lỗi nằm trên cùng một hàng hoặc cùng một cột thì bên nhận chỉ có thể phát hiện lỗi nhưng không định vị để sửa được.\nA. Đúng     B. Sai",
+    "gold": [
+      "A"
+    ]
+  },
+  {
+    "id": "G13",
+    "chapter": "Chương 2",
+    "book_page": "73",
+    "category": "single_lookup",
+    "question_type": "single",
+    "raw_text": "Câu G13. (Chọn 1 đáp án) Phương pháp bảo toàn dữ liệu CRC (Cyclic Redundancy Check) còn được gọi là gì?\nA. Phương pháp điều chế khóa dịch tần FSK\nB. Phương pháp mã đa thức hoặc mã vòng\nC. Phương pháp mã hóa Manchester vi sai\nD. Phương pháp kiểm tra chẵn lẻ một chiều",
+    "gold": [
+      "B"
+    ]
+  },
+  {
+    "id": "G14",
+    "chapter": "Chương 2",
+    "book_page": "79",
+    "category": "single_lookup",
+    "question_type": "single",
+    "raw_text": "Câu G14. (Chọn 1 đáp án) Trong phương pháp mã hóa bit RZ (Return to Zero), đặc điểm của mức tín hiệu cao trong chu kỳ bit TB là gì?\nA. Sử dụng sóng mang hình sin thay đổi tần số giữa hai mức f1 và f2\nB. Mức tín hiệu giữ nguyên suốt cả chu kỳ bit và không bao giờ về 0\nC. Mức tín hiệu cao chỉ tồn tại trong nửa đầu của chu kỳ bit TB rồi quay trở lại mức 0\nD. Luôn chuyển mức ở giữa chu kỳ bit từ thấp lên cao cho bit 0 và ngược lại cho bit 1",
+    "gold": [
+      "C"
+    ]
+  },
+  {
+    "id": "G15",
+    "chapter": "Chương 2",
+    "book_page": "91",
+    "category": "true_false",
+    "question_type": "true_false",
+    "raw_text": "Câu G15. (Đúng/sai) Chuẩn truyền dẫn RS-422 cho phép nhiều trạm cùng phát trên bus chung (đa chủ) với tối đa 32 trạm phát và 32 trạm nhận trên một đôi dây.\nA. Đúng     B. Sai",
+    "gold": [
+      "B"
+    ]
+  },
+  {
+    "id": "G16",
+    "chapter": "Chương 2",
+    "book_page": "91",
+    "category": "single_lookup",
+    "question_type": "single",
+    "raw_text": "Câu G16. (Chọn 1 đáp án) Theo giáo trình, chuẩn RS-422 khi ghép nối điểm-nhiều điểm cho phép tối đa bao nhiêu trạm phát và bao nhiêu trạm nhận tín hiệu?\nA. Duy nhất 1 trạm phát và tối đa 10 trạm nhận\nB. 2 trạm phát và 4 trạm nhận\nC. 32 trạm phát và 32 trạm nhận\nD. 127 trạm phát và 127 trạm nhận",
+    "gold": [
+      "A"
+    ]
+  },
+  {
+    "id": "G17",
+    "chapter": "Chương 2",
+    "book_page": "98-99",
+    "category": "single_lookup",
+    "question_type": "single",
+    "raw_text": "Câu G17. (Chọn 1 đáp án) Kỹ thuật truyền dẫn MBP (Manchester Coded, Bus-Powered) theo chuẩn IEC 1158-2 được thiết kế đặc biệt cho lĩnh vực ứng dụng nào?\nA. Mạng không dây tầm xa dùng vệ tinh\nB. Kết nối nội bộ các thanh ghi trong CPU máy tính\nC. Truyền video độ phân giải cao trong mạng văn phòng\nD. Điều khiển quá trình trong công nghiệp chế biến (lọc dầu, hóa chất) có yêu cầu nghiêm ngặt về an toàn cháy nổ và cấp nguồn qua chính dây bus",
+    "gold": [
+      "D"
+    ]
+  },
+  {
+    "id": "G18",
+    "chapter": "Chương 2",
+    "book_page": "99",
+    "category": "table_protocol",
+    "question_type": "single",
+    "raw_text": "Câu G18. (Chọn 1 đáp án) Theo kỹ thuật truyền dẫn MBP (IEC 1158-2), số lượng trạm tối đa theo quy định trong một đoạn mạng là bao nhiêu (chưa xét giới hạn nguồn nuôi an toàn riêng)?\nA. 1024 trạm\nB. 4 trạm\nC. 256 trạm\nD. 32 trạm",
+    "gold": [
+      "D"
+    ]
+  },
+  {
+    "id": "G19",
+    "chapter": "Chương 3",
+    "book_page": "105",
+    "category": "table_protocol",
+    "question_type": "single",
+    "raw_text": "Câu G19. (Chọn 1 đáp án) Đối với cáp đôi dây xoắn không bọc chống nhiễu (UTP) trong hệ thống mạng truyền thông công nghiệp, tốc độ truyền và chiều dài tối đa không dùng bộ lặp thường bị hạn chế ở mức nào?\nA. 167 kbit/s và 200 m\nB. 12 Mbit/s và 3000 m\nC. 100 Mbit/s và 500 m\nD. 1 Mbit/s và 1900 m",
+    "gold": [
+      "A"
+    ]
+  },
+  {
+    "id": "G20",
+    "chapter": "Chương 3",
+    "book_page": "105",
+    "category": "table_protocol",
+    "question_type": "single",
+    "raw_text": "Câu G20. (Chọn 1 đáp án) Theo Bảng 3.1 (Một số kiểu cáp STP theo qui chuẩn AWG), cáp cỡ 22 AWG có tiết diện dây và điện trở ΔR bằng bao nhiêu?\nA. Tiết diện 0,32 mm² và điện trở 0,106 Ω/m\nB. Tiết diện 0,08 mm² và điện trở 0,436 Ω/m\nC. Tiết diện 0,50 mm² và điện trở 0,070 Ω/m\nD. Tiết diện 0,20 mm² và điện trở 0,178 Ω/m",
+    "gold": [
+      "A"
+    ]
+  },
+  {
+    "id": "G21",
+    "chapter": "Chương 3",
+    "book_page": "105",
+    "category": "single_lookup",
+    "question_type": "single",
+    "raw_text": "Câu G21. (Chọn 1 đáp án) Với hệ thống bus trường dùng chuẩn truyền dẫn RS-485, loại cáp đôi dây xoắn nào được sử dụng phổ biến nhất nhờ khả năng kháng nhiễu tốt (cho phép 1..10 Mbit/s)?\nA. Cáp đôi dây xoắn không bọc chống nhiễu (UTP)\nB. Dây điện lực trần không xoắn\nC. Cáp đồng trục băng rộng đường kính lớn\nD. Cáp đôi dây xoắn có vỏ bọc chống nhiễu (STP)",
+    "gold": [
+      "D"
+    ]
+  },
+  {
+    "id": "G22",
+    "chapter": "Chương 3",
+    "book_page": "127-130",
+    "category": "single_lookup",
+    "question_type": "single",
+    "raw_text": "Câu G22. (Chọn 1 đáp án) Thiết bị liên kết mạng nào có vai trò sao chép, khuếch đại và hồi phục tín hiệu trên đường truyền (lớp vật lý) để mở rộng chiều dài cáp và số trạm?\nA. Máy chủ OPC Server\nB. Cổng giao tiếp (Gateway)\nC. Bộ lặp (Repeater)\nD. Bộ định tuyến (Router)",
+    "gold": [
+      "C"
+    ]
+  },
+  {
+    "id": "G23",
+    "chapter": "Chương 3",
+    "book_page": "129",
+    "category": "single_lookup",
+    "question_type": "single",
+    "raw_text": "Câu G23. (Chọn 1 đáp án) Bộ định tuyến (Router) liên kết hai mạng với nhau trên cơ sở lớp nào của mô hình OSI và yêu cầu điều kiện gì giữa hai mạng?\nA. Trên cơ sở lớp 7; chỉ dịch giao thức ứng dụng\nB. Trên cơ sở lớp 3 (lớp mạng); hai mạng có thể khác nhau ở lớp 1 và 2 nhưng bắt buộc giống nhau ở lớp 3\nC. Trên cơ sở lớp 1; hai mạng bắt buộc dùng cùng loại cáp vật lý\nD. Trên cơ sở lớp 2; không xử lý địa chỉ mạng",
+    "gold": [
+      "B"
+    ]
+  },
+  {
+    "id": "G24",
+    "chapter": "Chương 3",
+    "book_page": "126-130",
+    "category": "multi_select",
+    "question_type": "multi",
+    "raw_text": "Câu G24. (Chọn nhiều đáp án) Những thiết bị nào sau đây thuộc nhóm thiết bị liên kết mạng được trình bày trong mục 3.4 của giáo trình?\nA. Cầu nối (Bridge)\nB. Bộ định tuyến (Router) và Cổng giao tiếp (Gateway)\nC. Bộ lặp (Repeater)\nD. Cảm biến nhiệt độ cặp nhiệt điện",
+    "gold": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "G25",
+    "chapter": "Chương 4",
+    "book_page": "135-136",
+    "category": "multi_select",
+    "question_type": "multi",
+    "raw_text": "Câu G25. (Chọn nhiều đáp án) Họ chuẩn PROFIBUS bao gồm những phiên bản giao thức chính nào sau đây?\nA. PROFIBUS-FMS\nB. PROFIBUS-DP\nC. PROFIBUS-PA\nD. PROFIBUS-CAN",
+    "gold": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "G26",
+    "chapter": "Chương 4",
+    "book_page": "136",
+    "category": "single_lookup",
+    "question_type": "single",
+    "raw_text": "Câu G26. (Chọn 1 đáp án) Để tích hợp các đoạn mạng PROFIBUS-DP và PROFIBUS-PA với nhau, người ta thường sử dụng thiết bị chuyển đổi nào?\nA. DP/PA-Link hoặc DP/PA-Coupler\nB. Bộ lặp RS-232 thụ động\nC. Bộ khuếch đại tương tự 4-20 mA\nD. Card mạng Token Ring",
+    "gold": [
+      "A"
+    ]
+  },
+  {
+    "id": "G27",
+    "chapter": "Chương 4",
+    "book_page": "139",
+    "category": "calculation",
+    "question_type": "single",
+    "raw_text": "Câu G27. (Chọn 1 đáp án) Trong mạng PROFIBUS sử dụng kỹ thuật truyền dẫn MBP, chiều dài tối đa của một đoạn mạng là 1900 m và số lượng bộ lặp tối đa cho phép là 4 (tạo thành 5 đoạn mạng). Tổng chiều dài tối đa của toàn mạng lên tới bao nhiêu mét?\nA. 9500 m\nB. 7600 m\nC. 1900 m\nD. 3800 m",
+    "gold": [
+      "A"
+    ]
+  },
+  {
+    "id": "G28",
+    "chapter": "Chương 4",
+    "book_page": "162",
+    "category": "multi_select",
+    "question_type": "multi",
+    "raw_text": "Câu G28. (Chọn nhiều đáp án) Những hệ thống bus công nghiệp nào sau đây được xây dựng trên nền tảng của CAN (Controller Area Network)?\nA. SDS (Honeywell)\nB. CANopen (CiA)\nC. DeviceNet (Allen-Bradley / ODVA)\nD. INTERBUS",
+    "gold": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "G29",
+    "chapter": "Chương 4",
+    "book_page": "162",
+    "category": "true_false",
+    "question_type": "true_false",
+    "raw_text": "Câu G29. (Đúng/sai) Cũng như nhiều chuẩn bus trường khác, trong kiến trúc giao thức CAN các lớp từ 3 đến 6 của mô hình OSI không được thể hiện.\nA. Đúng     B. Sai",
+    "gold": [
+      "A"
+    ]
+  },
+  {
+    "id": "G30",
+    "chapter": "Chương 4",
+    "book_page": "166",
+    "category": "table_protocol",
+    "question_type": "single",
+    "raw_text": "Câu G30. (Chọn 1 đáp án) Trong cấu trúc khung dữ liệu chuẩn của mạng CAN, ô dữ liệu (Data Field) có chiều dài bao nhiêu byte và ô kiểm soát lỗi CRC dài bao nhiêu bit (không tính bit phân cách)?\nA. Ô dữ liệu 0..255 byte và không có ô CRC\nB. Ô dữ liệu 0..8 byte và ô CRC dài 15 bit\nC. Ô dữ liệu 0..64 byte và ô CRC dài 32 bit\nD. Ô dữ liệu cố định 16 byte và ô CRC dài 8 bit",
+    "gold": [
+      "B"
+    ]
+  },
+  {
+    "id": "G31",
+    "chapter": "Chương 4",
+    "book_page": "166",
+    "category": "true_false",
+    "question_type": "true_false",
+    "raw_text": "Câu G31. (Đúng/sai) Trong mạng CAN, bit trội (dominant bit) tương ứng với mức logic 0, bit lặn (recessive bit) tương ứng với mức logic 1, và kết thúc khung được đánh dấu bằng 7 bit lặn.\nA. Đúng     B. Sai",
+    "gold": [
+      "A"
+    ]
+  },
+  {
+    "id": "G32",
+    "chapter": "Chương 4",
+    "book_page": "166",
+    "category": "single_lookup",
+    "question_type": "single",
+    "raw_text": "Câu G32. (Chọn 1 đáp án) Đa thức phát CRC chuẩn của mạng CAN được viết như thế nào?\nA. G = X^16 + X^12 + X^5 + 1\nB. G = X^8 + X^2 + X + 1\nC. G = X^7 + X^6 + X^5 + X^2 + 1\nD. G = X^15 + X^14 + X^10 + X^8 + X^7 + X^4 + X^3 + 1",
+    "gold": [
+      "D"
+    ]
+  },
+  {
+    "id": "G33",
+    "chapter": "Chương 4",
+    "book_page": "174",
+    "category": "single_lookup",
+    "question_type": "single",
+    "raw_text": "Câu G33. (Chọn 1 đáp án) Chuẩn mạng DeviceNet ban đầu do hãng nào phát triển dựa trên nền tảng CAN và sau đó được quản lý mở bởi hiệp hội nào?\nA. Hãng Phoenix Contact phát triển, quản lý bởi hiệp hội INTERBUS Club\nB. Hãng Allen-Bradley phát triển, quản lý bởi hiệp hội ODVA (Open DeviceNet Vendor Association)\nC. Hãng Siemens phát triển, quản lý bởi hiệp hội PNO\nD. Hãng Modicon phát triển, quản lý bởi IEEE 802.3",
+    "gold": [
+      "B"
+    ]
+  },
+  {
+    "id": "G34",
+    "chapter": "Chương 4",
+    "book_page": "183",
+    "category": "true_false",
+    "question_type": "true_false",
+    "raw_text": "Câu G34. (Đúng/sai) Trong cơ chế giao tiếp Modbus chuẩn, khi trạm chủ gửi thông báo đồng loạt (broadcast) tới tất cả các trạm tớ thì mọi trạm tớ đều phải gửi thông báo đáp ứng trả lại trạm chủ.\nA. Đúng     B. Sai",
+    "gold": [
+      "B"
+    ]
+  },
+  {
+    "id": "G35",
+    "chapter": "Chương 4",
+    "book_page": "184-185",
+    "category": "multi_select",
+    "question_type": "multi",
+    "raw_text": "Câu G35. (Chọn nhiều đáp án) Hai chế độ truyền dẫn chuẩn của giao thức Modbus nối tiếp là gì?\nA. Chế độ ASCII\nB. Chế độ RTU (Remote Terminal Unit)\nC. Chế độ CSMA/CA\nD. Chế độ Token Ring",
+    "gold": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "id": "G36",
+    "chapter": "Chương 4",
+    "book_page": "195",
+    "category": "true_false",
+    "question_type": "true_false",
+    "raw_text": "Câu G36. (Đúng/sai) Một điểm đặc biệt của hệ thống INTERBUS là cả đường đi và đường về của mạch vòng đều được đặt trong một cáp truyền duy nhất đi qua tất cả các trạm, tạo cảm giác mạng có cấu trúc đường thẳng hoặc hình cây.\nA. Đúng     B. Sai",
+    "gold": [
+      "A"
+    ]
+  },
+  {
+    "id": "G37",
+    "chapter": "Chương 4",
+    "book_page": "205-207",
+    "category": "true_false",
+    "question_type": "true_false",
+    "raw_text": "Câu G37. (Đúng/sai) Mạng AS-i (Actuator Sensor Interface) hoạt động theo cơ chế giao tiếp Chủ-Tớ (Master/Slave), trong đó trạm chủ hỏi tuần tự (polling) từng trạm tớ trong mỗi chu kỳ bus.\nA. Đúng     B. Sai",
+    "gold": [
+      "A"
+    ]
+  },
+  {
+    "id": "G38",
+    "chapter": "Chương 4",
+    "book_page": "212-214",
+    "category": "table_protocol",
+    "question_type": "single",
+    "raw_text": "Câu G38. (Chọn 1 đáp án) Theo Bảng 4.9 về các loại cáp điện Foundation Fieldbus, cáp loại A (đôi dây xoắn STP, cỡ #18 AWG / 0,8 mm²) cho phép chiều dài tối đa một đoạn mạng là bao nhiêu?\nA. 1900 m\nB. 200 m\nC. 100 m\nD. 50 m",
+    "gold": [
+      "A"
+    ]
+  },
+  {
+    "id": "G39",
+    "chapter": "Chương 4",
+    "book_page": "225",
+    "category": "single_lookup",
+    "question_type": "single",
+    "raw_text": "Câu G39. (Chọn 1 đáp án) Về mặt logic và vật lý, mạng Ethernet (IEEE 802.3) có cấu trúc mạng như thế nào?\nA. Về mặt logic là mạch vòng tích cực; về mặt vật lý chỉ có cấu trúc cây\nB. Về mặt logic có cấu trúc bus; về mặt vật lý có thể là đường thẳng hoặc hình sao tùy phương tiện truyền dẫn\nC. Cả logic và vật lý đều bắt buộc là điểm-điểm RS-232\nD. Về mặt logic là hình sao chuyển mạch kênh; về mặt vật lý là sóng vô tuyến",
+    "gold": [
+      "B"
+    ]
+  },
+  {
+    "id": "G40",
+    "chapter": "Chương 5",
+    "book_page": "249-250",
+    "category": "single_lookup",
+    "question_type": "single",
+    "raw_text": "Câu G40. (Chọn 1 đáp án) Chuẩn phần mềm tích hợp hệ thống OPC (OLE for Process Control) được xây dựng trên cơ sở mô hình thành phần nào?\nA. Mô hình thành phần COM/DCOM của Microsoft\nB. Mã hóa xung xoay chiều APM\nC. Giao thức RS-485 lớp vật lý\nD. Cơ chế truy nhập bus Token Passing",
+    "gold": [
+      "A"
+    ]
+  },
+  {
+    "id": "G41",
+    "chapter": "Chương 2",
+    "book_page": "18",
+    "category": "calculation",
+    "question_type": "single",
+    "raw_text": "Câu G41. (Chọn 1 đáp án) Một hệ thống truyền thông công nghiệp có tốc độ truyền bit v = 250 kbit/s (mỗi nhịp truyền 1 bit). Chu kỳ của một bit (TB) bằng bao nhiêu?\nA. 40 μs\nB. 0,4 μs\nC. 2 μs\nD. 4 μs",
+    "gold": [
+      "D"
+    ]
+  },
+  {
+    "id": "G42",
+    "chapter": "Chương 2",
+    "book_page": "19",
+    "category": "calculation",
+    "question_type": "single",
+    "raw_text": "Câu G42. (Chọn 1 đáp án) Với cáp cách điện Polyethylen (ε = 2,3, hệ số giảm tốc k ≈ 0,67, tốc độ truyền sóng ~ 200.000.000 m/s), thời gian lan truyền tín hiệu TS trên tuyến cáp dài l = 1000 m xấp xỉ bằng bao nhiêu?\nA. 50 μs\nB. 0,5 μs\nC. 5 μs\nD. 2 μs",
+    "gold": [
+      "C"
+    ]
+  },
+  {
+    "id": "G43",
+    "chapter": "Chương 2",
+    "book_page": "19",
+    "category": "calculation",
+    "question_type": "single",
+    "raw_text": "Câu G43. (Chọn 1 đáp án) Một tuyến cáp Polyethylen (ε = 2,3, v_s ≈ 2×10^8 m/s) dài l = 400 m truyền dữ liệu với tốc độ v = 1 Mbit/s. Tỷ số giữa thời gian lan truyền TS và chu kỳ bit TB bằng bao nhiêu?\nA. 4,0 (TS ≈ 4 μs và TB = 1 μs)\nB. 0,5 (TS ≈ 0,5 μs và TB = 1 μs)\nC. 2,0 (TS ≈ 2 μs và TB = 1 μs)\nD. 1,0 (TS ≈ 1 μs và TB = 1 μs)",
+    "gold": [
+      "C"
+    ]
+  },
+  {
+    "id": "G44",
+    "chapter": "Chương 2",
+    "book_page": "66",
+    "category": "calculation",
+    "question_type": "single",
+    "raw_text": "Câu G44. (Chọn 1 đáp án) Theo điều kiện ràng buộc l · v < 100.000.000 (với k = 0,67, c = 3×10^8 m/s) của phương pháp truy nhập bus CSMA/CA, nếu tốc độ truyền bit v = 500 kbit/s thì chiều dài dây dẫn tối đa l phải nhỏ hơn bao nhiêu?\nA. 500 m\nB. 200 m\nC. 100 m\nD. 50 m",
+    "gold": [
+      "B"
+    ]
+  },
+  {
+    "id": "G45",
+    "chapter": "Chương 2",
+    "book_page": "66",
+    "category": "calculation",
+    "question_type": "single",
+    "raw_text": "Câu G45. (Chọn 1 đáp án) Theo điều kiện ràng buộc 1/v > 2·TS (tương đương l·v < 10^8 với k = 0,67) của CSMA/CA, nếu chiều dài tuyến cáp là l = 1000 m thì tốc độ truyền bit v tối đa phải nhỏ hơn bao nhiêu?\nA. 100 kbit/s\nB. 10 kbit/s\nC. 500 kbit/s\nD. 1 Mbit/s",
+    "gold": [
+      "A"
+    ]
+  },
+  {
+    "id": "G46",
+    "chapter": "Chương 3",
+    "book_page": "105",
+    "category": "calculation",
+    "question_type": "single",
+    "raw_text": "Câu G46. (Chọn 1 đáp án) Dựa vào Bảng 3.1 (cáp STP cỡ 24 AWG có điện trở ΔR = 0,178 Ω/m), điện trở của một sợi dây dẫn dài 500 m bằng bao nhiêu?\nA. 178 Ω\nB. 89 Ω\nC. 8,9 Ω\nD. 17,8 Ω",
+    "gold": [
+      "B"
+    ]
+  },
+  {
+    "id": "G47",
+    "chapter": "Chương 3",
+    "book_page": "105",
+    "category": "calculation",
+    "question_type": "single",
+    "raw_text": "Câu G47. (Chọn 1 đáp án) Dựa vào Bảng 3.1 (cáp STP cỡ 20 AWG có điện trở ΔR = 0,070 Ω/m), điện trở của một sợi dây dẫn dài 2000 m bằng bao nhiêu?\nA. 14 Ω\nB. 70 Ω\nC. 280 Ω\nD. 140 Ω",
+    "gold": [
+      "D"
+    ]
+  },
+  {
+    "id": "G48",
+    "chapter": "Chương 2",
+    "book_page": "75",
+    "category": "calculation",
+    "question_type": "single",
+    "raw_text": "Câu G48. (Chọn 1 đáp án) Với mã bảo toàn dữ liệu CRC lớp FT2 dạng (8i + 8, 8i), khi số byte dữ liệu là i = 7 thì tổng số bit của cả bức điện (gồm dữ liệu và bit kiểm lỗi) bằng bao nhiêu?\nA. 56 bit (48 bit dữ liệu và 8 bit kiểm lỗi)\nB. 48 bit (40 bit dữ liệu và 8 bit kiểm lỗi)\nC. 72 bit (64 bit dữ liệu và 8 bit kiểm lỗi)\nD. 64 bit (56 bit dữ liệu và 8 bit kiểm lỗi)",
+    "gold": [
+      "D"
+    ]
+  },
+  {
+    "id": "G49",
+    "chapter": "Chương 2",
+    "book_page": "19",
+    "category": "calculation",
+    "question_type": "single",
+    "raw_text": "Câu G49. (Chọn 1 đáp án) Một loại cáp cách điện có hằng số điện môi ε = 4,0. Theo công thức k = 1 / √ε và tốc độ ánh sáng c = 3×10^8 m/s, tốc độ lan truyền tín hiệu trong cáp này bằng bao nhiêu?\nA. 3,0×10^8 m/s (hệ số giảm tốc k = 1,0)\nB. 0,75×10^8 m/s (hệ số giảm tốc k = 0,25)\nC. 1,5×10^8 m/s (hệ số giảm tốc k = 0,5)\nD. 2,0×10^8 m/s (hệ số giảm tốc k = 0,67)",
+    "gold": [
+      "C"
+    ]
+  },
+  {
+    "id": "G50",
+    "chapter": "Chương 4",
+    "book_page": "224-236",
+    "category": "multi_select",
+    "question_type": "multi",
+    "raw_text": "Câu G50. (Chọn nhiều đáp án) Những phương pháp/công nghệ nào sau đây thuộc nội dung mục 4.8 Ethernet trong giáo trình?\nA. Mạng LAN 802.3 chuyển mạch\nB. Fast Ethernet và High Speed Ethernet (HSE)\nC. Chuẩn truyền dẫn RS-232 nối điểm-điểm\nD. Industrial Ethernet",
+    "gold": [
+      "A",
+      "B",
+      "D"
+    ]
+  }
+]

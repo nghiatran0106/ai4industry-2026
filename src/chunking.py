@@ -1,8 +1,8 @@
 """
-Structure-aware textbook cleaning & contextual chunking for
-'Giao trinh Mang truyen thong cong nghiep' (Hoang Minh Son, 2006 - 271 pages).
+v2 Structure-aware textbook cleaning, table-safe chunking, and Parent-Child hierarchy
+for 'Giao trinh Mang truyen thong cong nghiep' (Hoang Minh Son, 2006 - 271 pages).
 
-Supports both v1 Tesseract OCR JSON and upgraded Colab Pro VLM Markdown/JSON seamlessly.
+Supports both Colab Pro VLM Markdown JSON (Qwen2.5-VL-7B, preferred) and Tesseract OCR JSON.
 """
 
 from __future__ import annotations
@@ -33,6 +33,7 @@ class Chunk:
     text: str
     context_header: str
     search_text: str
+    parent_id: str = ""
 
 
 def strip_accents(text: str) -> str:
@@ -43,9 +44,17 @@ def strip_accents(text: str) -> str:
 
 
 def clean_ocr_page_text(raw: str) -> str:
-    """Lightly normalize OCR artifacts while strictly preserving numbers, formulas, and terms."""
-    text = raw.replace("\r\n", "\n").replace("\r", "\n")
-    # Remove isolated garbage single-char lines at page boundaries
+    """Normalize OCR/VLM output while strictly preserving Markdown tables, LaTeX, numbers, and terms."""
+    text = raw.replace("\r\n", "\n").replace("\r", "\n").strip()
+    # Strip outer ```markdown fences if VLM wrapped the whole page
+    if text.startswith("```"):
+        lines = text.splitlines()
+        if lines and lines[0].startswith("```"):
+            lines = lines[1:]
+        if lines and lines[-1].strip() == "```":
+            lines = lines[:-1]
+        text = "\n".join(lines).strip()
+
     lines = text.split("\n")
     cleaned_lines = []
     for line in lines:
@@ -53,20 +62,18 @@ def clean_ocr_page_text(raw: str) -> str:
         if not s:
             cleaned_lines.append("")
             continue
-        # Skip pure scanner artifact noise lines (e.g. single punctuation or stray '|'/'i')
         if len(s) == 1 and s in {"|", "!", "~", "-", "_", ".", ",", "`", "'", '"', "\\", "/"}:
             continue
         cleaned_lines.append(s)
     text = "\n".join(cleaned_lines)
-    # Collapse 3+ blank lines to 2
     text = re.sub(r"\n{3,}", "\n\n", text)
-    # Fix common hyphenated line wraps in Vietnamese/English technical terms (only when clearly split)
     text = re.sub(r"([a-zA-ZÀ-ỹ])-\n([a-zà-ỹ])", r"\1\2", text)
     return text.strip()
 
 
 def _canonicalize_chapter(raw: str, fallback: str) -> str:
-    folded = strip_accents(raw).lower()
+    clean = re.sub(r"[#*_`]+", "", raw).strip()
+    folded = strip_accents(clean).lower()
     m = re.search(r"chuong\s*([1-5])", folded)
     if m:
         return CHAPTER_MAP[int(m.group(1))]
@@ -85,7 +92,7 @@ def _canonicalize_chapter(raw: str, fallback: str) -> str:
 
 def extract_running_header(text: str, pdf_page: int, prev_chapter: str, prev_section: str) -> tuple[str, str, str, str]:
     """
-    Detect book page number, chapter, and section from top lines of a page.
+    Detect book page number, chapter, and section from top lines of a page (Tesseract or VLM Markdown).
     Returns (book_page, chapter, section, body_text).
     """
     lines = text.split("\n")
@@ -93,16 +100,16 @@ def extract_running_header(text: str, pdf_page: int, prev_chapter: str, prev_sec
     chapter = prev_chapter
     section = prev_section
 
-    # Inspect first 4 non-empty lines for header / chapter / section markers
     non_empty_idx = [i for i, l in enumerate(lines) if l.strip()][:5]
     header_idx_to_strip = None
 
     for idx in non_empty_idx[:2]:
-        line = lines[idx].strip()
+        raw_line = lines[idx].strip()
+        line = re.sub(r"^[#*_`\s]+|[#*_`\s]+$", "", raw_line)
 
-        # Pattern 1: "166 Chương 4: Các hệ thống bus tiêu biểu" or "10 Mạng truyền thông công nghiệp"
-        m_left = re.match(r"^(\d{1,3})\s+(.{6,})$", line)
-        if m_left and int(m_left.group(1)) <= 265:
+        # Pattern 1: "166 Chương 4: Các hệ thống bus tiêu biểu"
+        m_left = re.match(r"^(\d{1,3})\s+(.{5,})$", line)
+        if m_left and int(m_left.group(1)) <= 265 and not line.startswith("|"):
             book_page = m_left.group(1)
             hdr = m_left.group(2).strip()
             if "chuong" in strip_accents(hdr).lower():
@@ -113,9 +120,9 @@ def extract_running_header(text: str, pdf_page: int, prev_chapter: str, prev_sec
             header_idx_to_strip = idx
             break
 
-        # Pattern 2: "3.1 Phương tiện truyền dẫn 105" or "2.2 Chế độ truyền tải 25"
-        m_right = re.match(r"^(.{6,}?)\s+(\d{1,3})$", line)
-        if m_right and int(m_right.group(2)) <= 265:
+        # Pattern 2: "3.1 Phương tiện truyền dẫn 105"
+        m_right = re.match(r"^(.{5,}?)\s+(\d{1,3})$", line)
+        if m_right and int(m_right.group(2)) <= 265 and not line.startswith("|"):
             book_page = m_right.group(2)
             hdr = m_right.group(1).strip()
             if "chuong" in strip_accents(hdr).lower():
@@ -126,9 +133,11 @@ def extract_running_header(text: str, pdf_page: int, prev_chapter: str, prev_sec
             header_idx_to_strip = idx
             break
 
-    # Also scan full page for explicit Chapter / Section headings
-    for line in lines:
-        s = line.strip()
+    # Scan full page for explicit Chapter / Section headings (Markdown or plain text)
+    for raw_line in lines:
+        s = re.sub(r"^[#*_`\s]+|[#*_`\s]+$", "", raw_line.strip())
+        if not s or s.startswith("|"):
+            continue
         folded = strip_accents(s).lower()
         if "chuong" in folded and len(s) < 95:
             chapter = _canonicalize_chapter(s, chapter)
@@ -149,24 +158,70 @@ def extract_running_header(text: str, pdf_page: int, prev_chapter: str, prev_sec
     return book_page, chapter, section, body_text
 
 
-def split_paragraphs_with_overlap(text: str, max_chars: int = 950, overlap_chars: int = 200) -> list[str]:
-    """
-    Split text into coherent chunks preserving paragraphs and tables whenever possible.
-    """
+def _split_blocks_preserving_tables(text: str) -> list[str]:
+    """Split into paragraphs while keeping entire Markdown tables & LaTeX display blocks atomic."""
+    lines = text.split("\n")
+    blocks: list[str] = []
+    buf: list[str] = []
+    in_table = False
+
+    def flush():
+        nonlocal buf
+        joined = "\n".join(buf).strip()
+        if joined:
+            blocks.append(joined)
+        buf = []
+
+    for ln in lines:
+        stripped = ln.strip()
+        is_table_row = stripped.startswith("|") and stripped.endswith("|") and stripped.count("|") >= 2
+        if is_table_row:
+            if not in_table and buf:
+                # Keep table caption line directly attached to the table if immediately preceding
+                if len(buf) == 1 and re.search(r"b[ảa]ng\s+\d", buf[0], re.I):
+                    pass
+                else:
+                    flush()
+            in_table = True
+            buf.append(ln)
+        else:
+            if in_table:
+                flush()
+                in_table = False
+            if not stripped:
+                flush()
+            else:
+                buf.append(ln)
+    flush()
+    return blocks
+
+
+def split_paragraphs_with_overlap(text: str, max_chars: int = 850, overlap_chars: int = 180) -> list[str]:
+    """Split text into child chunks preserving paragraphs and keeping Markdown tables intact."""
     if len(text) <= max_chars:
         return [text] if text.strip() else []
 
-    paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
+    blocks = _split_blocks_preserving_tables(text)
     chunks: list[str] = []
     current = ""
 
-    for para in paragraphs:
-        # If a single paragraph is very long (e.g. dense page without blank lines), split by lines/sentences
-        if len(para) > max_chars:
+    for blk in blocks:
+        is_table = "\n|" in blk or blk.startswith("|")
+        # Never split an atomic Markdown table even if slightly > max_chars (up to 2200 chars)
+        if is_table and len(blk) <= 2200:
+            if current and len(current) + len(blk) + 2 <= max_chars + 350:
+                current = current + "\n\n" + blk
+            else:
+                if current.strip():
+                    chunks.append(current.strip())
+                current = blk
+            continue
+
+        if len(blk) > max_chars:
             if current.strip():
                 chunks.append(current.strip())
                 current = ""
-            lines = para.split("\n")
+            lines = blk.split("\n")
             buf = ""
             for ln in lines:
                 if len(buf) + len(ln) + 1 <= max_chars:
@@ -177,7 +232,6 @@ def split_paragraphs_with_overlap(text: str, max_chars: int = 950, overlap_chars
                         tail = buf[-overlap_chars:] if overlap_chars > 0 else ""
                         buf = (tail + "\n" + ln).strip()
                     else:
-                        # Extremely long single line: hard window split
                         for i in range(0, len(ln), max_chars - overlap_chars):
                             chunks.append(ln[i : i + max_chars].strip())
                         buf = ""
@@ -186,16 +240,15 @@ def split_paragraphs_with_overlap(text: str, max_chars: int = 950, overlap_chars
             continue
 
         if not current:
-            current = para
-        elif len(current) + len(para) + 2 <= max_chars:
-            current = current + "\n\n" + para
+            current = blk
+        elif len(current) + len(blk) + 2 <= max_chars:
+            current = current + "\n\n" + blk
         else:
             chunks.append(current.strip())
             tail = current[-overlap_chars:].strip() if overlap_chars > 0 else ""
-            # Start overlap cleanly on a word/line boundary
             if tail and " " in tail:
                 tail = tail[tail.find(" ") + 1 :]
-            current = (tail + "\n\n" + para).strip() if tail else para
+            current = (tail + "\n\n" + blk).strip() if tail else blk
 
     if current.strip():
         chunks.append(current.strip())
@@ -203,18 +256,22 @@ def split_paragraphs_with_overlap(text: str, max_chars: int = 950, overlap_chars
     return chunks
 
 
-def build_chunks_from_pages(
+def build_chunks_and_parents(
     pages: list[dict],
-    max_chars: int = 950,
-    overlap_chars: int = 200,
+    max_chars: int = 850,
+    overlap_chars: int = 180,
     curated_md_path: Path | None = None,
-) -> list[Chunk]:
-    """Convert OCR/VLM page records into structure-aware contextual chunks."""
+) -> tuple[list[Chunk], dict[str, dict]]:
+    """
+    Build Parent-Child contextual index:
+      - Child chunks (~850 chars) for sharp BM25 + BGE-M3 + Reranker matching
+      - Parent records (full cleaned page + header) for rich formula/table expansion at inference time
+    """
     chunks: list[Chunk] = []
+    parents: dict[str, dict] = {}
     cur_chapter = "Mở đầu / Mục lục"
     cur_section = ""
 
-    # Track across pages so multi-page continuity is preserved
     for rec in sorted(pages, key=lambda r: r["pdf_page"]):
         pdf_page = int(rec["pdf_page"])
         raw_text = rec.get("text", "") or ""
@@ -228,17 +285,32 @@ def build_chunks_from_pages(
         if len(body) < 25:
             continue
 
-        # Also update section dynamically per sub-chunk if a new heading appears mid-page
+        parent_id = f"page_{pdf_page:03d}"
+        page_header = f"[{cur_chapter}"
+        if cur_section:
+            page_header += f" | {cur_section}"
+        page_header += f" | Trang sách {book_page} (PDF {pdf_page})]"
+
+        parents[parent_id] = {
+            "parent_id": parent_id,
+            "pdf_page": pdf_page,
+            "book_page": book_page,
+            "chapter": cur_chapter,
+            "section": cur_section,
+            "context_header": page_header,
+            "text": body,
+        }
+
         parts = split_paragraphs_with_overlap(body, max_chars=max_chars, overlap_chars=overlap_chars)
         for idx, part in enumerate(parts):
-            # Check if this chunk starts a new numbered section
-            for ln in part.split("\n")[:4]:
-                m_sec = re.match(r"^([1-5]\.\d+(?:\.\d+)?)\s+([A-ZÀ-Ỹa-zà-ỹ0-9].{2,80})$", ln.strip())
-                if m_sec and len(ln.strip()) < 95:
+            for raw_ln in part.split("\n")[:4]:
+                ln = re.sub(r"^[#*_`\s]+|[#*_`\s]+$", "", raw_ln.strip())
+                m_sec = re.match(r"^([1-5]\.\d+(?:\.\d+)?)\s+([A-ZÀ-Ỹa-zà-ỹ0-9].{2,80})$", ln)
+                if m_sec and len(ln) < 95:
                     ch_num = int(m_sec.group(1).split(".")[0])
                     if ch_num in CHAPTER_MAP:
                         cur_chapter = CHAPTER_MAP[ch_num]
-                    cur_section = f"{m_sec.group(1)} {m_sec.group(2).strip()}"
+                    cur_section = f"{m_sec.group(1)} {re.sub(r'\s+\d{1,3}$', '', m_sec.group(2).strip())}"
                     break
 
             header = f"[{cur_chapter}"
@@ -256,19 +328,29 @@ def build_chunks_from_pages(
                     text=part,
                     context_header=header,
                     search_text=f"{header}\n{part}",
+                    parent_id=parent_id,
                 )
             )
 
-    # Optionally include curated high-precision tables & formulas extracted from the textbook
     if curated_md_path and curated_md_path.exists():
         md_text = curated_md_path.read_text(encoding="utf-8")
         sections = [s.strip() for s in re.split(r"\n---\n", md_text) if s.strip()]
         for i, sec in enumerate(sections):
             first_line = sec.splitlines()[0].lstrip("# ").strip()
             header = f"[Tổng hợp công thức & bảng chuẩn từ giáo trình | {first_line}]"
+            pid = f"curated_{i:03d}"
+            parents[pid] = {
+                "parent_id": pid,
+                "pdf_page": 0,
+                "book_page": "Tổng hợp",
+                "chapter": "Công thức & Bảng chuẩn",
+                "section": first_line,
+                "context_header": header,
+                "text": sec,
+            }
             chunks.append(
                 Chunk(
-                    chunk_id=f"curated_{i:03d}",
+                    chunk_id=pid,
                     pdf_page=0,
                     book_page="Tổng hợp",
                     chapter="Công thức & Bảng chuẩn",
@@ -276,19 +358,41 @@ def build_chunks_from_pages(
                     text=sec,
                     context_header=header,
                     search_text=f"{header}\n{sec}",
+                    parent_id=pid,
                 )
             )
 
+    return chunks, parents
+
+
+def build_chunks_from_pages(
+    pages: list[dict],
+    max_chars: int = 850,
+    overlap_chars: int = 180,
+    curated_md_path: Path | None = None,
+) -> list[Chunk]:
+    chunks, _ = build_chunks_and_parents(pages, max_chars, overlap_chars, curated_md_path)
     return chunks
 
 
-def save_chunks(chunks: list[Chunk], out_path: Path) -> None:
+def save_chunks(chunks: list[Chunk], out_path: Path, parents: dict[str, dict] | None = None) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump([asdict(c) for c in chunks], f, ensure_ascii=False, indent=2)
+    if parents is not None:
+        parents_path = out_path.parent / "parents.json"
+        with open(parents_path, "w", encoding="utf-8") as f:
+            json.dump(parents, f, ensure_ascii=False, indent=2)
 
 
 def load_chunks(path: Path) -> list[Chunk]:
     with open(path, "r", encoding="utf-8") as f:
         raw = json.load(f)
     return [Chunk(**item) for item in raw]
+
+
+def load_parents(path: Path) -> dict[str, dict]:
+    if not path.exists():
+        return {}
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)

@@ -213,6 +213,12 @@
                 <option value="off">Tắt</option>
               </select>
             </label>
+            <label>Suy luận:
+              <select id="voteMode">
+                <option value="on">Chính xác cao (3 lượt Voting)</option>
+                <option value="off">Nhanh (1 lượt)</option>
+              </select>
+            </label>
             <button class="btn btn-primary" id="solveBtn" onclick="solveQuestion()">
               ▶ Giải ngay (Ctrl+Enter)
             </button>
@@ -414,6 +420,7 @@
 
       const calcMode = document.getElementById('calcMode').value;
       const force_calculator = calcMode === 'on' ? true : (calcMode === 'off' ? false : null);
+      const use_voting = document.getElementById('voteMode').value === 'on';
 
       try {
         const res = await fetch('/api/solve', {
@@ -422,7 +429,8 @@
           body: JSON.stringify({
             raw_text: raw,
             question_type: document.getElementById('qType').value,
-            force_calculator
+            force_calculator,
+            use_voting
           })
         });
         const d = await res.json();
@@ -453,8 +461,9 @@
       document.getElementById('ansTypeLabel').textContent =
         `ĐÁP ÁN ĐỀ XUẤT • ${typeMap[d.question_type] || d.question_type}` + (d.used_calculator ? ' • 🧮 PYTHON CALC' : '');
       document.getElementById('ansText').textContent = d.answer_text || '';
+      const cons = d.consensus ? ` • 🎯 ${d.consensus}` : '';
       document.getElementById('ansSub').textContent =
-        `Thời gian xử lý: ${(d.latency_ms / 1000).toFixed(2)}s • Model: ${d.model || ''}` + (d.warning ? ` • ⚠️ ${d.warning}` : '');
+        `Thời gian xử lý: ${(d.latency_ms / 1000).toFixed(2)}s${cons} • Model: ${d.model || ''}` + (d.warning ? ` • ⚠️ ${d.warning}` : '');
 
       // Calculator card
       const calcCard = document.getElementById('calcCard');

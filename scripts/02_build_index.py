@@ -1,21 +1,18 @@
 #!/usr/bin/env python3
 """
-Build the structure-aware chunks JSON (and optionally pre-compute BGE-M3 dense embeddings)
-from either Colab Pro VLM OCR output (preferred) or Tesseract baseline OCR output.
-
-Usage:
-    python scripts/02_build_index.py
-    python scripts/02_build_index.py --input data/processed/book_ocr_vlm.json --compute-embeddings
+v2 Index Builder: Builds Parent-Child contextual index (chunks.json + parents.json)
+from Colab Pro VLM OCR output (book_ocr_vlm.json, preferred) or Tesseract OCR baseline.
 """
 
 import argparse
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.chunking import build_chunks_from_pages, save_chunks
+from src.chunking import build_chunks_and_parents, save_chunks
 from src.config import settings
 
 
@@ -28,8 +25,8 @@ def main():
     )
     parser.add_argument("--curated", default="data/processed/curated_formulas_tables.md")
     parser.add_argument("--out-chunks", default=str(settings.chunks_path))
-    parser.add_argument("--max-chars", type=int, default=950)
-    parser.add_argument("--overlap", type=int, default=200)
+    parser.add_argument("--max-chars", type=int, default=850)
+    parser.add_argument("--overlap", type=int, default=180)
     parser.add_argument("--compute-embeddings", action="store_true")
     parser.add_argument("--embed-model", default=settings.embed_model)
     args = parser.parse_args()
@@ -48,7 +45,7 @@ def main():
         pages = json.load(f)
 
     curated_path = Path(args.curated)
-    chunks = build_chunks_from_pages(
+    chunks, parents = build_chunks_and_parents(
         pages,
         max_chars=args.max_chars,
         overlap_chars=args.overlap,
@@ -56,16 +53,15 @@ def main():
     )
 
     out_path = Path(args.out_chunks)
-    save_chunks(chunks, out_path)
-    print(f"Built {len(chunks)} contextual chunks from {in_path.name} -> {out_path}")
+    save_chunks(chunks, out_path, parents=parents)
+    print(f"Built {len(chunks)} child chunks + {len(parents)} parent pages from {in_path.name} -> {out_path.parent}")
 
-    # Print chapter distribution
-    from collections import Counter
     ch_counts = Counter(c.chapter for c in chunks)
     for ch, cnt in sorted(ch_counts.items()):
         print(f"  - {ch}: {cnt} chunks")
 
     if args.compute_embeddings:
+        import hashlib
         import numpy as np
         import torch
         from sentence_transformers import SentenceTransformer
@@ -79,7 +75,9 @@ def main():
         ).astype(np.float32)
         emb_path = out_path.parent / "embeddings.npy"
         np.save(emb_path, embs)
-        print(f"Saved embeddings {embs.shape} -> {emb_path}")
+        chunks_hash = hashlib.sha256(out_path.read_bytes()).hexdigest()[:16]
+        emb_path.with_suffix(".sha256").write_text(chunks_hash)
+        print(f"Saved embeddings {embs.shape} (hash={chunks_hash}) -> {emb_path}")
 
 
 if __name__ == "__main__":

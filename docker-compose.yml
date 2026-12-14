@@ -79,6 +79,9 @@ services:
       - EMBEDDINGS_PATH=/app/data/index_cache/embeddings.npy
       - ENABLE_DENSE=1
       - ENABLE_RERANKER=1
+      - ENABLE_PARENT_EXPANSION=1
+      - ENABLE_SELF_CONSISTENCY=1
+      - CONSISTENCY_SAMPLES=3
       - DEVICE=cuda
       - FINAL_TOP_K=7
       - HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-0}

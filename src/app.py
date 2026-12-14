@@ -59,6 +59,7 @@ class SolveRequest(BaseModel):
     options: dict[str, str] = Field(default_factory=dict)
     question_type: str = "auto"  # auto | single | multi | true_false
     force_calculator: bool | None = None
+    use_voting: bool | None = None
     top_k: int | None = None
 
 
@@ -113,11 +114,14 @@ async def health():
         "team": settings.team_name,
         "offline_mode": True,
         "chunks_loaded": len(retriever.chunks),
+        "parents_loaded": len(retriever.parents),
         "bm25_ready": retriever.bm25_exact is not None,
         "dense_ready": retriever.dense_ready,
         "dense_model": settings.embed_model if retriever.dense_ready else None,
         "reranker_ready": retriever.reranker_ready,
         "rerank_model": settings.rerank_model if retriever.reranker_ready else None,
+        "voting_enabled": settings.enable_self_consistency,
+        "voting_samples": settings.consistency_samples,
         "device": retriever.device,
         "llm_model": settings.llm_model,
         "llm": llm_status,
@@ -157,6 +161,7 @@ async def solve_endpoint(req: SolveRequest):
         options=options,
         question_type=q_type,
         force_calculator=req.force_calculator,
+        use_voting=req.use_voting,
         top_k=req.top_k,
     )
     return result.to_dict()

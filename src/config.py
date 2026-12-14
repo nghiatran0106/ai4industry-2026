@@ -1,4 +1,4 @@
-"""Central configuration for AI4Industry 2026 Offline RAG System."""
+"""Central configuration for AI4Industry 2026 Offline RAG System (v2)."""
 
 from __future__ import annotations
 
@@ -25,6 +25,12 @@ class Settings:
             str(Path(__file__).resolve().parent.parent / "data" / "index" / "chunks.json"),
         )
     )
+    parents_path: Path = Path(
+        os.getenv(
+            "PARENTS_PATH",
+            str(Path(__file__).resolve().parent.parent / "data" / "index" / "parents.json"),
+        )
+    )
     embeddings_path: Path = Path(
         os.getenv(
             "EMBEDDINGS_PATH",
@@ -46,6 +52,12 @@ class Settings:
     llm_temperature: float = float(os.getenv("LLM_TEMPERATURE", "0.05"))
     llm_max_tokens: int = int(os.getenv("LLM_MAX_TOKENS", "1024"))
 
+    # v2 Reasoning: Parallel Self-Consistency Voting & Parent-Child Expansion
+    enable_self_consistency: bool = _env_bool("ENABLE_SELF_CONSISTENCY", True)
+    consistency_samples: int = int(os.getenv("CONSISTENCY_SAMPLES", "3"))
+    enable_parent_expansion: bool = _env_bool("ENABLE_PARENT_EXPANSION", True)
+    parent_expand_top_n: int = int(os.getenv("PARENT_EXPAND_TOP_N", "4"))
+
     # Retrieval models (100% offline local weights)
     embed_model: str = os.getenv("EMBED_MODEL", "BAAI/bge-m3")
     rerank_model: str = os.getenv("RERANK_MODEL", "BAAI/bge-reranker-v2-m3")
@@ -54,9 +66,9 @@ class Settings:
     device: str = os.getenv("DEVICE", "auto")  # auto | cuda | cpu
 
     # RAG Hyperparameters
-    bm25_top_k: int = int(os.getenv("BM25_TOP_K", "25"))
-    dense_top_k: int = int(os.getenv("DENSE_TOP_K", "25"))
-    rerank_candidates: int = int(os.getenv("RERANK_CANDIDATES", "24"))
+    bm25_top_k: int = int(os.getenv("BM25_TOP_K", "28"))
+    dense_top_k: int = int(os.getenv("DENSE_TOP_K", "28"))
+    rerank_candidates: int = int(os.getenv("RERANK_CANDIDATES", "28"))
     final_top_k: int = int(os.getenv("FINAL_TOP_K", "7"))
     rrf_k: int = int(os.getenv("RRF_K", "60"))
 

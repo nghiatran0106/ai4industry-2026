@@ -1,5 +1,6 @@
-"""Automated unit & integration tests for AI4Industry 2026 Offline RAG pipeline."""
+"""Automated unit & integration tests for AI4Industry 2026 Offline RAG pipeline (v2)."""
 
+import asyncio
 import os
 import sys
 from pathlib import Path
@@ -17,7 +18,7 @@ from src.app import _load_sample_docx, app
 from src.calculator import run_safe_calculation
 from src.config import Settings
 from src.retriever import HybridRetriever
-from src.solver import parse_raw_question
+from src.solver import OfflineRAGSolver, _format_context, parse_raw_question
 
 
 def test_safe_calculator_q4_physics():
@@ -51,12 +52,11 @@ def test_parse_all_10_sample_questions():
     assert len(samples) == 10
 
     parsed = [parse_raw_question(s["raw_text"]) for s in samples]
-    # Verify types
     assert parsed[0].question_type == "single"
     assert parsed[1].question_type == "multi"
     assert parsed[2].question_type == "single"
     assert parsed[3].question_type == "single"
-    assert parsed[3].needs_calculation is True  # Q4 cable propagation delay calculation
+    assert parsed[3].needs_calculation is True
     assert parsed[4].question_type == "single"
     assert parsed[5].question_type == "multi"
     assert parsed[6].question_type == "single"
@@ -64,7 +64,6 @@ def test_parse_all_10_sample_questions():
     assert parsed[8].question_type == "true_false"
     assert parsed[9].question_type == "true_false"
 
-    # Verify options parsed cleanly for all 10
     for i, pq in enumerate(parsed):
         if pq.question_type == "true_false":
             assert set(pq.options.keys()) == {"A", "B"}, f"Q{i+1}: {pq.options}"
@@ -72,11 +71,12 @@ def test_parse_all_10_sample_questions():
             assert set(pq.options.keys()) == {"A", "B", "C", "D"}, f"Q{i+1}: {pq.options}"
 
 
-def test_retrieval_recall_on_sample_questions():
+def test_parent_child_retrieval_recall_on_sample_questions():
     cfg = Settings()
     ret = HybridRetriever(cfg)
     ret.load()
     assert len(ret.chunks) > 500
+    assert len(ret.parents) > 200
 
     samples = _load_sample_docx(cfg.sample_questions_path)
     expected_keywords = {
@@ -94,8 +94,74 @@ def test_retrieval_recall_on_sample_questions():
     for s in samples:
         pq = parse_raw_question(s["raw_text"])
         hits = ret.retrieve_for_mcq(pq.question, pq.options, pq.question_type, top_k=5)
+        assert hits and hits[0].parent_text, f"Q{s['id']} missing parent_text"
+        ctx = _format_context(hits, expand_parents=True, parent_expand_top_n=3)
+        assert "Toàn trang gốc" in ctx
         joined = " ".join(h.chunk.search_text.lower() for h in hits)
         assert any(kw in joined for kw in expected_keywords[s["id"]]), f"Q{s['id']} missed retrieval keywords"
+
+
+def test_voting_and_judge_resolution():
+    cfg = Settings()
+    ret = HybridRetriever(cfg)
+    ret.load()
+    solver = OfflineRAGSolver(ret, cfg)
+
+    # Simulate 3 parallel calls disagreeing (A, B, A) -> Judge picks A
+    replies = iter([
+        '```json\n{"answers": ["A"], "reasoning": "Path 1", "citations": ["Trang 5"]}\n```',
+        '```json\n{"answers": ["B"], "reasoning": "Path 2", "citations": ["Trang 5"]}\n```',
+        '```json\n{"answers": ["A"], "reasoning": "Path 3", "citations": ["Trang 5"]}\n```',
+        '```json\n{"answers": ["A"], "reasoning": "Judge verified A", "citations": ["Trang 5"]}\n```',
+    ])
+
+    async def fake_chat(prompt, max_tokens=None, temperature=None):
+        return next(replies)
+
+    solver._chat_completion = fake_chat  # type: ignore[method-assign]
+    res = asyncio.run(
+        solver.solve(
+            question="Trong mô hình phân cấp chức năng, thứ tự từ dưới lên trên là gì?",
+            options={"A": "Bus trường -> Bus hệ thống", "B": "Ngược lại", "C": "X", "D": "Y"},
+            question_type="single",
+            force_calculator=False,
+            use_voting=True,
+        )
+    )
+    assert res.answers == ["A"]
+    assert "Judge" in res.consensus
+
+
+def test_calculator_self_correction():
+    cfg = Settings()
+    ret = HybridRetriever(cfg)
+    ret.load()
+    solver = OfflineRAGSolver(ret, cfg)
+
+    replies = iter([
+        # First code attempt has deliberate syntax/runtime error
+        "```python\nval = 1 / 0\nprint(val)\n```",
+        # Auto-fix attempt succeeds
+        "```python\nimport math\nratio = (600 / (3e8 / math.sqrt(2.3))) / (1 / 500e3)\nprint(round(ratio, 2))\n```",
+        # Final answer (1-pass)
+        '```json\n{"answers": ["A"], "reasoning": "ratio=1.52 ~ 1.5", "citations": ["Trang 19"]}\n```',
+    ])
+
+    async def fake_chat(prompt, max_tokens=None, temperature=None):
+        return next(replies)
+
+    solver._chat_completion = fake_chat  # type: ignore[method-assign]
+    res = asyncio.run(
+        solver.solve(
+            question="Một tuyến cáp Polyethylen (ε = 2,3) dài l = 600 m, v = 500 kbit/s. Tỷ số TS/TB bằng bao nhiêu?",
+            options={"A": "1,5", "B": "0,5", "C": "3,0", "D": "0,15"},
+            question_type="single",
+            force_calculator=True,
+            use_voting=False,
+        )
+    )
+    assert res.answers == ["A"]
+    assert "1.52" in res.calc_output
 
 
 def test_fastapi_endpoints():
@@ -104,6 +170,7 @@ def test_fastapi_endpoints():
         assert r.status_code == 200
         data = r.json()
         assert data["chunks_loaded"] > 500
+        assert data["parents_loaded"] > 200
         assert data["offline_mode"] is True
 
         r2 = client.get("/")
