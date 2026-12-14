@@ -34,6 +34,9 @@ class Chunk:
     context_header: str
     search_text: str
     parent_id: str = ""
+    line_start: int = 1
+    line_end: int = 1
+    total_lines: int = 1
 
 
 def strip_accents(text: str) -> str:
@@ -301,7 +304,11 @@ def build_chunks_and_parents(
             "text": body,
         }
 
+        body_lines = [ln for ln in body.splitlines() if ln.strip()]
+        total_lines = max(1, len(body_lines))
+
         parts = split_paragraphs_with_overlap(body, max_chars=max_chars, overlap_chars=overlap_chars)
+        search_cursor = 0
         for idx, part in enumerate(parts):
             for raw_ln in part.split("\n")[:4]:
                 ln = re.sub(r"^[#*_`\s]+|[#*_`\s]+$", "", raw_ln.strip())
@@ -313,10 +320,22 @@ def build_chunks_and_parents(
                     cur_section = f"{m_sec.group(1)} {re.sub(r'\s+\d{1,3}$', '', m_sec.group(2).strip())}"
                     break
 
+            # Locate exact line range [line_start, line_end] within the page body
+            part_lines = [ln.strip() for ln in part.splitlines() if ln.strip()]
+            first_key = part_lines[0][:40] if part_lines else ""
+            l_start = search_cursor + 1
+            if first_key:
+                for li in range(max(0, search_cursor - 4), len(body_lines)):
+                    if first_key in body_lines[li] or body_lines[li][:35] in part:
+                        l_start = li + 1
+                        break
+            l_end = min(total_lines, l_start + max(1, len(part_lines)) - 1)
+            search_cursor = max(search_cursor, l_end - 2)
+
             header = f"[{cur_chapter}"
             if cur_section:
                 header += f" | {cur_section}"
-            header += f" | Trang sách {book_page} (PDF {pdf_page})]"
+            header += f" | Trang sách {book_page} · Dòng {l_start}-{l_end}/{total_lines} (PDF {pdf_page})]"
 
             chunks.append(
                 Chunk(
@@ -329,6 +348,9 @@ def build_chunks_and_parents(
                     context_header=header,
                     search_text=f"{header}\n{part}",
                     parent_id=parent_id,
+                    line_start=l_start,
+                    line_end=l_end,
+                    total_lines=total_lines,
                 )
             )
 

@@ -1,0 +1,373 @@
+[
+  {
+    "id": "H01",
+    "chapter": "Chương 3",
+    "book_page": "105",
+    "category": "trap_true_false",
+    "difficulty": "hard",
+    "question_type": "true_false",
+    "raw_text": "Câu H01. (Đúng/sai) Cáp đôi dây xoắn có vỏ bọc chống nhiễu (STP) với chuẩn RS-485 có thể đạt đồng thời tốc độ truyền tối đa (10–12 Mbit/s) và chiều dài dây dẫn tối đa 3000 m không cần bộ lặp.\nA. Đúng     B. Sai",
+    "gold": [
+      "B"
+    ]
+  },
+  {
+    "id": "H02",
+    "chapter": "Chương 2",
+    "book_page": "72",
+    "category": "trap_true_false",
+    "difficulty": "hard",
+    "question_type": "true_false",
+    "raw_text": "Câu H02. (Đúng/sai) Trong phương pháp bảo toàn dữ liệu bằng bit chẵn lẻ hai chiều (2D parity bit), khi có 2 bit bị lỗi nằm trên cùng một hàng hoặc cùng một cột thì bên nhận vừa phát hiện được vừa tự động sửa được lỗi đó.\nA. Đúng     B. Sai",
+    "gold": [
+      "B"
+    ]
+  },
+  {
+    "id": "H03",
+    "chapter": "Chương 4",
+    "book_page": "232",
+    "category": "trap_true_false",
+    "difficulty": "hard",
+    "question_type": "true_false",
+    "raw_text": "Câu H03. (Đúng/sai) Trong Fast Ethernet (100 Mbit/s), thời gian bit giảm 10 lần từ 100 ns xuống 10 ns và tất cả các hệ Fast Ethernet chuẩn đều hỗ trợ trực tiếp cáp đồng trục 10BASE5 và 10BASE2.\nA. Đúng     B. Sai",
+    "gold": [
+      "B"
+    ]
+  },
+  {
+    "id": "H04",
+    "chapter": "Chương 2",
+    "book_page": "19",
+    "category": "trap_true_false",
+    "difficulty": "hard",
+    "question_type": "true_false",
+    "raw_text": "Câu H04. (Đúng/sai) Thời gian lan truyền tín hiệu TS có quan hệ tỷ lệ nghịch trực tiếp với tốc độ truyền bit v của hệ thống mạng.\nA. Đúng     B. Sai",
+    "gold": [
+      "B"
+    ]
+  },
+  {
+    "id": "H05",
+    "chapter": "Chương 3",
+    "book_page": "129",
+    "category": "trap_true_false",
+    "difficulty": "hard",
+    "question_type": "true_false",
+    "raw_text": "Câu H05. (Đúng/sai) Khi sử dụng Router để liên kết hai mạng con, hai mạng này bắt buộc phải giống nhau ở cả lớp 1 (vật lý), lớp 2 (liên kết dữ liệu) và lớp 3 (lớp mạng).\nA. Đúng     B. Sai",
+    "gold": [
+      "B"
+    ]
+  },
+  {
+    "id": "H06",
+    "chapter": "Chương 4",
+    "book_page": "227",
+    "category": "trap_true_false",
+    "difficulty": "hard",
+    "question_type": "true_false",
+    "raw_text": "Câu H06. (Đúng/sai) Trong mạng Ethernet (IEEE 802.3) dùng cơ chế CSMA/CD, mỗi khi bổ sung hoặc tháo tách một trạm khỏi mạng thì bắt buộc phải cấu hình lại địa chỉ cho toàn bộ các trạm còn lại.\nA. Đúng     B. Sai",
+    "gold": [
+      "B"
+    ]
+  },
+  {
+    "id": "H07",
+    "chapter": "Chương 3",
+    "book_page": "105",
+    "category": "trap_negation",
+    "difficulty": "hard",
+    "question_type": "single",
+    "raw_text": "Câu H07. (Chọn 1 đáp án) Theo Bảng 3.1 (Một số kiểu cáp STP theo chuẩn AWG), phát biểu nào sau đây là SAI?\nA. Cáp 28 AWG có tiết diện 0,08 mm² và điện trở 0,436 Ω/m\nB. Cáp 24 AWG có đường kính dây 0,51 mm và điện trở 0,178 Ω/m\nC. Cáp 20 AWG có tiết diện 0,50 mm², đường kính 0,80 mm và điện trở 0,070 Ω/m\nD. Cáp có chỉ số AWG càng lớn (ví dụ 28 AWG so với 20 AWG) thì đường kính lõi đồng càng lớn và điện trở càng nhỏ",
+    "gold": [
+      "D"
+    ]
+  },
+  {
+    "id": "H08",
+    "chapter": "Chương 4",
+    "book_page": "236",
+    "category": "trap_negation",
+    "difficulty": "hard",
+    "question_type": "single",
+    "raw_text": "Câu H08. (Chọn 1 đáp án) Dựa vào Bảng 4.12 so sánh Industrial Ethernet (Synergetic) và Ethernet văn phòng, phát biểu nào sau đây là SAI?\nA. Industrial Ethernet hỗ trợ các kiểu bộ nối DB-9 vặn ốc, RJ-45, quang và vỏ hộp công nghiệp\nB. Sản phẩm Industrial Ethernet làm việc trong dải nhiệt độ 0°C..+60°C, rộng hơn mức 5°C..+40°C của Ethernet văn phòng\nC. Hub và Router Industrial Ethernet dùng nguồn 24 VDC, trong khi Ethernet văn phòng dùng nguồn 110/220 VAC\nD. Sản phẩm Ethernet văn phòng sử dụng nguồn 24 VDC và hỗ trợ dải nhiệt độ làm việc rộng 0°C..+60°C cùng bảng mạch nhiều lớp kháng nhiễu",
+    "gold": [
+      "D"
+    ]
+  },
+  {
+    "id": "H09",
+    "chapter": "Chương 2",
+    "book_page": "91",
+    "category": "trap_negation",
+    "difficulty": "hard",
+    "question_type": "single",
+    "raw_text": "Câu H09. (Chọn 1 đáp án) Phát biểu nào sau đây là SAI khi so sánh chuẩn truyền dẫn RS-422 với RS-485 và RS-232?\nA. Để thực hiện truyền hai chiều toàn phần (full-duplex) với RS-422 cần hai đôi dây\nB. RS-422 cho phép nhiều trạm phát đồng thời trên cùng một đôi dây theo cơ chế đa chủ tương tự RS-485\nC. Trong ghép nối điểm-nhiều điểm, RS-422 chỉ có duy nhất một trạm phát và tối đa 10 trạm nhận\nD. Trong thực tế RS-422 thường dùng ghép nối điểm-điểm thay thế RS-232 cho khoảng cách lớn và tốc độ cao hơn",
+    "gold": [
+      "B"
+    ]
+  },
+  {
+    "id": "H10",
+    "chapter": "Chương 4",
+    "book_page": "166",
+    "category": "trap_negation",
+    "difficulty": "hard",
+    "question_type": "single",
+    "raw_text": "Câu H10. (Chọn 1 đáp án) Về cấu trúc khung dữ liệu và khung lỗi của mạng CAN, phát biểu nào sau đây là SAI?\nA. Ô kiểm soát lỗi CRC dài 15 bit kèm 1 bit lặn phân cách, với đa thức bậc 15\nB. Ô điều khiển dài 6 bit, trong đó 4 bit cuối mã hóa chiều dài dữ liệu từ 0..8 byte\nC. Ô dữ liệu của CAN có chiều dài cố định 16 byte và kết thúc khung bằng 7 bit trội\nD. Một trạm ở trạng thái lỗi chủ động gửi cờ lỗi gồm 6 bit trội liền nhau, còn lỗi bị động gồm 6 bit lặn liền nhau",
+    "gold": [
+      "C"
+    ]
+  },
+  {
+    "id": "H11",
+    "chapter": "Chương 4",
+    "book_page": "212-214",
+    "category": "trap_negation",
+    "difficulty": "hard",
+    "question_type": "single",
+    "raw_text": "Câu H11. (Chọn 1 đáp án) Phát biểu nào sau đây là SAI về chuẩn Foundation Fieldbus (FF)?\nA. Phiên bản H1 của Foundation Fieldbus chạy ở tốc độ cố định 100 Mbit/s trên cáp đồng trục 10BASE5\nB. Lớp vật lý của Foundation Fieldbus H1 dựa trên IEC 1158-2 (IEC 61158-2) với tốc độ 31,25 kbit/s\nC. Phiên bản tốc độ cao hơn của Foundation Fieldbus là High-Speed Ethernet (HSE)\nD. Fieldbus Foundation được thành lập cuối năm 1994 từ sự hợp nhất các đại diện Bắc Mỹ của ISP và WorldFIP",
+    "gold": [
+      "A"
+    ]
+  },
+  {
+    "id": "H12",
+    "chapter": "Chương 3",
+    "book_page": "127-130",
+    "category": "trap_negation",
+    "difficulty": "hard",
+    "question_type": "single",
+    "raw_text": "Câu H12. (Chọn 1 đáp án) Về vai trò của các thiết bị liên kết mạng theo mô hình OSI, phát biểu nào sau đây là SAI?\nA. Router liên kết hai mạng trên cơ sở lớp 3 và xác định đường đi tối ưu cho gói dữ liệu\nB. Bộ lặp (Repeater) khuếch đại và hồi phục tín hiệu ở lớp vật lý để mở rộng chiều dài cáp và số trạm\nC. Cầu nối (Bridge) liên kết các mạng con ở lớp 2 khi lớp điều khiển liên kết logic (LLC) tương thích\nD. Bộ lặp (Repeater) thực hiện tìm đường đi tối ưu (routing) giữa các mạng có giao thức lớp 3 khác nhau",
+    "gold": [
+      "D"
+    ]
+  },
+  {
+    "id": "H13",
+    "chapter": "Chương 2",
+    "book_page": "100",
+    "category": "hard_table",
+    "difficulty": "hard",
+    "question_type": "single",
+    "raw_text": "Câu H13. (Chọn 1 đáp án) Theo Bảng 2.7 (Chiều dài cáp dẫn theo IEC 1158-2), với bộ cung cấp nguồn Kiểu IV (24 V), nếu tổng dòng tiêu hao tối đa là 500 mA và dùng cáp tiết diện 0,8 mm² thì chiều dài cáp tối đa bằng bao nhiêu (so với khi dùng cáp 1,5 mm²)?\nA. 400 m (còn với tiết diện 1,5 mm² là 500 m)\nB. 1900 m (còn với tiết diện 1,5 mm² là 650 m)\nC. 650 m (còn với tiết diện 1,5 mm² là 1900 m)\nD. 1300 m (còn với tiết diện 1,5 mm² là 1500 m)",
+    "gold": [
+      "C"
+    ]
+  },
+  {
+    "id": "H14",
+    "chapter": "Chương 2",
+    "book_page": "100",
+    "category": "hard_table",
+    "difficulty": "hard",
+    "question_type": "single",
+    "raw_text": "Câu H14. (Chọn 1 đáp án) Theo Bảng 2.7 (Chiều dài cáp dẫn theo IEC 1158-2), khi dùng bộ nguồn Kiểu III (13,5 V; dòng tối đa 250 mA), chiều dài tối đa với cáp 0,8 mm² và cáp 1,5 mm² lần lượt là bao nhiêu?\nA. 1300 m và 1900 m\nB. 400 m và 500 m\nC. 900 m và 1000 m\nD. 900 m và 1500 m",
+    "gold": [
+      "B"
+    ]
+  },
+  {
+    "id": "H15",
+    "chapter": "Chương 4",
+    "book_page": "232",
+    "category": "hard_table",
+    "difficulty": "hard",
+    "question_type": "single",
+    "raw_text": "Câu H15. (Chọn 1 đáp án) Theo Bảng 4.11 về các loại cáp Fast Ethernet thông dụng, loại nào dùng đôi dây xoắn hạng 3 (Cat 3), loại nào dùng đôi dây xoắn hạng 5 (Cat 5) và chiều dài đoạn tối đa của 100BASE-FX là bao nhiêu?\nA. 100BASE-T4 dùng hạng 3 (100 m), 100BASE-TX dùng hạng 5 (100 m), 100BASE-FX cáp quang dài tối đa 2000 m\nB. 100BASE-T4 dùng cáp quang (2000 m), 100BASE-FX dùng đôi dây xoắn hạng 5 (100 m)\nC. Cả 100BASE-T4 và 100BASE-TX đều dùng cáp đồng trục, 100BASE-FX dài 1000 m\nD. 100BASE-TX dùng hạng 3 (200 m), 100BASE-T4 dùng hạng 5 (500 m), 100BASE-FX dài 100 m",
+    "gold": [
+      "A"
+    ]
+  },
+  {
+    "id": "H16",
+    "chapter": "Chương 4",
+    "book_page": "225",
+    "category": "hard_table",
+    "difficulty": "hard",
+    "question_type": "single",
+    "raw_text": "Câu H16. (Chọn 1 đáp án) Trong ký hiệu tên hiệu chuẩn Ethernet cổ điển `10BASE5`, các thành phần `10`, `BASE` và `5` lần lượt biểu thị điều gì?\nA. 10 lớp OSI, kiến trúc cơ sở, tốc độ 5 Mbit/s\nB. 10 trạm tối đa, truyền tải dải rộng (broadband), 5 đôi dây xoắn\nC. Tốc độ truyền tối đa 10 Mbit/s, truyền tải dải cơ sở (baseband), chiều dài tối đa một đoạn cáp đồng trục dày 500 m\nD. Tốc độ 10 kbit/s, truyền dải mang, cáp quang dài 5 km",
+    "gold": [
+      "C"
+    ]
+  },
+  {
+    "id": "H17",
+    "chapter": "Chương 2",
+    "book_page": "75",
+    "category": "hard_table",
+    "difficulty": "hard",
+    "question_type": "single",
+    "raw_text": "Câu H17. (Chọn 1 đáp án) Khoảng cách Hamming (HD) của phương pháp kiểm tra bit chẵn lẻ một chiều (1D parity) và mã CRC lớp FT2 dạng (8i+8, 8i) lần lượt bằng bao nhiêu?\nA. HD = 4 (1D parity) và HD = 2 (mã CRC lớp FT2)\nB. HD = 2 (1D parity) và HD = 4 (mã CRC lớp FT2)\nC. HD = 1 (1D parity) và HD = 2 (mã CRC lớp FT2)\nD. Cả hai đều có HD = 8",
+    "gold": [
+      "B"
+    ]
+  },
+  {
+    "id": "H18",
+    "chapter": "Chương 4",
+    "book_page": "136-139",
+    "category": "hard_table",
+    "difficulty": "hard",
+    "question_type": "single",
+    "raw_text": "Câu H18. (Chọn 1 đáp án) Trong mạng PROFIBUS-PA sử dụng kỹ thuật truyền dẫn MBP (IEC 1158-2) cho môi trường an toàn cháy nổ, vì công suất nguồn nuôi hạn chế nên số lượng thiết bị trường ghép nối thực tế thông thường là bao nhiêu (so với giới hạn lý thuyết 32 trạm/đoạn)?\nA. Thông thường 8–10 thiết bị trường\nB. Tối đa 2 thiết bị trường trên toàn mạng\nC. Luôn ghép đủ 126 thiết bị trường trên 1 đoạn cáp\nD. Từ 64 đến 128 thiết bị trường không cần bộ lặp",
+    "gold": [
+      "A"
+    ]
+  },
+  {
+    "id": "H19",
+    "chapter": "Chương 2",
+    "book_page": "18-19",
+    "category": "hard_calc",
+    "difficulty": "hard",
+    "question_type": "single",
+    "raw_text": "Câu H19. (Chọn 1 đáp án) Một tuyến cáp Polyethylen (ε = 2,3, tốc độ truyền sóng xấp xỉ 2×10^8 m/s) dài l = 1,2 km truyền dữ liệu với tốc độ v = 2 Mbit/s. Thời gian lan truyền tín hiệu hai chiều (khứ hồi 2·TS) và chu kỳ một bit (TB) lần lượt bằng bao nhiêu?\nA. 2·TS ≈ 6 μs (TS ≈ 3 μs) và TB = 2 μs\nB. 2·TS ≈ 1,2 μs và TB = 0,5 ms\nC. 2·TS ≈ 24 μs và TB = 5 μs\nD. 2·TS ≈ 12 μs (TS ≈ 6 μs) và TB = 0,5 μs",
+    "gold": [
+      "D"
+    ]
+  },
+  {
+    "id": "H20",
+    "chapter": "Chương 2",
+    "book_page": "19",
+    "category": "hard_calc",
+    "difficulty": "hard",
+    "question_type": "single",
+    "raw_text": "Câu H20. (Chọn 1 đáp án) Một tuyến cáp Polyethylen (v_s ≈ 2×10^8 m/s) hoạt động ở tốc độ v = 1 Mbit/s (TB = 1 μs). Nếu đo được tỷ số giữa thời gian lan truyền và chu kỳ bit là TS / TB = 2,5 thì chiều dài tuyến cáp l xấp xỉ bằng bao nhiêu?\nA. 500 m\nB. 125 m\nC. 250 m\nD. 1000 m",
+    "gold": [
+      "A"
+    ]
+  },
+  {
+    "id": "H21",
+    "chapter": "Chương 3",
+    "book_page": "105",
+    "category": "hard_calc",
+    "difficulty": "hard",
+    "question_type": "single",
+    "raw_text": "Câu H21. (Chọn 1 đáp án) Dựa vào Bảng 3.1 (cáp STP cỡ 26 AWG có điện trở ΔR = 0,280 Ω/m cho mỗi sợi dây), tổng điện trở vòng kín (gồm cả 2 sợi dây đi và về) của một đôi dây xoắn dài 250 m bằng bao nhiêu?\nA. 35 Ω\nB. 280 Ω\nC. 70 Ω\nD. 140 Ω (70 Ω mỗi sợi × 2 sợi)",
+    "gold": [
+      "D"
+    ]
+  },
+  {
+    "id": "H22",
+    "chapter": "Chương 2",
+    "book_page": "66",
+    "category": "hard_calc",
+    "difficulty": "hard",
+    "question_type": "single",
+    "raw_text": "Câu H22. (Chọn 1 đáp án) Theo điều kiện truy nhập bus CSMA/CA: l · v < 100.000.000 (với l tính bằng mét, v tính bằng bit/s, hệ số k = 0,67). Nếu tuyến cáp dài l = 0,4 km thì tốc độ truyền bit v tối đa phải nhỏ hơn bao nhiêu?\nA. 400 kbit/s\nB. 250 kbit/s\nC. 2,5 Mbit/s\nD. 100 kbit/s",
+    "gold": [
+      "B"
+    ]
+  },
+  {
+    "id": "H23",
+    "chapter": "Chương 4",
+    "book_page": "139",
+    "category": "hard_calc",
+    "difficulty": "hard",
+    "question_type": "single",
+    "raw_text": "Câu H23. (Chọn 1 đáp án) Một mạng PROFIBUS-PA (MBP) có chiều dài mỗi đoạn tối đa 1900 m. Nếu trong thiết kế thực tế chỉ lắp đặt 3 bộ lặp (không phải 4 bộ lặp) để nối tiếp các đoạn mạng thì tổng chiều dài tối đa của mạng bằng bao nhiêu?\nA. 9500 m (gồm 5 đoạn mạng)\nB. 7600 m (gồm 4 đoạn mạng)\nC. 3800 m (gồm 2 đoạn mạng)\nD. 5700 m (gồm 3 đoạn mạng)",
+    "gold": [
+      "B"
+    ]
+  },
+  {
+    "id": "H24",
+    "chapter": "Chương 2",
+    "book_page": "75",
+    "category": "hard_calc",
+    "difficulty": "hard",
+    "question_type": "single",
+    "raw_text": "Câu H24. (Chọn 1 đáp án) Với mã CRC lớp FT2 dạng (8i+8, 8i), nếu dữ liệu nguồn dài i = 12 byte thì bức điện sau khi thêm bit kiểm lỗi có tổng chiều dài bao nhiêu bit và hiệu suất mã hóa dữ liệu (số bit dữ liệu / tổng số bit) xấp xỉ bao nhiêu?\nA. 104 bit (100 bit dữ liệu + 4 bit kiểm lỗi), hiệu suất ≈ 96,2%\nB. 96 bit (88 bit dữ liệu + 8 bit kiểm lỗi), hiệu suất ≈ 91,7%\nC. 112 bit (96 bit dữ liệu + 16 bit kiểm lỗi), hiệu suất ≈ 85,7%\nD. 104 bit (96 bit dữ liệu + 8 bit kiểm lỗi), hiệu suất ≈ 92,3%",
+    "gold": [
+      "D"
+    ]
+  },
+  {
+    "id": "H25",
+    "chapter": "Chương 1-4",
+    "book_page": "6, 162",
+    "category": "hard_multi",
+    "difficulty": "hard",
+    "question_type": "multi",
+    "raw_text": "Câu H25. (Chọn nhiều đáp án) Những phương án nào sau đây CHỈ chứa toàn bộ các hệ thống bus công nghiệp (không lẫn giao thức mạng văn phòng/viễn thông)?\nA. AS-i, PROFIBUS-PA, SDS\nB. PROFIBUS-DP, CAN, IPX/SPX\nC. Modbus, DeviceNet, INTERBUS\nD. PROFIBUS-DP, CANopen, Foundation Fieldbus",
+    "gold": [
+      "A",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "H26",
+    "chapter": "Chương 2",
+    "book_page": "48-50",
+    "category": "hard_multi",
+    "difficulty": "hard",
+    "question_type": "multi",
+    "raw_text": "Câu H26. (Chọn nhiều đáp án) Trong kiến trúc TCP/IP, những phương án nào sau đây KHÔNG thuộc Lớp ứng dụng?\nA. SNMP và DNS\nB. FTP và SMTP\nC. ARP và RARP\nD. ICMP và IP",
+    "gold": [
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "H27",
+    "chapter": "Chương 2",
+    "book_page": "57-66",
+    "category": "hard_multi",
+    "difficulty": "hard",
+    "question_type": "multi",
+    "raw_text": "Câu H27. (Chọn nhiều đáp án) Những phương pháp truy nhập bus nào sau đây thuộc nhóm điều khiển tập trung hoặc tiền định (đảm bảo tính năng thời gian thực tốt hơn truy nhập ngẫu nhiên CSMA/CD)?\nA. Phân chia thời gian TDMA\nB. Chủ/tớ (Master/Slave)\nC. CSMA/CD truyền thống không chuyển mạch\nD. Chuyển thẻ bài (Token Passing)",
+    "gold": [
+      "A",
+      "B",
+      "D"
+    ]
+  },
+  {
+    "id": "H28",
+    "chapter": "Chương 4",
+    "book_page": "225-232",
+    "category": "hard_multi",
+    "difficulty": "hard",
+    "question_type": "multi",
+    "raw_text": "Câu H28. (Chọn nhiều đáp án) Những chuẩn Ethernet / Fast Ethernet nào sau đây sử dụng cáp đôi dây xoắn (Twisted Pair)?\nA. 100BASE-TX\nB. 10BASE5 và 100BASE-FX\nC. 100BASE-T4\nD. 10BASE-T",
+    "gold": [
+      "A",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "H29",
+    "chapter": "Chương 2-3",
+    "book_page": "85-99, 105",
+    "category": "hard_multi",
+    "difficulty": "hard",
+    "question_type": "multi",
+    "raw_text": "Câu H29. (Chọn nhiều đáp án) Những nhận định đúng về kỹ thuật truyền dẫn vật lý trong mạng công nghiệp là gì?\nA. RS-485 cho phép truyền hai chiều gián đoạn (half-duplex) đa điểm trên một đôi dây xoắn\nB. UTP trong mạng công nghiệp thường bị giới hạn tốc độ ở 167 kbit/s và chiều dài tối đa 200 m không dùng bộ lặp\nC. RS-232 hỗ trợ nối bus đa điểm tới 32 thiết bị trên khoảng cách 1200 m\nD. MBP (IEC 1158-2) sử dụng mã hóa Manchester và cấp nguồn cho thiết bị trường qua chính dây bus",
+    "gold": [
+      "A",
+      "B",
+      "D"
+    ]
+  },
+  {
+    "id": "H30",
+    "chapter": "Chương 4-5",
+    "book_page": "183-185, 249-250",
+    "category": "hard_multi",
+    "difficulty": "hard",
+    "question_type": "multi",
+    "raw_text": "Câu H30. (Chọn nhiều đáp án) Những đặc điểm nào sau đây là ĐÚNG về Modbus và chuẩn tích hợp OPC?\nA. Trong Modbus, khi trạm chủ gửi lệnh broadcast thì các trạm tớ KHÔNG gửi thông báo đáp ứng trả lại\nB. OPC được xây dựng trên nền tảng mô hình thành phần COM/DCOM giúp tích hợp phần mềm độc lập với mạng công nghiệp cụ thể\nC. OPC là một giao thức lớp vật lý thay thế trực tiếp cho cáp RS-485\nD. Modbus chuẩn hỗ trợ hai chế độ truyền dẫn là ASCII và RTU",
+    "gold": [
+      "A",
+      "B",
+      "D"
+    ]
+  }
+]

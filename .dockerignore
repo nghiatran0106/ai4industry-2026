@@ -3,12 +3,10 @@ __pycache__/
 *.pyc
 .pytest_cache/
 data/raw_pages/
-data/cropped_pages/
 data/ocr_pages/
 docs/
 notebooks/
 tests/
 .git/
 *.pdf
-*.png
 *.zip

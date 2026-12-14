@@ -60,9 +60,10 @@ def start_vllm_server(model_name: str, port: int = 8001) -> subprocess.Popen:
         "--dtype",
         dtype,
         "--max-model-len",
-        "8192",
+        "6144",
         "--gpu-memory-utilization",
-        "0.72",
+        "0.78",
+        "--enable-prefix-caching",
         "--port",
         str(port),
         "--api-key",
@@ -117,6 +118,8 @@ async def eval_dataset(
 ) -> dict:
     correct = 0
     pub_ok, pub_tot = 0, 0
+    std_ok, std_tot = 0, 0
+    hard_ok, hard_tot = 0, 0
     gold_ok, gold_tot = 0, 0
     cat_stats = defaultdict(lambda: [0, 0])
     latencies = []
@@ -146,6 +149,12 @@ async def eval_dataset(
         else:
             gold_ok += int(ok)
             gold_tot += 1
+            if item["split"] == "golden_hard":
+                hard_ok += int(ok)
+                hard_tot += 1
+            else:
+                std_ok += int(ok)
+                std_tot += 1
         latencies.append(res.latency_ms)
 
         if not ok or idx <= 10 or idx % 10 == 0:
@@ -181,6 +190,10 @@ async def eval_dataset(
         "public_score": f"{pub_ok}/{pub_tot}",
         "golden_acc": round(100.0 * gold_ok / max(1, gold_tot), 2),
         "golden_score": f"{gold_ok}/{gold_tot}",
+        "std_acc": round(100.0 * std_ok / max(1, std_tot), 2) if std_tot else None,
+        "std_score": f"{std_ok}/{std_tot}" if std_tot else None,
+        "hard_acc": round(100.0 * hard_ok / max(1, hard_tot), 2) if hard_tot else None,
+        "hard_score": f"{hard_ok}/{hard_tot}" if hard_tot else None,
         "json_valid_pct": round(100.0 * json_ok / max(1, len(items)), 2),
         "avg_latency_s": round(avg_s, 2),
         "p95_latency_s": round(p95_s, 2),

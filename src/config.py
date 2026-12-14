@@ -49,14 +49,18 @@ class Settings:
     vllm_api_key: str = os.getenv("VLLM_API_KEY", "offline-local-key")
     llm_model: str = os.getenv("LLM_MODEL", "Qwen/Qwen2.5-7B-Instruct")
     llm_timeout_sec: float = float(os.getenv("LLM_TIMEOUT_SEC", "60.0"))
-    llm_temperature: float = float(os.getenv("LLM_TEMPERATURE", "0.05"))
-    llm_max_tokens: int = int(os.getenv("LLM_MAX_TOKENS", "1024"))
+    llm_temperature: float = float(os.getenv("LLM_TEMPERATURE", "0.0"))
+    llm_top_p: float = float(os.getenv("LLM_TOP_P", "0.9"))
+    llm_repetition_penalty: float = float(os.getenv("LLM_REPETITION_PENALTY", "1.03"))
+    llm_max_tokens: int = int(os.getenv("LLM_MAX_TOKENS", "512"))
 
-    # v2 Reasoning: Parallel Self-Consistency Voting & Parent-Child Expansion
+    # v3 SOTA Reasoning: Guided JSON (XGrammar) + Logprobs Confidence-Gated Adaptive Voting
+    enable_guided_json: bool = _env_bool("ENABLE_GUIDED_JSON", False)
+    confidence_threshold: float = float(os.getenv("CONFIDENCE_THRESHOLD", "0.85"))
     enable_self_consistency: bool = _env_bool("ENABLE_SELF_CONSISTENCY", True)
     consistency_samples: int = int(os.getenv("CONSISTENCY_SAMPLES", "3"))
     enable_parent_expansion: bool = _env_bool("ENABLE_PARENT_EXPANSION", True)
-    parent_expand_top_n: int = int(os.getenv("PARENT_EXPAND_TOP_N", "4"))
+    parent_expand_top_n: int = int(os.getenv("PARENT_EXPAND_TOP_N", "2"))
 
     # Retrieval models (100% offline local weights)
     embed_model: str = os.getenv("EMBED_MODEL", "BAAI/bge-m3")

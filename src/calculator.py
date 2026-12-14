@@ -10,6 +10,7 @@ import ast
 import io
 import math
 import signal
+import threading
 from contextlib import redirect_stdout
 from dataclasses import dataclass
 from typing import Any
@@ -177,7 +178,7 @@ def run_safe_calculation(code: str, timeout_sec: int = 2) -> CalcResult:
 
     buf = io.StringIO()
     old_handler = None
-    use_alarm = hasattr(signal, "SIGALRM")
+    use_alarm = hasattr(signal, "SIGALRM") and (threading.current_thread() is threading.main_thread())
     try:
         if use_alarm:
             def _handler(signum, frame):
