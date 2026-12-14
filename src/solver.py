@@ -128,19 +128,33 @@ def detect_question_type(raw_text: str, options: dict[str, str]) -> str:
 
 
 def detect_needs_calculation(question: str, options: dict[str, str]) -> bool:
+    folded_q = strip_accents(question).lower()
     full = question + " " + " ".join(options.values())
-    folded = strip_accents(full).lower()
+    folded_full = strip_accents(full).lower()
     nums_in_q = _STANDALONE_NUM_RE.findall(question)
-    unit_hits = len(UNIT_NUMBER_RE.findall(full))
-    kw_hits = sum(1 for kw in CALC_KEYWORDS_FOLDED if kw in folded)
+    if not nums_in_q:
+        return False
 
-    if unit_hits >= 2:
+    unit_hits_q = len(UNIT_NUMBER_RE.findall(question))
+    unit_hits_full = len(UNIT_NUMBER_RE.findall(full))
+    kw_hits = sum(1 for kw in CALC_KEYWORDS_FOLDED if kw in folded_full)
+
+    # Pure static table lookup guard (e.g., "Theo Bảng 4.11, ..."): only calculate if formula keywords or >=2 numeric inputs exist
+    is_pure_table_ref = ("bang " in folded_q or "theo bang" in folded_q) and len(nums_in_q) <= 1 and unit_hits_q == 0
+    if is_pure_table_ref:
+        return False
+
+    # Sub-millisecond check: if deterministic textbook physics formulas apply, always compute!
+    if precompute_textbook_formulas(question)[1]:
         return True
-    if len(nums_in_q) >= 1 and unit_hits >= 1:
+
+    if unit_hits_q >= 2:
+        return True
+    if unit_hits_q >= 1 and (kw_hits >= 1 or unit_hits_full >= 2):
         return True
     if len(nums_in_q) >= 2 and kw_hits >= 1:
         return True
-    if "ty so" in folded and len(nums_in_q) >= 1:
+    if "ty so" in folded_q and len(nums_in_q) >= 1:
         return True
     return False
 
@@ -201,21 +215,36 @@ def _extract_python_code(text: str) -> str:
     return m.group(1).strip() if m else ""
 
 
+def _loads_tolerant(raw_json: str) -> dict[str, Any] | None:
+    """Parse JSON tolerating unescaped LaTeX backslashes (\\varepsilon, \\sqrt, \\mu, etc.)."""
+    s = raw_json.strip()
+    try:
+        obj = json.loads(s)
+        return obj if isinstance(obj, dict) else None
+    except json.JSONDecodeError:
+        pass
+    # Repair illegal JSON backslash escapes caused by LaTeX formulas in reasoning
+    repaired = re.sub(r'\\(?!["\\/bfnrtu])', r"\\\\", s)
+    try:
+        obj = json.loads(repaired)
+        return obj if isinstance(obj, dict) else None
+    except json.JSONDecodeError:
+        return None
+
+
 def _extract_json_payload(text: str) -> dict[str, Any]:
     cleaned = _strip_think_tags(text)
     blocks = re.findall(r"```(?:json)?\s*\n(.*?)```", cleaned, flags=re.DOTALL | re.IGNORECASE)
     for blk in reversed(blocks):
-        try:
-            return json.loads(blk.strip())
-        except json.JSONDecodeError:
-            pass
+        obj = _loads_tolerant(blk)
+        if obj is not None:
+            return obj
     start = cleaned.find("{")
     end = cleaned.rfind("}")
     if start != -1 and end != -1 and end > start:
-        try:
-            return json.loads(cleaned[start : end + 1])
-        except json.JSONDecodeError:
-            pass
+        obj = _loads_tolerant(cleaned[start : end + 1])
+        if obj is not None:
+            return obj
     return {}
 
 
@@ -240,13 +269,19 @@ def _normalize_answers(
         checked = [
             k.upper()
             for k, v in option_checks.items()
-            if isinstance(v, dict) and v.get("correct") is True and k.upper() in valid_set
+            if isinstance(v, dict)
+            and (v.get("select") is True or v.get("correct") is True)
+            and k.upper() in valid_set
         ]
         if checked:
             ans = checked
 
     dedup = sorted(set(a for a in ans if a in valid_set))
 
+    if not dedup and fallback_text:
+        m_json = re.search(r'"answers"\s*:\s*\[([^\]]*)\]', fallback_text, re.I)
+        if m_json:
+            dedup = sorted(set(re.findall(r"[A-D]", m_json.group(1).upper())) & valid_set)
     if not dedup and fallback_text:
         m = re.search(r"(?:đáp án|dap an|answer|chọn)\s*[:\-]?\s*([A-D](?:\s*[,và&]\s*[A-D])*)", fallback_text, re.I)
         if m:
@@ -262,13 +297,18 @@ def _format_context(
     chunks: list[RetrievedChunk],
     expand_parents: bool = True,
     parent_expand_top_n: int = 2,
-    max_chars_total: int = 4600,
+    max_chars_total: int = 5200,
+    is_multi: bool = False,
 ) -> str:
     """
-    Precision-first context builder (3x faster prefill, higher signal-to-noise):
-      - Expands Top-N hits to full parent page ONLY when parent contains tables/formulas or is compact
-      - Keeps total context tight (~4.6K chars ≈ 1.2K tokens) so 7B FP8 responds in ~0.8-1.8s on L40S
+    Precision-first context builder (fast prefill, zero option starvation):
+      - Caps each expanded parent page so later chunks (especially multi-choice options C & D) are NEVER dropped!
+      - For multi-choice questions, prioritizes broad evidence coverage across all options.
     """
+    effective_expand_n = 1 if is_multi else parent_expand_top_n
+    effective_budget = 6400 if is_multi else max_chars_total
+    parent_cap = 1450 if is_multi else 1700
+
     parts: list[str] = []
     seen_pages: set[int] = set()
     total = 0
@@ -279,14 +319,14 @@ def _format_context(
         has_table_or_math = ("|" in rc.chunk.text and "---" in rc.chunk.text) or ("$" in rc.chunk.text)
         should_expand = (
             expand_parents
-            and expanded_cnt < parent_expand_top_n
+            and expanded_cnt < effective_expand_n
             and bool(rc.parent_text)
-            and (i == 1 or has_table_or_math or len(rc.parent_text) <= 2000)
+            and (i == 1 or has_table_or_math or len(rc.parent_text) <= 1800)
         )
         if should_expand:
             if pdf_p > 0 and pdf_p in seen_pages:
                 continue
-            body = rc.parent_text[:2400]
+            body = rc.parent_text[:parent_cap]
             tag = "Toàn trang gốc"
             if pdf_p > 0:
                 seen_pages.add(pdf_p)
@@ -298,10 +338,10 @@ def _format_context(
             tag = "Trích đoạn"
 
         block = f"--- {tag} #{i} {rc.chunk.context_header} ---\n{body}"
-        if total + len(block) > max_chars_total and parts:
+        if total + len(block) > effective_budget and parts:
             if tag == "Toàn trang gốc":
                 block = f"--- Trích đoạn #{i} {rc.chunk.context_header} ---\n{rc.chunk.text}"
-            if total + len(block) > max_chars_total:
+            if total + len(block) > effective_budget:
                 break
         parts.append(block)
         total += len(block)
@@ -339,27 +379,28 @@ def _parse_single_llm_output(
     }
 
 
-# Static JSON schemas cached by vLLM XGrammar PDA for 100% valid JSON at <5% overhead
+# Static Reasoning-First JSON schemas cached by vLLM XGrammar PDA for 100% valid JSON
+# Reasoning / Option-Checks come FIRST so the model verifies BEFORE picking answer letters!
 SINGLE_JSON_SCHEMA: dict[str, Any] = {
     "type": "object",
     "properties": {
-        "answers": {"type": "array", "items": {"type": "string", "enum": ["A", "B", "C", "D"]}, "minItems": 1, "maxItems": 1},
         "reasoning": {"type": "string"},
+        "answers": {"type": "array", "items": {"type": "string", "enum": ["A", "B", "C", "D"]}, "minItems": 1, "maxItems": 1},
         "citations": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["answers", "reasoning", "citations"],
+    "required": ["reasoning", "answers", "citations"],
     "additionalProperties": False,
 }
 
 MULTI_JSON_SCHEMA: dict[str, Any] = {
     "type": "object",
     "properties": {
-        "answers": {"type": "array", "items": {"type": "string", "enum": ["A", "B", "C", "D"]}, "minItems": 1, "maxItems": 4},
         "option_checks": {"type": "object"},
+        "answers": {"type": "array", "items": {"type": "string", "enum": ["A", "B", "C", "D"]}, "minItems": 1, "maxItems": 4},
         "reasoning": {"type": "string"},
         "citations": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["answers", "option_checks", "reasoning", "citations"],
+    "required": ["option_checks", "answers", "reasoning", "citations"],
     "additionalProperties": False,
 }
 
@@ -432,6 +473,7 @@ class OfflineRAGSolver:
         user_prompt: str,
         max_tokens: int | None = None,
         temperature: float | None = None,
+        enable_thinking: bool = False,
     ):
         """Yield live text chunks from local OpenAI-compatible vLLM/Ollama SSE stream."""
         url = f"{self.cfg.vllm_base_url.rstrip('/')}/chat/completions"
@@ -446,7 +488,7 @@ class OfflineRAGSolver:
             "stream": True,
         }
         if "qwen3" in self.cfg.llm_model.lower():
-            payload["chat_template_kwargs"] = {"enable_thinking": False}
+            payload["chat_template_kwargs"] = {"enable_thinking": enable_thinking}
         headers = {
             "Authorization": f"Bearer {self.cfg.vllm_api_key}",
             "Content-Type": "application/json",
@@ -475,6 +517,7 @@ class OfflineRAGSolver:
         temperature: float | None = None,
         json_schema: dict[str, Any] | None = None,
         request_logprobs: bool = False,
+        enable_thinking: bool = False,
     ) -> tuple[str, dict[str, Any]]:
         url = f"{self.cfg.vllm_base_url.rstrip('/')}/chat/completions"
         payload: dict[str, Any] = {
@@ -491,10 +534,13 @@ class OfflineRAGSolver:
             payload["repetition_penalty"] = self.cfg.llm_repetition_penalty
         if request_logprobs:
             payload["logprobs"] = True
-        if json_schema and self.cfg.enable_guided_json:
-            payload["guided_json"] = json_schema
+        if json_schema and self.cfg.enable_guided_json and not enable_thinking:
+            payload["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {"name": "mcq_response", "schema": json_schema},
+            }
         if "qwen3" in self.cfg.llm_model.lower():
-            payload["chat_template_kwargs"] = {"enable_thinking": False}
+            payload["chat_template_kwargs"] = {"enable_thinking": enable_thinking}
 
         headers = {
             "Authorization": f"Bearer {self.cfg.vllm_api_key}",
@@ -504,7 +550,7 @@ class OfflineRAGSolver:
         resp = await client.post(url, json=payload, headers=headers)
         # Graceful fallback if backend (e.g. Ollama) rejects vLLM-specific extra fields
         if resp.status_code in (400, 422):
-            for extra in ("guided_json", "repetition_penalty", "logprobs", "chat_template_kwargs"):
+            for extra in ("response_format", "guided_json", "repetition_penalty", "logprobs", "chat_template_kwargs"):
                 payload.pop(extra, None)
             resp = await client.post(url, json=payload, headers=headers)
         resp.raise_for_status()
@@ -524,9 +570,10 @@ class OfflineRAGSolver:
 
     async def check_llm_health(self) -> dict[str, Any]:
         url = f"{self.cfg.vllm_base_url.rstrip('/')}/models"
+        headers = {"Authorization": f"Bearer {self.cfg.vllm_api_key}"} if self.cfg.vllm_api_key else {}
         try:
             async with httpx.AsyncClient(timeout=4.0) as client:
-                resp = await client.get(url)
+                resp = await client.get(url, headers=headers)
                 resp.raise_for_status()
                 models = [m.get("id") for m in resp.json().get("data", [])]
                 return {"connected": True, "url": self.cfg.vllm_base_url, "models": models}
@@ -544,10 +591,11 @@ class OfflineRAGSolver:
         retrieved: list[RetrievedChunk],
         max_tokens: int,
         use_voting: bool,
+        enable_thinking: bool = False,
     ) -> tuple[dict[str, Any], str]:
         """
-        v3 Confidence-Gated Adaptive Self-Consistency + Disagreement Judge:
-          - Fast mode (use_voting=False): 1 deterministic greedy pass with XGrammar guided_json.
+        v3 Confidence-Gated Adaptive Self-Consistency + Hybrid Adaptive Thinking:
+          - Fast mode (use_voting=False): 1 deterministic greedy pass with XGrammar guided_json (or Qwen3 Thinking on multi-select).
           - High-accuracy mode (use_voting=True):
               * Runs 1st pass with logprobs=True (when confidence_threshold < 1.0 and single/tf):
                 if answer token confidence P >= confidence_threshold (e.g. 0.85), returns IMMEDIATELY (~0.6s on L40S!).
@@ -557,6 +605,28 @@ class OfflineRAGSolver:
         schema = MULTI_JSON_SCHEMA if question_type == "multi" else SINGLE_JSON_SCHEMA
         n_samples = self.cfg.consistency_samples if use_voting else 1
         if n_samples <= 1:
+            if enable_thinking or self.cfg.enable_guided_json:
+                raw, _ = await self._chat_completion_with_meta(
+                    prompt,
+                    max_tokens=max_tokens,
+                    temperature=0.0,
+                    json_schema=None if enable_thinking else schema,
+                    enable_thinking=enable_thinking,
+                )
+                parsed = _parse_single_llm_output(raw, valid_keys, question_type, retrieved)
+                # Safety guard: if thinking mode ever exhausts max_tokens before closing </think>,
+                # instantly fall back to deterministic XGrammar non-thinking pass (never return empty!).
+                if enable_thinking and not parsed["answers"]:
+                    raw_fb, _ = await self._chat_completion_with_meta(
+                        prompt,
+                        max_tokens=620,
+                        temperature=0.0,
+                        json_schema=schema if self.cfg.enable_guided_json else None,
+                        enable_thinking=False,
+                    )
+                    parsed = _parse_single_llm_output(raw_fb, valid_keys, question_type, retrieved)
+                    return parsed, "1/1 (Think→XGrammar)"
+                return parsed, ("1/1 + Think" if enable_thinking else "1/1")
             raw = await self._chat_completion(prompt, max_tokens=max_tokens, temperature=0.0)
             return _parse_single_llm_output(raw, valid_keys, question_type, retrieved), "1/1"
 
@@ -657,6 +727,7 @@ class OfflineRAGSolver:
             retrieved,
             expand_parents=self.cfg.enable_parent_expansion,
             parent_expand_top_n=self.cfg.parent_expand_top_n,
+            is_multi=(q_type == "multi"),
         )
         options_block = _format_options(options)
         valid_keys = sorted(options.keys())
@@ -725,14 +796,17 @@ class OfflineRAGSolver:
                     valid_keys,
                     q_type,
                     retrieved,
-                    max_tokens=260,
+                    max_tokens=300,
                     use_voting=voting_on,
                 )
 
             elif q_type == "multi":
+                use_think = "qwen3" in self.cfg.llm_model.lower()
                 prompt = MULTI_CHOICE_PROMPT.format(
                     context=context, question=question, options_block=options_block
                 )
+                if use_think:
+                    prompt += "\n(Suy nghĩ ngắn gọn trong <think> dưới 180 từ để kiểm từng phương án A/B/C/D, đặc biệt chú ý câu phủ định KHÔNG/SAI, rồi xuất DUY NHẤT JSON.)"
                 result_dict, consensus = await self._run_with_voting(
                     prompt,
                     context,
@@ -741,8 +815,9 @@ class OfflineRAGSolver:
                     valid_keys,
                     q_type,
                     retrieved,
-                    max_tokens=420,
+                    max_tokens=2400 if use_think else 620,
                     use_voting=voting_on,
+                    enable_thinking=use_think,
                 )
 
             elif q_type == "true_false":
@@ -757,7 +832,7 @@ class OfflineRAGSolver:
                     valid_keys,
                     q_type,
                     retrieved,
-                    max_tokens=220,
+                    max_tokens=300,
                     use_voting=voting_on,
                 )
 
@@ -773,7 +848,7 @@ class OfflineRAGSolver:
                     valid_keys,
                     q_type,
                     retrieved,
-                    max_tokens=240,
+                    max_tokens=300,
                     use_voting=voting_on,
                 )
 
@@ -869,7 +944,7 @@ class OfflineRAGSolver:
         )
 
         # Phase 1: Hybrid Retrieval + Hot Session Chunk Reuse
-        k_retrieve = top_k or (self.cfg.final_top_k + 1 if q_type == "multi" else min(4, self.cfg.final_top_k))
+        k_retrieve = top_k or (self.cfg.final_top_k + 2 if q_type == "multi" else self.cfg.final_top_k)
         retrieved = self.retriever.retrieve_for_mcq(
             question=effective_question, options=options, question_type=q_type, top_k=k_retrieve
         )
@@ -879,7 +954,7 @@ class OfflineRAGSolver:
             inherited_note=ctx_dec.inherited_note,
             expand_parents=self.cfg.enable_parent_expansion,
             parent_expand_top_n=1,
-            max_chars_total=2500,
+            max_chars_total=5600 if q_type == "multi" else 3800,
         )
         options_block = _format_options(options)
         valid_keys = sorted(options.keys())
@@ -893,6 +968,7 @@ class OfflineRAGSolver:
 
         calc_code = ""
         calc_output = ""
+        use_think = False
         try:
             # Phase 2: Instant Deterministic Formula Pre-Calculator (<1ms) -> fallback to LLM Python Sandbox
             if use_calc:
@@ -931,23 +1007,26 @@ class OfflineRAGSolver:
                 prompt = CALC_FINAL_PROMPT.format(
                     context=context, type_label=type_label, question=effective_question, options_block=options_block, calc_output=calc_output
                 )
-                max_toks = 220
+                max_toks = 300
             elif q_type == "multi":
+                use_think = "qwen3" in self.cfg.llm_model.lower()
                 prompt = MULTI_CHOICE_PROMPT.format(context=context, question=effective_question, options_block=options_block)
-                max_toks = 380
+                if use_think:
+                    prompt += "\n(Suy nghĩ ngắn gọn trong <think> dưới 180 từ để kiểm từng phương án A/B/C/D, đặc biệt chú ý câu phủ định KHÔNG/SAI, rồi xuất DUY NHẤT JSON.)"
+                max_toks = 2400 if use_think else 600
             elif q_type == "true_false":
                 prompt = TRUE_FALSE_PROMPT.format(context=context, question=effective_question, options_block=options_block)
-                max_toks = 180
+                max_toks = 300
             else:
                 prompt = SINGLE_CHOICE_PROMPT.format(context=context, question=effective_question, options_block=options_block)
-                max_toks = 200
+                max_toks = 300
 
             # Phase 3: Live token streaming with TTFT & tok/s telemetry
             yield ("think", {"ms": _ms(), "stage": "llm", "icon": "⚡", "text": f"Gửi {self.cfg.llm_model} (ngữ cảnh gọn {len(context)} ký tự, giới hạn {max_toks} tok)..."})
             chunks_buf: list[str] = []
             t_first_tok = None
             t_llm_start = time.perf_counter()
-            async for delta in self._chat_completion_stream(prompt, max_tokens=max_toks, temperature=0.0):
+            async for delta in self._chat_completion_stream(prompt, max_tokens=max_toks, temperature=0.0, enable_thinking=use_think):
                 if t_first_tok is None:
                     t_first_tok = time.perf_counter()
                     ttft_ms = int((t_first_tok - t_llm_start) * 1000)

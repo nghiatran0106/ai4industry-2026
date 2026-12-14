@@ -1,0 +1,5233 @@
+[
+  {
+    "tag": "[Model] Qwen/Qwen2.5-7B-Instruct-AWQ (t=0.0, k=6)",
+    "use_voting": false,
+    "overall_correct": 77,
+    "overall_total": 90,
+    "overall_acc": 85.56,
+    "public_acc": 90.0,
+    "public_score": "9/10",
+    "golden_acc": 85.0,
+    "golden_score": "68/80",
+    "std_acc": 94.0,
+    "std_score": "47/50",
+    "hard_acc": 70.0,
+    "hard_score": "21/30",
+    "json_valid_pct": 97.78,
+    "avg_latency_s": 24.84,
+    "p95_latency_s": 52.17,
+    "wall_time_s": 378.2,
+    "by_category": {
+      "calculation": {
+        "correct": 10,
+        "total": 11,
+        "acc": 90.9
+      },
+      "hard_calc": {
+        "correct": 6,
+        "total": 6,
+        "acc": 100.0
+      },
+      "hard_multi": {
+        "correct": 1,
+        "total": 6,
+        "acc": 16.7
+      },
+      "hard_table": {
+        "correct": 5,
+        "total": 6,
+        "acc": 83.3
+      },
+      "multi_select": {
+        "correct": 6,
+        "total": 8,
+        "acc": 75.0
+      },
+      "single_lookup": {
+        "correct": 26,
+        "total": 26,
+        "acc": 100.0
+      },
+      "table_protocol": {
+        "correct": 5,
+        "total": 5,
+        "acc": 100.0
+      },
+      "trap_negation": {
+        "correct": 6,
+        "total": 6,
+        "acc": 100.0
+      },
+      "trap_true_false": {
+        "correct": 3,
+        "total": 6,
+        "acc": 50.0
+      },
+      "true_false": {
+        "correct": 9,
+        "total": 10,
+        "acc": 90.0
+      }
+    },
+    "details": [
+      {
+        "id": "P01",
+        "split": "public",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "The hierarchy from bottom to top as described in the material is: Bus system → Bus process → Factory network → Company network.",
+        "calc_output": "",
+        "latency_ms": 19566
+      },
+      {
+        "id": "P02",
+        "split": "public",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "C"
+        ],
+        "pass": false,
+        "reasoning": "```json\n{\"option_checks\": {\"A\": {\"correct\": true, \"reason\": \"PROFIBUS và INTERBUS là hai hệ thống bus trường được sử dụng rộng rãi, CAN cũng là một hệ thống bus trường nhưng ít phổ biến hơn\"}, \"B\": {\"correct\": true, \"reason\": \"Foundation Fieldbus và DeviceNet,",
+        "calc_output": "",
+        "latency_ms": 47025
+      },
+      {
+        "id": "P03",
+        "split": "public",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, thời gian bit được định nghĩa là thời gian trung bình cần thiết để chuyển một bit, hay chính bằng giá trị nghịch đảo của tốc độ truyền tải: \\(T_B = 1/v\\).",
+        "calc_output": "",
+        "latency_ms": 19565
+      },
+      {
+        "id": "P04",
+        "split": "public",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Chu kỳ bit T_B = 1 / 500 kbit/s = 2 μs. Hệ số giảm tốc k = 1/√2.3 ≈ 0.66, tốc độ truyền trong cáp v_s = 1.9781e+08 m/s. Thời gian lan truyền 1 chiều T_S = 600 m / 1.9781e+08 m/s ≈ 3.033 μs. Tỷ số T_S / T_B ≈ 3.033 μs / 2 μs ≈ 1.5166, gần đúng với 1.5 trong phư",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 2 μs (0.002 ms)\nHệ số giảm tốc k = 1/√(2.3) = 0.6594 (xấp xỉ ~0.66), v_s = 1.9781e+08 m/s\nThời gian lan truyền 1 chiều T_S = l / v_s = 3.033 μs (xấp xỉ v_s≈2e8: 3 μs) | Khứ hồ",
+        "latency_ms": 33207
+      },
+      {
+        "id": "P05",
+        "split": "public",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Trong tài liệu, mô hình tham chiếu OSI được mô tả là chia chức năng hay dịch vụ của một hệ thống truyền thông thành bảy lớp.",
+        "calc_output": "",
+        "latency_ms": 16791
+      },
+      {
+        "id": "P06",
+        "split": "public",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B",
+          "C"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Các giao thức FTP, TELNET, SMTP, SNMP và DNS đều được liệt kê trong Lớp ứng dụng của TCP/IP.",
+        "calc_output": "",
+        "latency_ms": 31290
+      },
+      {
+        "id": "P07",
+        "split": "public",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "The tài liệu clearly states that the Hamming distance for 1D parity bit is always 2, as it can only detect a single error but not multiple errors simultaneously.",
+        "calc_output": "",
+        "latency_ms": 12084
+      },
+      {
+        "id": "P08",
+        "split": "public",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "The tài liệu đề cập rằng loại cáp điện phổ biến nhất trong các hệ thống bus trường là đôi dây xoắn.",
+        "calc_output": "",
+        "latency_ms": 7679
+      },
+      {
+        "id": "P09",
+        "split": "public",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Nguyên văn tài liệu xác nhận rằng mạng truyền thông công nghiệp sử dụng kỹ thuật truyền bit nối tiếp để ghép nối các thiết bị công nghiệp. Mạng công nghiệp không sử dụng kỹ thuật truyền bit song song mà chỉ sử dụng truyền bit nối tiếp.",
+        "calc_output": "",
+        "latency_ms": 17346
+      },
+      {
+        "id": "P10",
+        "split": "public",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Mạng truyền thông công nghiệp chỉ bao gồm các thiết bị kỹ thuật, không bao gồm con người. Mạng viễn thông mới bao gồm cả con người và thiết bị kỹ thuật. Do đó, mệnh đề nói rằng đối tượng giao tiếp của mạng truyền thông công nghiệp bao gồm cả con người là sai.",
+        "calc_output": "",
+        "latency_ms": 14682
+      },
+      {
+        "id": "G01",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu đề cập đến việc đơn giản hóa cấu trúc liên kết giữa các thiết bị công nghiệp, giảm dây dẫn, tăng độ tin cậy và khả năng mở rộng hệ thống. Điều này phù hợp với phương án D.",
+        "calc_output": "",
+        "latency_ms": 20120
+      },
+      {
+        "id": "G02",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "The diagram on page 104-105 of the document shows the hierarchy of functions in a manufacturing company's production system. The 'Fieldbus' is located at the bottom level, and the 'System bus' is the next level up. Therefore, the network that lies directly abo",
+        "calc_output": "",
+        "latency_ms": 13415
+      },
+      {
+        "id": "G03",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "PYTHON OUTPUT cho thấy phương pháp truyền bit song song được sử dụng phổ biến trong các bus nội bộ máy tính (địa chỉ, dữ liệu, điều khiển) và gặp trở ngại lớn về đồng bộ hóa và chi phí dây dẫn khi khoảng cách lớn. Điều này khớp với phương án A.",
+        "calc_output": "stdout:\nA. Dùng phổ biến trong các bus nội bộ máy tính (địa chỉ, dữ liệu, điều khiển); gặp trở ngại lớn về đồng bộ hóa và chi phí dây dẫn khi khoảng cách lớn",
+        "latency_ms": 46520
+      },
+      {
+        "id": "G04",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Nguyên văn tài liệu nêu rõ: 'Trong khi đó, vì đặc điểm phạm vi mạng, lý do giá thành thực hiện và tính năng thời gian, truyền tải băng rộng cũng như kỹ thuật dồn kênh hầu như không đóng vai trò gì trong các hệ thống truyền thông công nghiệp.', đây chính xác là",
+        "calc_output": "",
+        "latency_ms": 15477
+      },
+      {
+        "id": "G05",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "The tài liệu clearly states that carrierband transmission only applies to one channel of information at a time, similar to baseband transmission. This directly contradicts option D which suggests using at least 16 different frequency channels simultaneously.",
+        "calc_output": "",
+        "latency_ms": 20815
+      },
+      {
+        "id": "G06",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, trong kiểu liên kết nhiều điểm (multipoint), bất cứ một đối tác nào cũng có quyền phát và bất cứ trạm nào cũng nghe được trên một cáp dẫn chung.",
+        "calc_output": "",
+        "latency_ms": 12317
+      },
+      {
+        "id": "G07",
+        "split": "golden_std",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B",
+          "C"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "C"
+        ],
+        "pass": false,
+        "reasoning": "Theo mô hình OSI, 3 lớp thấp nhất (cụ thể là lớp liên kết dữ liệu và lớp vật lý) liên quan trực tiếp đến truyền dẫn và kết nối mạng, trong khi lớp mạng và lớp ứng dụng không thuộc 3 lớp thấp nhất.",
+        "calc_output": "",
+        "latency_ms": 37396
+      },
+      {
+        "id": "G08",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "The tài liệu clearly states that 'Giao thức IP được thực hiện không những ở các thiết bị đầu cuối, mà còn ở các bộ router.' This directly matches with option C.",
+        "calc_output": "",
+        "latency_ms": 10919
+      },
+      {
+        "id": "G09",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "The tài liệu mô tả rằng các trạm tớ (slave) chỉ có quyền truy nhập bus và gửi tín hiệu đi khi có yêu cầu từ trạm chủ (master). Điều này không phù hợp với các phương án B, C, và D.",
+        "calc_output": "",
+        "latency_ms": 16177
+      },
+      {
+        "id": "G10",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "The CSMA/CD method is explicitly mentioned as being associated with the Ethernet standard (IEEE 802.3) in the provided text.",
+        "calc_output": "",
+        "latency_ms": 14303
+      },
+      {
+        "id": "G11",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "The tài liệu mô tả rằng trong hệ thống PROFIBUS sử dụng cơ chế truy nhập bus kết hợp nhiều chủ (Multi-Master), nó phối hợp Token Passing giữa các trạm chủ (tích cực) và Master/Slave giữa trạm chủ với các trạm tớ (không tích cực). Các phương án khác không được ",
+        "calc_output": "",
+        "latency_ms": 27477
+      },
+      {
+        "id": "G12",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Nguyên văn tài liệu nói rằng 'nếu hai bit bị lỗi lại nằm cùng một cột hay cùng một hàng, thì chúng chỉ có thể phát hiện được nhưng không định vị được'. Mệnh đề trong câu hỏi hoàn toàn khớp với nội dung này.",
+        "calc_output": "",
+        "latency_ms": 14122
+      },
+      {
+        "id": "G13",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "The tài liệu explicitly states that CRC (Cyclic Redundancy Check) is also known as 'phương pháp mã đa thức hoặc mã vòng'. Therefore, option B is correct.",
+        "calc_output": "",
+        "latency_ms": 13731
+      },
+      {
+        "id": "G14",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "The Python output states that the high signal level in the RZ encoding exists only in the first half of the bit period TB and then returns to 0. This matches option C. The description in the textbook also confirms this, stating that in the RZ method, the high ",
+        "calc_output": "stdout:\nC. Mức tín hiệu cao chỉ tồn tại trong nửa đầu của chu kỳ bit TB rồi quay trở lại mức 0",
+        "latency_ms": 43368
+      },
+      {
+        "id": "G15",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "The statement claims that RS-422 allows multiple stations to transmit on a shared bus with up to 32 transmitting and 32 receiving stations on a single pair of wires. However, the original text states that RS-422 can only be used for point-to-point or point-to-",
+        "calc_output": "",
+        "latency_ms": 25003
+      },
+      {
+        "id": "G16",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "The RS-422 standard allows for a single transmitter and up to 10 receivers in a point-to-multipoint configuration, as stated in the textbook.",
+        "calc_output": "",
+        "latency_ms": 12327
+      },
+      {
+        "id": "G17",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "The MBP technique is specifically designed for industrial process control applications that require strict explosion-proof safety and power supply through the bus cable, as mentioned in the text.",
+        "calc_output": "",
+        "latency_ms": 13399
+      },
+      {
+        "id": "G18",
+        "split": "golden_std",
+        "category": "table_protocol",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, số trạm tối đa trong một đoạn mạng theo quy định là 32, chưa xét giới hạn nguồn nuôi an toàn riêng.",
+        "calc_output": "",
+        "latency_ms": 17261
+      },
+      {
+        "id": "G19",
+        "split": "golden_std",
+        "category": "table_protocol",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "The Python output indicates that the maximum speed and maximum length without repeaters for UTP are 167 kbit/s and 200m, respectively. This matches option A. The reasoning is based on the information provided in the textbook, specifically Trang sách 105 · Dòng",
+        "calc_output": "stdout:\n167 kbit/s và 200m",
+        "latency_ms": 55236
+      },
+      {
+        "id": "G20",
+        "split": "golden_std",
+        "category": "table_protocol",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "The Python output should have provided the values for the 22 AWG cable from the table. According to the table, the 22 AWG cable has a cross-sectional area of 0.32 mm² and a resistance of 0.106 Ω/m. Therefore, the correct answer is A.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 35262
+      },
+      {
+        "id": "G21",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "The Python output calculates the bit period T_B as 0.1 μs (0.0001 ms). Given that RS-485 standards allow for transmission speeds of 1 to 10 Mbit/s, and considering the need for good noise resistance, the most commonly used cable type is STP (Shielded Twisted P",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 0.1 μs (0.0001 ms)",
+        "latency_ms": 21010
+      },
+      {
+        "id": "G22",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "The PYTHON OUTPUT indicates that the device responsible for copying, amplifying, and restoring signals on the physical layer to extend cable length and the number of stations is 'C. Bộ lặp (Repeater)'. This matches the description in the text where it states t",
+        "calc_output": "stdout:\nC. Bộ lặp (Repeater)",
+        "latency_ms": 48801
+      },
+      {
+        "id": "G23",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "The text clearly states that 'Router có nhiệm vụ liên kết hai mạng với nhau trên cơ sở lớp 3 theo mô hình OSI.' and 'Mỗi mạng đều có một địa chỉ riêng biệt và một không gian địa chỉ riêng. Điều đó có nghĩa là, hai trạm thuộc hai mạng khác nhau có thể có cùng m",
+        "calc_output": "",
+        "latency_ms": 18906
+      },
+      {
+        "id": "G24",
+        "split": "golden_std",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B",
+          "C"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Các phương án A, B, và C đều được đề cập trực tiếp trong mục 3.4 của giáo trình, trong khi D không liên quan đến nhóm thiết bị liên kết mạng được trình bày.",
+        "calc_output": "",
+        "latency_ms": 27998
+      },
+      {
+        "id": "G25",
+        "split": "golden_std",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B",
+          "C"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Các giao thức PROFIBUS-FMS, PROFIBUS-DP và PROFIBUS-PA đều được định nghĩa trong tài liệu, trong khi PROFIBUS-CAN không được đề cập.",
+        "calc_output": "",
+        "latency_ms": 30471
+      },
+      {
+        "id": "G26",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "The text mentions that DP/PA-Link or DP/PA-Coupler can be used to integrate DP and PA networks. Other options like RS-232 passive repeater, 4-20mA analog signal amplifier, and Token Ring network card are not mentioned as suitable for integrating DP and PA netw",
+        "calc_output": "",
+        "latency_ms": 12988
+      },
+      {
+        "id": "G27",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "The maximum length of one segment is 1900 meters and the maximum number of repeaters is 4, which creates 5 segments. According to the information provided in the text, the total maximum length of the network can reach up to 9500 meters when using MBP technolog",
+        "calc_output": "stdout:\n9500",
+        "latency_ms": 52440
+      },
+      {
+        "id": "G28",
+        "split": "golden_std",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B",
+          "C"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Các hệ thống bus SDS, CANopen và DeviceNet đều được xác nhận trong tài liệu là dựa trên nền tảng CAN. INTERBUS không được đề cập trong tài liệu như một hệ thống bus công nghiệp dựa trên CAN.",
+        "calc_output": "",
+        "latency_ms": 35782
+      },
+      {
+        "id": "G29",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Trong tài liệu, đoạn 'Hầu hết các hệ thống mạng công nghiệp dựa trên cơ sở của CAN thực hiện lớp vật lý theo chuẩn ISO 11898. 4.2.2. Cấu trúc mạng và kỹ thuật truyền dẫn CAN thực chất chỉ là chuẩn giao thức từ phần trên của lớp vật lý cho tới hết lớp liên kết ",
+        "calc_output": "",
+        "latency_ms": 24498
+      },
+      {
+        "id": "G30",
+        "split": "golden_std",
+        "category": "table_protocol",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, ô dữ liệu có chiều dài từ 0 đến 8 byte và ô kiểm soát lỗi CRC bao gồm 15 bit. PYTHON OUTPUT đã xác nhận kết quả này. Do đó, phương án B khớp với thông tin trong tài liệu.",
+        "calc_output": "stdout:\nB. Ô dữ liệu 0..8 byte và ô CRC dài 15 bit",
+        "latency_ms": 58915
+      },
+      {
+        "id": "G31",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "The reasoning is that in the CAN protocol, a dominant bit corresponds to logic level 0 and a recessive bit corresponds to logic level 1, which is the opposite of what the statement claims. Additionally, the statement correctly states that the end of the frame ",
+        "calc_output": "",
+        "latency_ms": 12545
+      },
+      {
+        "id": "G32",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Trong tài liệu, đa thức phát CRC chuẩn của mạng CAN được mô tả là G = X^15 + X^14 + X^10 + X^8 + X^7 + X^4 + X^3 + 1.",
+        "calc_output": "",
+        "latency_ms": 12765
+      },
+      {
+        "id": "G33",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "The DeviceNet standard was initially developed by Allen-Bradley based on CAN, and later managed by the ODVA (Open DeviceNet Vendor Association). This matches option B.",
+        "calc_output": "",
+        "latency_ms": 12248
+      },
+      {
+        "id": "G34",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": false,
+        "reasoning": "The statement claims that all slaves must respond to a broadcast from the master, which is not accurate according to the original text. The text states that only slaves that receive a specific request will respond, not all slaves.",
+        "calc_output": "",
+        "latency_ms": 13504
+      },
+      {
+        "id": "G35",
+        "split": "golden_std",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B"
+        ],
+        "gold": [
+          "A",
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu chỉ rõ hai chế độ truyền dẫn chuẩn của giao thức Modbus nối tiếp là ASCII và RTU.",
+        "calc_output": "",
+        "latency_ms": 27963
+      },
+      {
+        "id": "G36",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Nguyên văn tài liệu xác nhận rằng 'Bus master' có cả đường đi và đường về của mạch vòng đều được đặt trong một cáp truyền duy nhất đi qua tất cả các trạm, tạo ra cảm giác là mạng có cấu trúc đường thẳng hoặc cấu trúc cây.",
+        "calc_output": "",
+        "latency_ms": 14470
+      },
+      {
+        "id": "G37",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Nguyên văn tài liệu đã xác định rằng AS-i hoạt động theo cơ chế giao tiếp chủ-tớ, trong đó trạm chủ thực hiện trao đổi với mỗi trạm tớ một lần theo phương pháp hỏi tuần tự (polling). Điều này hoàn toàn khớp với mệnh đề của câu hỏi.",
+        "calc_output": "",
+        "latency_ms": 17069
+      },
+      {
+        "id": "G38",
+        "split": "golden_std",
+        "category": "table_protocol",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "The Python output shows that the maximum length for cable type A is 1900 meters. This matches option A. Therefore, the correct answer is A.",
+        "calc_output": "stdout:\n1900",
+        "latency_ms": 38279
+      },
+      {
+        "id": "G39",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "The tài liệu clearly states that Ethernet has a bus-like logical structure and can have physical structures that are either a straight line or a star topology depending on the transmission medium. This directly contradicts options A, C, and D, leaving B as the",
+        "calc_output": "",
+        "latency_ms": 13613
+      },
+      {
+        "id": "G40",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu đề cập đến việc OPC được xây dựng dựa trên mô hình đối tượng thành phần (D)COM của Microsoft. Do đó, đáp án đúng là A.",
+        "calc_output": "",
+        "latency_ms": 13758
+      },
+      {
+        "id": "G41",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "The given speed v is 250 kbit/s. Using the formula T_B = 1/v, we calculate T_B = 1/250,000 seconds = 0.000004 seconds = 4 μs. This matches option D.",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 4 μs (0.004 ms)",
+        "latency_ms": 19378
+      },
+      {
+        "id": "G42",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Hệ số giảm tốc k = 1/√(2.3) ≈ 0.67, tốc độ truyền sóng v_s = 2.0100e+08 m/s. Thời gian lan truyền 1 chiều T_S = l / v_s = 1000 / 200.000.000 ≈ 5 μs (xấp xỉ). Thời gian lan truyền khứ hồi 2 chiều 2·T_S = 2 * 5 μs = 10 μs (xấp xỉ). Phương án C (5 μs) khớp với kế",
+        "calc_output": "Hệ số giảm tốc k = 1/√(2.3) = 0.6700 (xấp xỉ ~0.67), v_s = 2.0100e+08 m/s\nThời gian lan truyền 1 chiều T_S = l / v_s = 4.975 μs (xấp xỉ v_s≈2e8: 5 μs) | Khứ hồi 2 chiều 2·T_S = 9.95 μs (xấp xỉ: 10 μs)",
+        "latency_ms": 23942
+      },
+      {
+        "id": "G43",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Chu kỳ bit T_B = 1 μs (0.001 ms). Hệ số giảm tốc k ≈ 0.66, tốc độ truyền v_s ≈ 1.9781e+08 m/s. Thời gian lan truyền 1 chiều T_S = l / v_s = 2.022 μs (xấp xỉ 2 μs). Tỷ số T_S / T_B = 2.0221 (xấp xỉ 2). Do đó, đáp án C (TS ≈ 2 μs và TB = 1 μs) là chính xác.",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 1 μs (0.001 ms)\nHệ số giảm tốc k = 1/√(2.3) = 0.6594 (xấp xỉ ~0.66), v_s = 1.9781e+08 m/s\nThời gian lan truyền 1 chiều T_S = l / v_s = 2.022 μs (xấp xỉ v_s≈2e8: 2 μs) | Khứ hồ",
+        "latency_ms": 22284
+      },
+      {
+        "id": "G44",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Chu kỳ bit T_B = 1 / 500 kbit/s = 2 μs. Tốc độ lan truyền v_s = 0.67 * 3 * 10^8 m/s = 2.01 * 10^8 m/s. Điều kiện CSMA/CA là l * v < 100.000.000, nên l_max = 100.000.000 / 500,000 = 200 m.",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 2 μs (0.002 ms)\nTốc độ lan truyền v_s = k·c = 2.0100e+08 m/s\nĐiều kiện CSMA/CA (l·v < 10^8): l_max = 10^8 / 500000 = 200 m",
+        "latency_ms": 29901
+      },
+      {
+        "id": "G45",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "The given condition is \\( l \\cdot v < 10^8 \\) with \\( l = 1000 \\) meters and \\( k = 0.67 \\). The maximum speed \\( v_{max} \\) can be calculated as \\( v_{max} = \frac{10^8}{1000} = 100 \text{ kbit/s} \\). This matches option A.",
+        "calc_output": "Tốc độ lan truyền v_s = k·c = 2.0100e+08 m/s\nThời gian lan truyền 1 chiều T_S = l / v_s = 4.975 μs (xấp xỉ v_s≈2e8: 4.975 μs) | Khứ hồi 2 chiều 2·T_S = 9.95 μs (xấp xỉ: 9.95 μs)\nĐiều kiện CSMA/CA (l·v",
+        "latency_ms": 23714
+      },
+      {
+        "id": "G46",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "The calculation is R = ΔR · l = 0.178 × 500 = 89 Ω for a single wire. For two wires (going and coming back), the resistance would be 2·R = 2 × 89 = 178 Ω. The closest option is B. 89 Ω.",
+        "calc_output": "Điện trở 1 sợi dây R = ΔR · l = 0.178 × 500 = 89 Ω | Điện trở vòng kín 2 sợi (đi & về) = 2·R = 178 Ω",
+        "latency_ms": 14051
+      },
+      {
+        "id": "G47",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "The calculation is R = ΔR · l = 0.07 × 2000 = 140 Ω for a single wire. For two wires (going and coming back), the resistance is 2·R = 2·140 = 280 Ω. Therefore, the correct answer is D.",
+        "calc_output": "Điện trở 1 sợi dây R = ΔR · l = 0.07 × 2000 = 140 Ω | Điện trở vòng kín 2 sợi (đi & về) = 2·R = 280 Ω",
+        "latency_ms": 17966
+      },
+      {
+        "id": "G48",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "The code indicates that for the FT2 (8i+8, 8i) code with i=7, the total number of bits is 64 (56 data bits + 8 checksum bits). This matches option D. The calculation is based on the given formula and matches the provided Python output.",
+        "calc_output": "Mã FT2 (8i+8, 8i) với i=7: tổng 64 bit (56 bit dữ liệu + 8 bit kiểm lỗi), hiệu suất mã hóa = 56/64 = 87.50%",
+        "latency_ms": 17858
+      },
+      {
+        "id": "G49",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": false,
+        "reasoning": "Theo công thức k = 1 / √ε, với ε = 4.0, ta có k = 1 / √4 = 1.0. Tốc độ lan truyền tín hiệu v_s = c * k = 3.0×10^8 m/s * 1.0 = 3.0×10^8 m/s. Phương án A khớp với kết quả này.",
+        "calc_output": "Hệ số giảm tốc k = 1/√(4) = 1.0000 (xấp xỉ ~1.0), v_s = 3.0000e+08 m/s",
+        "latency_ms": 21001
+      },
+      {
+        "id": "G50",
+        "split": "golden_std",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B",
+          "D"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Các phương pháp/công nghệ A, B và D đều được mô tả trong nội dung mục 4.8 Ethernet.",
+        "calc_output": "",
+        "latency_ms": 28215
+      },
+      {
+        "id": "H01",
+        "split": "golden_hard",
+        "category": "trap_true_false",
+        "question_type": "true_false",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [],
+        "gold": [
+          "B"
+        ],
+        "pass": false,
+        "reasoning": "The maximum transmission speed for STP with RS-485 is up to 10-12 Mbit/s, but the maximum cable length without repeaters is 100m, not 3000m. Therefore, the statement is incorrect.",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 0.08333 μs (8.333e-05 ms)",
+        "latency_ms": 19297
+      },
+      {
+        "id": "H02",
+        "split": "golden_hard",
+        "category": "trap_true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "The statement claims that in 2D parity bit method, if two bits are faulty and located on the same row or column, the receiver can both detect and automatically correct the error. However, according to the text, if two bits are faulty and located on the same ro",
+        "calc_output": "",
+        "latency_ms": 15178
+      },
+      {
+        "id": "H03",
+        "split": "golden_hard",
+        "category": "trap_true_false",
+        "question_type": "true_false",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [],
+        "gold": [
+          "B"
+        ],
+        "pass": false,
+        "reasoning": "The time bit in Fast Ethernet is calculated as 1 / v, where v is the bit rate of 100 Mbit/s. This results in a time bit of 0.01 μs or 0.01e-05 seconds, which is 10 times shorter than the original 100 ns. However, the statement that all Fast Ethernet standards ",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 0.01 μs (1e-05 ms)",
+        "latency_ms": 17623
+      },
+      {
+        "id": "H04",
+        "split": "golden_hard",
+        "category": "trap_true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": false,
+        "reasoning": "Theo tài liệu, thời gian lan truyền tín hiệu \\(T_S\\) được tính bằng công thức \\(T_S = l / (k \\cdot c)\\), trong đó \\(c\\) là tốc độ ánh sáng trong chân không. Tuy nhiên, tốc độ truyền bit \\(v\\) không xuất hiện trong công thức này. Do đó, thời gian lan truyền tín",
+        "calc_output": "",
+        "latency_ms": 20061
+      },
+      {
+        "id": "H05",
+        "split": "golden_hard",
+        "category": "trap_true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "The statement claims that two networks must be identical at all three layers (physical, data link, and network layer) when connected by a router. However, the original text only states that the two networks must be identical at the network layer (layer 3) but ",
+        "calc_output": "",
+        "latency_ms": 19104
+      },
+      {
+        "id": "H06",
+        "split": "golden_hard",
+        "category": "trap_true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "The statement claims that adding or removing a station from an Ethernet network requires reconfiguring all remaining stations' addresses. However, the original text states that Ethernet allows for stations to be added or removed without affecting the rest of t",
+        "calc_output": "",
+        "latency_ms": 19346
+      },
+      {
+        "id": "H07",
+        "split": "golden_hard",
+        "category": "trap_negation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "The Python output indicates that option D is incorrect. According to the table, for a cable with a larger AWG number (e.g., 28 AWG compared to 20 AWG), the diameter of the core wire is actually smaller, and the resistance is higher. Therefore, option D is inco",
+        "calc_output": "stdout:\nD",
+        "latency_ms": 45666
+      },
+      {
+        "id": "H08",
+        "split": "golden_hard",
+        "category": "trap_negation",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "The table in the reference clearly shows that the Industrial Ethernet products use 24 VDC power source, while office Ethernet can use 110/220 VAC. Therefore, option D is incorrect as it states that office Ethernet uses 24 VDC, which contradicts the information",
+        "calc_output": "",
+        "latency_ms": 16609
+      },
+      {
+        "id": "H09",
+        "split": "golden_hard",
+        "category": "trap_negation",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "The statement in option B is incorrect because RS-422 does not allow multiple stations to transmit simultaneously on the same pair of wires as RS-485 does. RS-422 is designed for point-to-point or point-to-multipoint connections where only one station can tran",
+        "calc_output": "",
+        "latency_ms": 19199
+      },
+      {
+        "id": "H10",
+        "split": "golden_hard",
+        "category": "trap_negation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "The Python output indicates that option C is incorrect. Option C states that the data field of CAN has a fixed length of 16 bytes and ends with 7 consecutive dominant bits. However, according to the textbook, the data field can have a variable length from 0 to",
+        "calc_output": "stdout:\nC",
+        "latency_ms": 52168
+      },
+      {
+        "id": "H11",
+        "split": "golden_hard",
+        "category": "trap_negation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Phương án A sai vì phiên bản H1 của Foundation Fieldbus chạy ở tốc độ 31,25 kbit/s trên cáp đồng trục, không phải 100 Mbit/s. Phương án B đúng vì lớp vật lý của H1 dựa trên IEC 1158-2 với tốc độ 31,25 kbit/s. Phương án C đúng vì HSE là phiên bản tốc độ cao hơn",
+        "calc_output": "stdout:\nA",
+        "latency_ms": 59081
+      },
+      {
+        "id": "H12",
+        "split": "golden_hard",
+        "category": "trap_negation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "The Python output indicates that option D is incorrect. Option D states that a repeater performs optimal routing between networks with different layer 3 protocols, which is false according to the text. Repeater only amplifies and recovers signals at the physic",
+        "calc_output": "stdout:\nD",
+        "latency_ms": 41523
+      },
+      {
+        "id": "H13",
+        "split": "golden_hard",
+        "category": "hard_table",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": false,
+        "reasoning": "The table shows that for Type IV power supply with 24V, the maximum length of cable with 0.8 mm² cross-section is 900m. This matches option A which states 400m for 0.8 mm² and 500m for 1.5 mm². Therefore, the correct answer is A.",
+        "calc_output": "stdout:\n900",
+        "latency_ms": 29805
+      },
+      {
+        "id": "H14",
+        "split": "golden_hard",
+        "category": "hard_table",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Theo Bảng 2.7, khi dùng bộ nguồn Kiểu III (13,5 V; dòng tối đa 250 mA), chiều dài tối đa với cáp 0,8 mm² là 400 m và với cáp 1,5 mm² là 1000 m. Do đó, phương án đúng là B.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 43755
+      },
+      {
+        "id": "H15",
+        "split": "golden_hard",
+        "category": "hard_table",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "The PYTHON OUTPUT matches option A. According to the table in the textbook, 100BASE-T4 uses Cat 3 twisted pair with a maximum segment length of 100 m, 100BASE-TX uses Cat 5 twisted pair with a maximum segment length of 100 m, and 100BASE-FX uses optical fiber ",
+        "calc_output": "stdout:\nA. 100BASE-T4 dùng hạng 3 (100 m), 100BASE-TX dùng hạng 5 (100 m), 100BASE-FX cáp quang dài tối đa 2000 m",
+        "latency_ms": 49078
+      },
+      {
+        "id": "H16",
+        "split": "golden_hard",
+        "category": "hard_table",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Ký hiệu `10BASE5` trong tên hiệu chuẩn Ethernet cổ điển biểu thị: `10` là tốc độ truyền tối đa 10 Mbit/s, `BASE` là truyền tải dải cơ sở (baseband), và `5` là chiều dài tối đa một đoạn cáp đồng trục dày 500 m. PYTHON OUTPUT xác nhận kết quả này.",
+        "calc_output": "stdout:\nC. Tốc độ truyền tối đa 10 Mbit/s, truyền tải dải cơ sở (baseband), chiều dài tối đa một đoạn cáp đồng trục dày 500 m",
+        "latency_ms": 50947
+      },
+      {
+        "id": "H17",
+        "split": "golden_hard",
+        "category": "hard_table",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "The Python output indicates that the Hamming distance (HD) for 1D parity is 2 and for the CRC class FT2 is 4. This matches option B. The Hamming distance for 1D parity is 2 because it can only detect single-bit errors, while the Hamming distance for CRC class ",
+        "calc_output": "stdout:\nB. HD = 2 (1D parity) và HD = 4 (mã CRC lớp FT2)",
+        "latency_ms": 57292
+      },
+      {
+        "id": "H18",
+        "split": "golden_hard",
+        "category": "hard_table",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "The table in the second page of the material shows that for safety zones with a maximum of 32 stations per segment, the actual number of stations that can be connected is limited by the power supply. Type IV, which can support up to 32 stations, is only availa",
+        "calc_output": "",
+        "latency_ms": 16761
+      },
+      {
+        "id": "H19",
+        "split": "golden_hard",
+        "category": "hard_calc",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "The Python output gives us the following values: T_B = 0.5 μs, v_s ≈ 1.9781e+08 m/s, T_S ≈ 6 μs (one-way), and 2·T_S ≈ 12 μs (two-way). Comparing these with the options, option D matches the calculated values.",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 0.5 μs (0.0005 ms)\nHệ số giảm tốc k = 1/√(2.3) = 0.6594 (xấp xỉ ~0.66), v_s = 1.9781e+08 m/s\nThời gian lan truyền 1 chiều T_S = l / v_s = 6.066 μs (xấp xỉ v_s≈2e8: 6 μs) | Khứ",
+        "latency_ms": 18430
+      },
+      {
+        "id": "H20",
+        "split": "golden_hard",
+        "category": "hard_calc",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Chu kỳ bit T_B = 1 μs, hệ số giảm tốc k ≈ 0.66, tốc độ truyền sóng v_s ≈ 1.98×10^8 m/s. Tỷ số TS/TB = 2.5, nên chiều dài cáp l = (2.5 × 1 μs) × 1.98×10^8 m/s = 495,000 μm ≈ 500 m.",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 1 μs (0.001 ms)\nHệ số giảm tốc k = 1/√(2.3) = 0.6594 (xấp xỉ ~0.66), v_s = 1.9781e+08 m/s\nSuy ngược chiều dài cáp l = (T_S/T_B) · T_B · v_s = 2.5 × 1μs × 2e8 = 500 m",
+        "latency_ms": 18216
+      },
+      {
+        "id": "H21",
+        "split": "golden_hard",
+        "category": "hard_calc",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Điện trở 1 sợi dây R = ΔR · l = 0.28 × 250 = 70 Ω. Điện trở vòng kín 2 sợi (đi & về) = 2·R = 140 Ω. Phương án D khớp.",
+        "calc_output": "Điện trở 1 sợi dây R = ΔR · l = 0.28 × 250 = 70 Ω | Điện trở vòng kín 2 sợi (đi & về) = 2·R = 140 Ω",
+        "latency_ms": 12648
+      },
+      {
+        "id": "H22",
+        "split": "golden_hard",
+        "category": "hard_calc",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Theo công thức l · v < 100.000.000, với l = 0.4 km = 400 m. Thay vào công thức ta có: 400 * v < 100.000.000 => v < 250.000 bit/s = 250 kbit/s. Do đó, tốc độ truyền bit tối đa phải nhỏ hơn 250 kbit/s.",
+        "calc_output": "Tốc độ lan truyền v_s = k·c = 2.0100e+08 m/s\nThời gian lan truyền 1 chiều T_S = l / v_s = 1.99 μs (xấp xỉ v_s≈2e8: 1.99 μs) | Khứ hồi 2 chiều 2·T_S = 3.98 μs (xấp xỉ: 3.98 μs)\nĐiều kiện CSMA/CA (l·v <",
+        "latency_ms": 22473
+      },
+      {
+        "id": "H23",
+        "split": "golden_hard",
+        "category": "hard_calc",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, chiều dài tối đa của một đoạn mạng là 1900m. Với 3 bộ lặp, sẽ có 4 đoạn mạng. Do đó, tổng chiều dài tối đa của mạng là 4 đoạn × 1900m = 7600m. Phương án B khớp với kết quả này.",
+        "calc_output": "Tổng chiều dài (3 bộ lặp = 4 đoạn × 1900 m) = 7600 m",
+        "latency_ms": 17561
+      },
+      {
+        "id": "H24",
+        "split": "golden_hard",
+        "category": "hard_calc",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "The Python output shows that for code FT2 (8i+8, 8i) with i=12, the total length is 104 bits (96 bits of data + 8 bits of error checking). The efficiency is calculated as 96/104 = 92.31%, which matches option D. Therefore, the correct answer is D.",
+        "calc_output": "Mã FT2 (8i+8, 8i) với i=12: tổng 104 bit (96 bit dữ liệu + 8 bit kiểm lỗi), hiệu suất mã hóa = 96/104 = 92.31%",
+        "latency_ms": 20758
+      },
+      {
+        "id": "H25",
+        "split": "golden_hard",
+        "category": "hard_multi",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "A",
+          "C",
+          "D"
+        ],
+        "pass": false,
+        "reasoning": "```json\n{\"option_checks\": {\"A\": {\"correct\": false, \"reason\": \"AS-i và SDS không phải là hệ thống bus công nghiệp\"}, \"B\": {\"correct\": false, \"reason\": \"IPX/SPX không phải là hệ thống bus công nghiệp\"}, \"C\": {\"correct\": true, \"reason\": \"Modbus, DeviceNet và INTE",
+        "calc_output": "",
+        "latency_ms": 27889
+      },
+      {
+        "id": "H26",
+        "split": "golden_hard",
+        "category": "hard_multi",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B"
+        ],
+        "gold": [
+          "C",
+          "D"
+        ],
+        "pass": false,
+        "reasoning": "Các phương án C và D chứa các giao thức không thuộc Lớp ứng dụng",
+        "calc_output": "",
+        "latency_ms": 18605
+      },
+      {
+        "id": "H27",
+        "split": "golden_hard",
+        "category": "hard_multi",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B",
+          "D"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Các phương pháp A, B và D đều thuộc nhóm điều khiển tập trung hoặc tiền định, trong khi C là một phương pháp ngẫu nhiên.",
+        "calc_output": "",
+        "latency_ms": 20130
+      },
+      {
+        "id": "H28",
+        "split": "golden_hard",
+        "category": "hard_multi",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "C"
+        ],
+        "gold": [
+          "A",
+          "C",
+          "D"
+        ],
+        "pass": false,
+        "reasoning": "Câu H28 xác định chuẩn Ethernet/Fast Ethernet sử dụng cáp đôi dây xoắn. 100BASE-TX và 100BASE-T4 đều sử dụng đôi dây xoắn, trong khi 10BASE5 và 10BASE-T sử dụng cáp đồng trục.",
+        "calc_output": "",
+        "latency_ms": 23565
+      },
+      {
+        "id": "H29",
+        "split": "golden_hard",
+        "category": "hard_multi",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "D"
+        ],
+        "pass": false,
+        "reasoning": "Câu A và B được xác nhận chính xác từ tài liệu, trong khi C và D không đúng theo tài liệu.",
+        "calc_output": "",
+        "latency_ms": 19229
+      },
+      {
+        "id": "H30",
+        "split": "golden_hard",
+        "category": "hard_multi",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B",
+          "D"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "D"
+        ],
+        "pass": false,
+        "reasoning": "Câu H30 xác nhận các đặc điểm đúng về Modbus và OPC.",
+        "calc_output": "",
+        "latency_ms": 13614
+      }
+    ],
+    "model": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+    "phase": "model_compare",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 0.9,
+      "repetition_penalty": 1.03,
+      "final_top_k": 6,
+      "voting": false
+    }
+  },
+  {
+    "tag": "[Model] Qwen/Qwen3-4B (t=0.0, k=6)",
+    "use_voting": false,
+    "overall_correct": 81,
+    "overall_total": 90,
+    "overall_acc": 90.0,
+    "public_acc": 90.0,
+    "public_score": "9/10",
+    "golden_acc": 90.0,
+    "golden_score": "72/80",
+    "std_acc": 94.0,
+    "std_score": "47/50",
+    "hard_acc": 83.33,
+    "hard_score": "25/30",
+    "json_valid_pct": 100.0,
+    "avg_latency_s": 21.41,
+    "p95_latency_s": 39.22,
+    "wall_time_s": 323.9,
+    "by_category": {
+      "calculation": {
+        "correct": 10,
+        "total": 11,
+        "acc": 90.9
+      },
+      "hard_calc": {
+        "correct": 6,
+        "total": 6,
+        "acc": 100.0
+      },
+      "hard_multi": {
+        "correct": 2,
+        "total": 6,
+        "acc": 33.3
+      },
+      "hard_table": {
+        "correct": 6,
+        "total": 6,
+        "acc": 100.0
+      },
+      "multi_select": {
+        "correct": 7,
+        "total": 8,
+        "acc": 87.5
+      },
+      "single_lookup": {
+        "correct": 25,
+        "total": 26,
+        "acc": 96.2
+      },
+      "table_protocol": {
+        "correct": 5,
+        "total": 5,
+        "acc": 100.0
+      },
+      "trap_negation": {
+        "correct": 6,
+        "total": 6,
+        "acc": 100.0
+      },
+      "trap_true_false": {
+        "correct": 5,
+        "total": 6,
+        "acc": 83.3
+      },
+      "true_false": {
+        "correct": 9,
+        "total": 10,
+        "acc": 90.0
+      }
+    },
+    "details": [
+      {
+        "id": "P01",
+        "split": "public",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ rằng từ cấp điều khiển giám sát trở xuống, thuật ngữ 'bus' được dùng thay cho 'mạng', và mô hình phân cấp chức năng có năm cấp chức năng tương ứng với bốn cấp hệ thống truyền thông. Thứ tự từ dưới lên trên là Bus trường → Bus hệ thống → Mạng xí",
+        "calc_output": "",
+        "latency_ms": 23375
+      },
+      {
+        "id": "P02",
+        "split": "public",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "C"
+        ],
+        "pass": false,
+        "reasoning": "Các phương án A và B chứa các hệ thống bus trường hoặc bus cảm biến/chấp hành được nêu rõ trong tài liệu",
+        "calc_output": "",
+        "latency_ms": 42840
+      },
+      {
+        "id": "P03",
+        "split": "public",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, thời gian bit được định nghĩa là nghịch đảo của tốc độ truyền tải (TB = 1/v).",
+        "calc_output": "",
+        "latency_ms": 15844
+      },
+      {
+        "id": "P04",
+        "split": "public",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, thời gian lan truyền tín hiệu TS = l / 200000000 = 600 / 200000000 = 3 μs. Chu kỳ bit TB = 1 / 500000 = 2 μs. Tỷ số TS/TB = 3/2 = 1.5, khớp với phương án A.",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 2 μs (0.002 ms)\nHệ số giảm tốc k = 1/√(2.3) = 0.6594 (xấp xỉ ~0.66), v_s = 1.9781e+08 m/s\nThời gian lan truyền 1 chiều T_S = l / v_s = 3.033 μs (xấp xỉ v_s≈2e8: 3 μs) | Khứ hồ",
+        "latency_ms": 25819
+      },
+      {
+        "id": "P05",
+        "split": "public",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ rằng theo mô hình OSI, chức năng hay dịch vụ của một hệ thống truyền thông được chia thành bảy lớp.",
+        "calc_output": "",
+        "latency_ms": 19509
+      },
+      {
+        "id": "P06",
+        "split": "public",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B",
+          "C"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Các giao thức FTP, TELNET, SMTP, SNMP và DNS đều được liệt kê trong lớp ứng dụng theo tài liệu.",
+        "calc_output": "",
+        "latency_ms": 32617
+      },
+      {
+        "id": "P07",
+        "split": "public",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ rằng khoảng cách Hamming của phương pháp bit chẵn lẻ một chiều luôn là 2.",
+        "calc_output": "",
+        "latency_ms": 12127
+      },
+      {
+        "id": "P08",
+        "split": "public",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ rằng đôi dây xoắn được sử dụng phổ biến trong hệ thống bus trường do giá thành hợp lý và dễ lắp đặt.",
+        "calc_output": "",
+        "latency_ms": 10415
+      },
+      {
+        "id": "P09",
+        "split": "public",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ rằng mạng truyền thông công nghiệp sử dụng phương pháp truyền bit nối tiếp, đồng thời đề cập đến việc truyền thông số. Do đó, mệnh đề đúng.",
+        "calc_output": "",
+        "latency_ms": 11598
+      },
+      {
+        "id": "P10",
+        "split": "public",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Nguyên văn sách nêu rõ rằng đối tượng của mạng công nghiệp thuần túy là các thiết bị công nghiệp, nên thông tin được quan tâm duy nhất là dữ liệu. Mệnh đề nói rằng đối tượng bao gồm cả con người và thiết bị, trong đó tiếng nói và hình ảnh là dạng thông tin chủ",
+        "calc_output": "",
+        "latency_ms": 19336
+      },
+      {
+        "id": "G01",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ rằng mạng truyền thông công nghiệp đơn giản hóa cấu trúc liên kết, giảm dây dẫn và tăng độ tin cậy, phù hợp với phương án D.",
+        "calc_output": "",
+        "latency_ms": 11989
+      },
+      {
+        "id": "G02",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": false,
+        "reasoning": "Theo mô hình phân cấp chức năng, Bus trường (Fieldbus) nằm ở cấp thấp nhất, cấp trên là Bus điều khiển.",
+        "calc_output": "",
+        "latency_ms": 8055
+      },
+      {
+        "id": "G03",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Dựa vào tài liệu, phương pháp truyền bit song song được sử dụng phổ biến trong các bus nội bộ máy tính như bus địa chỉ, bus dữ liệu và bus điều khiển. Khi khoảng cách tăng, vấn đề đồng bộ hóa và chi phí dây dẫn trở nên đáng lo ngại. Phương án A phù hợp với mô ",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 34225
+      },
+      {
+        "id": "G04",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Nguyên văn sách nêu rõ rằng phương thức truyền tải dải rộng và kỹ thuật dồn kênh phân tần \"hầu như không đóng vai trò gì trong các hệ thống truyền thông công nghiệp\" do đặc điểm phạm vi mạng, giá thành và tính năng thời gian. Điều này khớp với mệnh đề G04.",
+        "calc_output": "",
+        "latency_ms": 15849
+      },
+      {
+        "id": "G05",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ rằng phương thức truyền tải dải mang chỉ áp dụng cho một kênh truyền tin duy nhất, giống như truyền tải dải cơ sở.",
+        "calc_output": "",
+        "latency_ms": 14727
+      },
+      {
+        "id": "G06",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ rằng trong kiểu liên kết nhiều điểm, bất cứ đối tác nào cũng có quyền phát và bất cứ trạm nào cũng nghe được trên một cáp dẫn chung.",
+        "calc_output": "",
+        "latency_ms": 15652
+      },
+      {
+        "id": "G07",
+        "split": "golden_std",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B",
+          "C"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Theo mô hình OSI, 3 lớp thấp nhất là lớp vật lý, liên kết dữ liệu và mạng.",
+        "calc_output": "",
+        "latency_ms": 37867
+      },
+      {
+        "id": "G08",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ rằng giao thức IP được thực hiện không chỉ ở các thiết bị đầu cuối mà còn ở các bộ router.",
+        "calc_output": "",
+        "latency_ms": 10349
+      },
+      {
+        "id": "G09",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ các trạm tớ chỉ có quyền gửi tín hiệu khi có yêu cầu từ trạm chủ.",
+        "calc_output": "",
+        "latency_ms": 10881
+      },
+      {
+        "id": "G10",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ CSMA/CD gắn liền với Ethernet (IEEE 802.3)",
+        "calc_output": "",
+        "latency_ms": 9110
+      },
+      {
+        "id": "G11",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ rằng trong PROFIBUS, phương pháp truy nhập bus kết hợp nhiều chủ (Multi-Master) phối hợp Token Passing giữa các trạm chủ (tích cực) và Master/Slave giữa trạm chủ với các trạm tớ (không tích cực).",
+        "calc_output": "",
+        "latency_ms": 22237
+      },
+      {
+        "id": "G12",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ: 'nếu hai bit bị lỗi lại nằm cùng một cột hay cùng một hàng, thì chúng chỉ có thể phát hiện nhưng không định vị được'. Điều này khớp với mệnh đề G12.",
+        "calc_output": "",
+        "latency_ms": 16847
+      },
+      {
+        "id": "G13",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ CRC còn được gọi là phương pháp mã đa thức hoặc mã vòng.",
+        "calc_output": "",
+        "latency_ms": 13279
+      },
+      {
+        "id": "G14",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, phương pháp RZ (Return to Zero) có đặc điểm là mức tín hiệu cao chỉ tồn tại trong nửa đầu của chu kỳ bit TB rồi quay trở lại mức 0. Phương án C khớp với mô tả này.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 26297
+      },
+      {
+        "id": "G15",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ RS-422 chỉ hỗ trợ truyền điểm-point hoặc điểm-nhiều điểm, nhưng không cho phép nhiều trạm cùng phát trên bus chung (đa chủ). Ngoài ra, số lượng trạm tối đa trên một đoạn mạng RS-485 là 32, nhưng đây không phải là thông số của RS-422.",
+        "calc_output": "",
+        "latency_ms": 27238
+      },
+      {
+        "id": "G16",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, RS-422 có khả năng ghép nối điểm-point, hoặc điểm-nhiều điểm trong một mạng đơn giản - cụ thể là duy nhất một trạm được phát và 10 trạm có thể nhận tín hiệu.",
+        "calc_output": "",
+        "latency_ms": 21798
+      },
+      {
+        "id": "G17",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ MBP được thiết kế cho ứng dụng điều khiển quá trình trong công nghiệp chế biến như lọc dầu, hóa chất với yêu cầu an toàn cháy nổ và cấp nguồn qua dây bus.",
+        "calc_output": "",
+        "latency_ms": 13165
+      },
+      {
+        "id": "G18",
+        "split": "golden_std",
+        "category": "table_protocol",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ số trạm tối đa trong một đoạn mạng theo quy định là 32.",
+        "calc_output": "",
+        "latency_ms": 10293
+      },
+      {
+        "id": "G19",
+        "split": "golden_std",
+        "category": "table_protocol",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, UTP trong hệ thống truyền thông công nghiệp có tốc độ truyền bị hạn chế ở 167 kbit/s và chiều dài tối đa 200m.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 19809
+      },
+      {
+        "id": "G20",
+        "split": "golden_std",
+        "category": "table_protocol",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Theo Bảng 3.1, cáp cỡ 22 AWG có tiết diện dây là 0,32 mm² và điện trở ΔR là 0,106 Ω/m. Phương án A đúng.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 39221
+      },
+      {
+        "id": "G21",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Từ Python output, chu kỳ bit T_B = 0.1 μs, tương ứng với tốc độ truyền 10 Mbps. STP cho phép tốc độ lên đến 10 Mbit/s, phù hợp với câu hỏi.",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 0.1 μs (0.0001 ms)",
+        "latency_ms": 19947
+      },
+      {
+        "id": "G22",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, bộ lặp có vai trò sao chép, khuếch đại và hồi phục tín hiệu trên đường truyền để mở rộng chiều dài cáp và số trạm. Phương án C khớp với mô tả này.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 30189
+      },
+      {
+        "id": "G23",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ router liên kết hai mạng trên cơ sở lớp 3 (lớp mạng) và yêu cầu hai mạng phải giống nhau ở lớp 3.",
+        "calc_output": "",
+        "latency_ms": 11624
+      },
+      {
+        "id": "G24",
+        "split": "golden_std",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B",
+          "C"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Các thiết bị liên kết mạng bao gồm cầu nối, bộ định tuyến/gateway, và bộ lặp theo nội dung trang 126 và 131",
+        "calc_output": "",
+        "latency_ms": 35130
+      },
+      {
+        "id": "G25",
+        "split": "golden_std",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B",
+          "C"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "PROFIBUS định nghĩa ba loại giao thức chính: FMS, DP, PA.",
+        "calc_output": "",
+        "latency_ms": 28952
+      },
+      {
+        "id": "G26",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ rằng để tích hợp các đoạn mạng DP và PA có thể dùng các bộ chuyển đổi DP/PA-Link hoặc DP/PA-Coupler.",
+        "calc_output": "",
+        "latency_ms": 8780
+      },
+      {
+        "id": "G27",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, chiều dài tối đa của một đoạn mạng là 1900m, số lượng bộ lặp tối đa là 4 tạo thành 5 đoạn mạng. Tổng chiều dài tối đa = 1900m × 5 = 9500m. Phương án A khớp với kết quả này.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 29490
+      },
+      {
+        "id": "G28",
+        "split": "golden_std",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B",
+          "C"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "SDS, CANopen, DeviceNet đều được nêu rõ là hệ thống xây dựng trên CAN trong tài liệu",
+        "calc_output": "",
+        "latency_ms": 33112
+      },
+      {
+        "id": "G29",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ rằng \"Cũng như nhiều chuẩn bus trường khác, các lớp từ 3 đến 6 không thể hiện ở CAN\" (trang 162). Mệnh đề G29 cũng khẳng định điều này, nên đúng.",
+        "calc_output": "",
+        "latency_ms": 11227
+      },
+      {
+        "id": "G30",
+        "split": "golden_std",
+        "category": "table_protocol",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, ô dữ liệu có chiều dài từ 0..8 byte và ô kiểm soát lỗi CRC có 15 bit. Phương án B khớp với thông tin này.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 24708
+      },
+      {
+        "id": "G31",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": false,
+        "reasoning": "Theo tài liệu, kết thúc khung được đánh dấu bằng 7 bit lặn, điều này khớp với mệnh đề. Tuy nhiên, mệnh đề nói rằng bit trội tương ứng với mức logic 0, bit lặn tương ứng với mức logic 1, điều này mâu thuẫn với nội dung tài liệu. Trong tài liệu, bit trội được mô",
+        "calc_output": "",
+        "latency_ms": 27561
+      },
+      {
+        "id": "G32",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ đa thức phát CRC của CAN là G = X^15 + X^14 + X^10 + X^8 + X^7 + X^4 + X^3 + 1.",
+        "calc_output": "",
+        "latency_ms": 16453
+      },
+      {
+        "id": "G33",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ DeviceNet được hãng Allen-Bradley phát triển dựa trên CAN và sau đó được quản lý mở bởi ODVA.",
+        "calc_output": "",
+        "latency_ms": 12955
+      },
+      {
+        "id": "G34",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, khi trạm chủ gửi thông báo đồng loạt (broadcast), chỉ có các trạm tớ được yêu cầu riêng mới gửi đáp ứng. Trong trường hợp thông báo đồng loạt, các trạm tớ không phải đều phải gửi đáp ứng.",
+        "calc_output": "",
+        "latency_ms": 16738
+      },
+      {
+        "id": "G35",
+        "split": "golden_std",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B"
+        ],
+        "gold": [
+          "A",
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Hai chế độ truyền dẫn chuẩn của Modbus là ASCII và RTU",
+        "calc_output": "",
+        "latency_ms": 30136
+      },
+      {
+        "id": "G36",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Nguyên văn sách nêu rõ \"cả đường đi và đường về của mạch vòng đều được đặt trong một cáp truyền duy nhất đi qua tất cả các trạm\", điều này khớp với mệnh đề G36.",
+        "calc_output": "",
+        "latency_ms": 14138
+      },
+      {
+        "id": "G37",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Nguyên văn tài liệu khẳng định AS-i hoạt động theo cơ chế chủ-tớ với phương pháp hỏi tuần tự (polling) trong mỗi chu kỳ bus, phù hợp với mệnh đề G37.",
+        "calc_output": "",
+        "latency_ms": 12539
+      },
+      {
+        "id": "G38",
+        "split": "golden_std",
+        "category": "table_protocol",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Theo Bảng 4.9, cáp loại A có chiều dài tối đa là 1900 m.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 23989
+      },
+      {
+        "id": "G39",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ rằng Ethernet về mặt logic có cấu trúc bus, về mặt vật lý có thể là đường thẳng hoặc hình sao tùy phương tiện truyền dẫn.",
+        "calc_output": "",
+        "latency_ms": 15352
+      },
+      {
+        "id": "G40",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ OPC được xây dựng trên cơ sở mô hình thành phần COM/DCOM của Microsoft.",
+        "calc_output": "",
+        "latency_ms": 10805
+      },
+      {
+        "id": "G41",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Tốc độ bit v = 250 kbit/s = 250000 bit/s. Chu kỳ bit TB = 1 / v = 1 / 250000 = 0.000004 giây = 4 μs. Phương án D khớp.",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 4 μs (0.004 ms)",
+        "latency_ms": 20576
+      },
+      {
+        "id": "G42",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Tính theo công thức TS = l / 200.000.000, với l = 1000m, được TS ≈ 5 μs. Phương án A là 50 μs, C là 5 μs, nên chọn C.",
+        "calc_output": "Hệ số giảm tốc k = 1/√(2.3) = 0.6700 (xấp xỉ ~0.67), v_s = 2.0100e+08 m/s\nThời gian lan truyền 1 chiều T_S = l / v_s = 4.975 μs (xấp xỉ v_s≈2e8: 5 μs) | Khứ hồi 2 chiều 2·T_S = 9.95 μs (xấp xỉ: 10 μs)",
+        "latency_ms": 19713
+      },
+      {
+        "id": "G43",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Tính được TS ≈ 2 μs và TB = 1 μs, tỷ số TS/TB ≈ 2, phù hợp với phương án C.",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 1 μs (0.001 ms)\nHệ số giảm tốc k = 1/√(2.3) = 0.6594 (xấp xỉ ~0.66), v_s = 1.9781e+08 m/s\nThời gian lan truyền 1 chiều T_S = l / v_s = 2.022 μs (xấp xỉ v_s≈2e8: 2 μs) | Khứ hồ",
+        "latency_ms": 12172
+      },
+      {
+        "id": "G44",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Tính toán cho thấy với tốc độ truyền 500 kbit/s, chiều dài dây dẫn tối đa l_max = 100.000.000 / 500.000 = 200 m. Phương án B phù hợp.",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 2 μs (0.002 ms)\nTốc độ lan truyền v_s = k·c = 2.0100e+08 m/s\nĐiều kiện CSMA/CA (l·v < 10^8): l_max = 10^8 / 500000 = 200 m",
+        "latency_ms": 16489
+      },
+      {
+        "id": "G45",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Theo điều kiện l·v < 10^8, với l = 1000m, tốc độ truyền tối đa v_max = 10^8 / 1000 = 100 kbit/s. Phương án A phù hợp.",
+        "calc_output": "Tốc độ lan truyền v_s = k·c = 2.0100e+08 m/s\nThời gian lan truyền 1 chiều T_S = l / v_s = 4.975 μs (xấp xỉ v_s≈2e8: 4.975 μs) | Khứ hồi 2 chiều 2·T_S = 9.95 μs (xấp xỉ: 9.95 μs)\nĐiều kiện CSMA/CA (l·v",
+        "latency_ms": 16329
+      },
+      {
+        "id": "G46",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Điện trở 1 sợi dây R = 0.178 × 500 = 89 Ω, phương án B khớp.",
+        "calc_output": "Điện trở 1 sợi dây R = ΔR · l = 0.178 × 500 = 89 Ω | Điện trở vòng kín 2 sợi (đi & về) = 2·R = 178 Ω",
+        "latency_ms": 12848
+      },
+      {
+        "id": "G47",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Điện trở 1 sợi dây R = 0.07 × 2000 = 140 Ω, phương án D là 140 Ω.",
+        "calc_output": "Điện trở 1 sợi dây R = ΔR · l = 0.07 × 2000 = 140 Ω | Điện trở vòng kín 2 sợi (đi & về) = 2·R = 280 Ω",
+        "latency_ms": 14777
+      },
+      {
+        "id": "G48",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Python tính được tổng số bit là 64 (56 bit dữ liệu + 8 bit kiểm lỗi), khớp với phương án D.",
+        "calc_output": "Mã FT2 (8i+8, 8i) với i=7: tổng 64 bit (56 bit dữ liệu + 8 bit kiểm lỗi), hiệu suất mã hóa = 56/64 = 87.50%",
+        "latency_ms": 17003
+      },
+      {
+        "id": "G49",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": false,
+        "reasoning": "Tính hệ số giảm tốc k = 1/√4 = 1.0, tốc độ lan truyền tín hiệu v_s = 3×10^8 m/s. Phương án A phù hợp với kết quả tính được.",
+        "calc_output": "Hệ số giảm tốc k = 1/√(4) = 1.0000 (xấp xỉ ~1.0), v_s = 3.0000e+08 m/s",
+        "latency_ms": 18013
+      },
+      {
+        "id": "G50",
+        "split": "golden_std",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B",
+          "D"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Các phương án A, B, D đều được đề cập trong nội dung mục 4.8 Ethernet.",
+        "calc_output": "",
+        "latency_ms": 37671
+      },
+      {
+        "id": "H01",
+        "split": "golden_hard",
+        "category": "trap_true_false",
+        "question_type": "true_false",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Tính chu kỳ bit T_B = 1 / 10e6 = 0.08333 μs. Theo tài liệu, STP với RS-485 có chiều dài tối đa 3000m nhưng chỉ đạt tốc độ tối đa 10-12Mbit/s khi chiều dài ≤100m. Do đó, không thể đạt đồng thời tốc độ và chiều dài tối đa 3000m. Phương án B phù hợp.",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 0.08333 μs (8.333e-05 ms)",
+        "latency_ms": 24340
+      },
+      {
+        "id": "H02",
+        "split": "golden_hard",
+        "category": "trap_true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, khi hai bit lỗi nằm cùng một hàng hoặc cột, bên nhận chỉ có thể phát hiện được nhưng không định vị được, do đó không thể sửa được lỗi.",
+        "calc_output": "",
+        "latency_ms": 13460
+      },
+      {
+        "id": "H03",
+        "split": "golden_hard",
+        "category": "trap_true_false",
+        "question_type": "true_false",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Python tính được chu kỳ bit T_B = 0.01 μs (10 ns), phù hợp với việc thời gian bit giảm 10 lần. Tuy nhiên, tài liệu chỉ ra rằng tất cả các hệ Fast Ethernet đều không hỗ trợ cáp đồng trục, nên phương án B (Sai) đúng.",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 0.01 μs (1e-05 ms)",
+        "latency_ms": 15889
+      },
+      {
+        "id": "H04",
+        "split": "golden_hard",
+        "category": "trap_true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": false,
+        "reasoning": "Theo tài liệu, thời gian lan truyền tín hiệu $T_S$ được tính bằng công thức $T_S = l / (k \\cdot c)$, trong đó $k$ là hệ số giảm tốc độ truyền. Khi tốc độ truyền bit $v$ tăng, $T_S$ giảm, nghĩa là $T_S$ có quan hệ tỷ lệ nghịch với $v$. Do đó, mệnh đề đúng.",
+        "calc_output": "",
+        "latency_ms": 21650
+      },
+      {
+        "id": "H05",
+        "split": "golden_hard",
+        "category": "trap_true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu chỉ ra rằng hai mạng được liên kết bằng router phải giống nhau ở lớp 3 nhưng có thể khác nhau ở lớp 1 và 2. Do đó, mệnh đề nói rằng hai mạng phải giống nhau ở cả ba lớp là sai.",
+        "calc_output": "",
+        "latency_ms": 9433
+      },
+      {
+        "id": "H06",
+        "split": "golden_hard",
+        "category": "trap_true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ rằng phương pháp CSMA/CD cho phép bổ sung hoặc tách một trạm khỏi mạng mà không ảnh hưởng tới phần mạng còn lại. Do đó, không cần phải cấu hình lại địa chỉ cho toàn bộ các trạm còn lại.",
+        "calc_output": "",
+        "latency_ms": 14196
+      },
+      {
+        "id": "H07",
+        "split": "golden_hard",
+        "category": "trap_negation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Theo Bảng 3.1, cáp 28 AWG có tiết diện 0,08 mm² và điện trở 0,436 Ω/m (phương án A đúng). Cáp 24 AWG có đường kính 0,51 mm và điện trở 0,178 Ω/m (phương án B đúng). Cáp 20 AWG có tiết diện 0,50 mm², đường kính 0,80 mm và điện trở 0,070 Ω/m (phương án C đúng). ",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 63069
+      },
+      {
+        "id": "H08",
+        "split": "golden_hard",
+        "category": "trap_negation",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Bảng 4.12 cho thấy Ethernet văn phòng không hỗ trợ bảng mạch nhiều lớp kháng nhiễu, trong khi Industrial Ethernet hỗ trợ. Phương án D nói Ethernet văn phòng hỗ trợ bảng mạch nhiều lớp kháng nhiễu, nên sai.",
+        "calc_output": "",
+        "latency_ms": 15460
+      },
+      {
+        "id": "H09",
+        "split": "golden_hard",
+        "category": "trap_negation",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ RS-422 không hỗ trợ nhiều trạm phát đồng thời trên cùng một đôi dây theo cơ chế đa chủ, trong khi RS-485 mới có khả năng này.",
+        "calc_output": "",
+        "latency_ms": 15429
+      },
+      {
+        "id": "H10",
+        "split": "golden_hard",
+        "category": "trap_negation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, ô dữ liệu của CAN có chiều dài từ 0..8 byte, không cố định 16 byte. Khung kết thúc bằng 7 bit lặn, không phải 7 bit trội. Phương án C sai.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 27449
+      },
+      {
+        "id": "H11",
+        "split": "golden_hard",
+        "category": "trap_negation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Phân tích các phương án: A sai vì H1 chạy ở 31,25 kbit/s không phải 100 Mbit/s. B đúng vì H1 dùng IEC 1158-2 với tốc độ 31,25 kbit/s. C đúng vì HSE là phiên bản tốc độ cao. D đúng vì FF thành lập năm 1994. Phương án A sai.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 33180
+      },
+      {
+        "id": "H12",
+        "split": "golden_hard",
+        "category": "trap_negation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, router liên kết hai mạng trên cơ sở lớp 3 và xác định đường đi tối ưu (phương án A đúng). Bộ lặp khuếch đại tín hiệu ở lớp vật lý (phương án B đúng). Cầu nối liên kết mạng con ở lớp 2 (phương án C đúng). Phương án D sai vì bộ lặp không thực hiện",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 33042
+      },
+      {
+        "id": "H13",
+        "split": "golden_hard",
+        "category": "hard_table",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Theo Bảng 2.7, với bộ cung cấp nguồn Kiểu IV (24 V), tổng dòng tiêu hao tối đa 500 mA và tiết diện 0,8 mm², chiều dài tối đa là 650 m. Khi dùng tiết diện 1,5 mm², chiều dài tối đa là 1900 m. Do đó, đáp án đúng là C.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 45009
+      },
+      {
+        "id": "H14",
+        "split": "golden_hard",
+        "category": "hard_table",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Theo Bảng 2.7, với bộ nguồn Kiểu III (13,5 V; dòng tối đa 250 mA), chiều dài tối đa với cáp 0,8 mm² là 500 m và với cáp 1,5 mm² là 1000 m. Phương án B (400 m và 500 m) không khớp. Phương án D (900 m và 1500 m) cũng không khớp. Phương án A (1300 m và 1900 m) kh",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 57139
+      },
+      {
+        "id": "H15",
+        "split": "golden_hard",
+        "category": "hard_table",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Theo Bảng 4.11, 100BASE-T4 dùng đôi dây xoắn hạng 3 với chiều dài 100m, 100BASE-TX dùng đôi dây xoắn hạng 5 với chiều dài 100m, 100BASE-FX dùng cáp quang với chiều dài tối đa 2000m. Phương án A khớp hoàn toàn với các thông số này.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 32818
+      },
+      {
+        "id": "H16",
+        "split": "golden_hard",
+        "category": "hard_table",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Từ tài liệu, 10BASE5 có nghĩa là tốc độ truyền tối đa 10 Mbit/s, phương pháp truyền tải dài cơ sở (baseband), và chiều dài tối đa 500 m với cáp đồng trục dày. Phương án C khớp với định nghĩa này.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 24918
+      },
+      {
+        "id": "H17",
+        "split": "golden_hard",
+        "category": "hard_table",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, phương pháp bit chẵn/lẻ một chiều có khoảng cách Hamming là 2, trong khi mã CRC lớp FT2 dạng (8i+8, 8i) có khoảng cách Hamming là 4. Phương án B phù hợp.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 42336
+      },
+      {
+        "id": "H18",
+        "split": "golden_hard",
+        "category": "hard_table",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu nêu rõ số trạm tối đa trong một đoạn mạng theo quy định là 32, nhưng số trạm thực tế phụ thuộc vào công suất nguồn nuôi. Bảng 2.6 cho thấy kiểu I và II chỉ hỗ trợ tối đa 9 trạm, phù hợp với phương án A.",
+        "calc_output": "",
+        "latency_ms": 25665
+      },
+      {
+        "id": "H19",
+        "split": "golden_hard",
+        "category": "hard_calc",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Tính được chu kỳ bit TB = 0.5 μs, thời gian lan truyền 1 chiều TS ≈ 6 μs, khứ hồi 2TS ≈ 12 μs. Phương án D khớp với kết quả này.",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 0.5 μs (0.0005 ms)\nHệ số giảm tốc k = 1/√(2.3) = 0.6594 (xấp xỉ ~0.66), v_s = 1.9781e+08 m/s\nThời gian lan truyền 1 chiều T_S = l / v_s = 6.066 μs (xấp xỉ v_s≈2e8: 6 μs) | Khứ",
+        "latency_ms": 17915
+      },
+      {
+        "id": "H20",
+        "split": "golden_hard",
+        "category": "hard_calc",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Tính toán cho thấy chiều dài cáp l = 2.5 × 1μs × 2e8 = 500 m, khớp với phương án A.",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 1 μs (0.001 ms)\nHệ số giảm tốc k = 1/√(2.3) = 0.6594 (xấp xỉ ~0.66), v_s = 1.9781e+08 m/s\nSuy ngược chiều dài cáp l = (T_S/T_B) · T_B · v_s = 2.5 × 1μs × 2e8 = 500 m",
+        "latency_ms": 12381
+      },
+      {
+        "id": "H21",
+        "split": "golden_hard",
+        "category": "hard_calc",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Điện trở 1 sợi dây R = 0.28 × 250 = 70 Ω, điện trở vòng kín là 2×70 = 140 Ω, phương án D khớp.",
+        "calc_output": "Điện trở 1 sợi dây R = ΔR · l = 0.28 × 250 = 70 Ω | Điện trở vòng kín 2 sợi (đi & về) = 2·R = 140 Ω",
+        "latency_ms": 17213
+      },
+      {
+        "id": "H22",
+        "split": "golden_hard",
+        "category": "hard_calc",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Điều kiện CSMA/CA là l·v < 10^8. Với l = 400m, v_max = 10^8 / 400 = 250 kbit/s. Phương án B phù hợp.",
+        "calc_output": "Tốc độ lan truyền v_s = k·c = 2.0100e+08 m/s\nThời gian lan truyền 1 chiều T_S = l / v_s = 1.99 μs (xấp xỉ v_s≈2e8: 1.99 μs) | Khứ hồi 2 chiều 2·T_S = 3.98 μs (xấp xỉ: 3.98 μs)\nĐiều kiện CSMA/CA (l·v <",
+        "latency_ms": 17673
+      },
+      {
+        "id": "H23",
+        "split": "golden_hard",
+        "category": "hard_calc",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "3 bộ lặp tạo ra 4 đoạn mạng, mỗi đoạn 1900m → 4 × 1900 = 7600m, khớp với phương án B.",
+        "calc_output": "Tổng chiều dài (3 bộ lặp = 4 đoạn × 1900 m) = 7600 m",
+        "latency_ms": 16665
+      },
+      {
+        "id": "H24",
+        "split": "golden_hard",
+        "category": "hard_calc",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Python tính được tổng chiều dài là 104 bit (96 bit dữ liệu + 8 bit kiểm lỗi), hiệu suất ≈ 92.3%. Phương án D khớp với kết quả này.",
+        "calc_output": "Mã FT2 (8i+8, 8i) với i=12: tổng 104 bit (96 bit dữ liệu + 8 bit kiểm lỗi), hiệu suất mã hóa = 96/104 = 92.31%",
+        "latency_ms": 16742
+      },
+      {
+        "id": "H25",
+        "split": "golden_hard",
+        "category": "hard_multi",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "C",
+          "D"
+        ],
+        "gold": [
+          "A",
+          "C",
+          "D"
+        ],
+        "pass": false,
+        "reasoning": "Các phương án C và D chỉ chứa hệ thống bus công nghiệp mà không lẫn giao thức mạng văn phòng/viễn thông",
+        "calc_output": "",
+        "latency_ms": 24726
+      },
+      {
+        "id": "H26",
+        "split": "golden_hard",
+        "category": "hard_multi",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B"
+        ],
+        "gold": [
+          "C",
+          "D"
+        ],
+        "pass": false,
+        "reasoning": "SNMP, DNS, FTP, SMTP thuộc lớp ứng dụng theo tài liệu.",
+        "calc_output": "",
+        "latency_ms": 21186
+      },
+      {
+        "id": "H27",
+        "split": "golden_hard",
+        "category": "hard_multi",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "D"
+        ],
+        "pass": false,
+        "reasoning": "TDMA và Master/Slave là các phương pháp tiền định, thuộc nhóm điều khiển tập trung, đảm bảo tính năng thời gian thực tốt hơn CSMA/CD.",
+        "calc_output": "",
+        "latency_ms": 22085
+      },
+      {
+        "id": "H28",
+        "split": "golden_hard",
+        "category": "hard_multi",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "C",
+          "D"
+        ],
+        "gold": [
+          "A",
+          "C",
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "{\"option_checks\": {\"A\": {\"correct\": true, \"reason\": \"100BASE-TX sử dụng đôi dây xoắn hạng 5\"}, \"B\": {\"correct\": false, \"reason\": \"10BASE5 sử dụng cáp đồng trục, 100BASE-FX sử dụng cáp quang\"}, \"C\": {\"correct\": true, \"reason\": \"100BASE-T4 sử dụng đôi dây xoắn h",
+        "calc_output": "",
+        "latency_ms": 19904
+      },
+      {
+        "id": "H29",
+        "split": "golden_hard",
+        "category": "hard_multi",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "D"
+        ],
+        "pass": false,
+        "reasoning": "A và B đúng theo tài liệu",
+        "calc_output": "",
+        "latency_ms": 16034
+      },
+      {
+        "id": "H30",
+        "split": "golden_hard",
+        "category": "hard_multi",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B",
+          "D"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Các phương án A, B, D đúng theo tài liệu, C sai vì OPC không phải là giao thức vật lý",
+        "calc_output": "",
+        "latency_ms": 18081
+      }
+    ],
+    "model": "Qwen/Qwen3-4B",
+    "phase": "model_compare",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 0.9,
+      "repetition_penalty": 1.03,
+      "final_top_k": 6,
+      "voting": false
+    }
+  },
+  {
+    "tag": "[Model] Qwen/Qwen2.5-3B-Instruct (t=0.0, k=6)",
+    "use_voting": false,
+    "overall_correct": 67,
+    "overall_total": 90,
+    "overall_acc": 74.44,
+    "public_acc": 70.0,
+    "public_score": "7/10",
+    "golden_acc": 75.0,
+    "golden_score": "60/80",
+    "std_acc": 76.0,
+    "std_score": "38/50",
+    "hard_acc": 73.33,
+    "hard_score": "22/30",
+    "json_valid_pct": 100.0,
+    "avg_latency_s": 15.46,
+    "p95_latency_s": 26.48,
+    "wall_time_s": 237.8,
+    "by_category": {
+      "calculation": {
+        "correct": 6,
+        "total": 11,
+        "acc": 54.5
+      },
+      "hard_calc": {
+        "correct": 6,
+        "total": 6,
+        "acc": 100.0
+      },
+      "hard_multi": {
+        "correct": 0,
+        "total": 6,
+        "acc": 0.0
+      },
+      "hard_table": {
+        "correct": 6,
+        "total": 6,
+        "acc": 100.0
+      },
+      "multi_select": {
+        "correct": 1,
+        "total": 8,
+        "acc": 12.5
+      },
+      "single_lookup": {
+        "correct": 26,
+        "total": 26,
+        "acc": 100.0
+      },
+      "table_protocol": {
+        "correct": 4,
+        "total": 5,
+        "acc": 80.0
+      },
+      "trap_negation": {
+        "correct": 4,
+        "total": 6,
+        "acc": 66.7
+      },
+      "trap_true_false": {
+        "correct": 6,
+        "total": 6,
+        "acc": 100.0
+      },
+      "true_false": {
+        "correct": 8,
+        "total": 10,
+        "acc": 80.0
+      }
+    },
+    "details": [
+      {
+        "id": "P01",
+        "split": "public",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Theo mô hình phân cấp chức năng, từ dưới lên trên, các cấp mạng là Bus trường, Bus hệ thống, Mạng xí nghiệp, Mạng công ty",
+        "calc_output": "",
+        "latency_ms": 11662
+      },
+      {
+        "id": "P02",
+        "split": "public",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "C"
+        ],
+        "pass": false,
+        "reasoning": "Trong tài liệu, chỉ có Foundation Fieldbus, DeviceNet và AS-i được liệt kê là hệ thống bus trường hoặc bus cảm biến/chấp hành được sử dụng rộng rãi.",
+        "calc_output": "",
+        "latency_ms": 25432
+      },
+      {
+        "id": "P03",
+        "split": "public",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, thời gian bit (TB) được xác định bằng công thức TB = 1 / v",
+        "calc_output": "",
+        "latency_ms": 10363
+      },
+      {
+        "id": "P04",
+        "split": "public",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Tính toán cho TS = 3 μs, TB = 2 μs, tỷ số TS/TB ≈ 1.5166. Phương án A khớp gần đúng với giá trị này.",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 2 μs (0.002 ms)\nHệ số giảm tốc k = 1/√(2.3) = 0.6594 (xấp xỉ ~0.66), v_s = 1.9781e+08 m/s\nThời gian lan truyền 1 chiều T_S = l / v_s = 3.033 μs (xấp xỉ v_s≈2e8: 3 μs) | Khứ hồ",
+        "latency_ms": 14325
+      },
+      {
+        "id": "P05",
+        "split": "public",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu cho biết OSI có bảy lớp, từ lớp 1 đến lớp 7.",
+        "calc_output": "",
+        "latency_ms": 10361
+      },
+      {
+        "id": "P06",
+        "split": "public",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "C"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "C"
+        ],
+        "pass": false,
+        "reasoning": "Trong tài liệu, FTP và TELNET được liệt kê là giao thức ứng dụng. SNMP và DNS cũng được xác định là giao thức ứng dụng. ARP, RARP và ICMP đều thuộc lớp mạng, không phải lớp ứng dụng.",
+        "calc_output": "",
+        "latency_ms": 26481
+      },
+      {
+        "id": "P07",
+        "split": "public",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, khoảng cách Hamming của phương pháp bit chẵn lẻ một chiều (1D parity bit) luôn là 2.",
+        "calc_output": "",
+        "latency_ms": 7472
+      },
+      {
+        "id": "P08",
+        "split": "public",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, cáp đôi dây xoắn được mô tả là loại cáp điện phổ biến nhất trong các hệ thống bus trường do giá thành hợp lý và dễ lắp đặt. Tài liệu cũng đề cập đến cáp đồng trục và cáp quang nhưng không nhấn mạnh về ưu điểm giá thành và lắp đặt.",
+        "calc_output": "",
+        "latency_ms": 11751
+      },
+      {
+        "id": "P09",
+        "split": "public",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": false,
+        "reasoning": "Mã đề xác định mạng truyền thông công nghiệp sử dụng kỹ thuật truyền thông số và truyền bit nối tiếp. Tài liệu chỉ ra rằng mạng công nghiệp sử dụng phương pháp truyền bit nối tiếp, không đồng bộ, và không đề cập đến kỹ thuật truyền thông số.",
+        "calc_output": "",
+        "latency_ms": 8951
+      },
+      {
+        "id": "P10",
+        "split": "public",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Mệnh đề đề cập rằng đối tượng giao tiếp của mạng truyền thông công nghiệp bao gồm cả con người và các thiết bị kỹ thuật, trong đó tiếng nói và hình ảnh là dạng thông tin chủ yếu. Tuy nhiên, tài liệu chỉ nói rằng đối tượng của mạng công nghiệp thuần túy là các ",
+        "calc_output": "",
+        "latency_ms": 13862
+      },
+      {
+        "id": "G01",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Trong tài liệu, mạng truyền thông công nghiệp được mô tả có ưu điểm như đơn giản hóa cấu trúc liên kết, giảm dây dẫn, tăng độ tin cậy và khả năng mở rộng hệ thống. Điều này phù hợp với đáp án D.",
+        "calc_output": "",
+        "latency_ms": 12074
+      },
+      {
+        "id": "G02",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Trong tài liệu mô tả, Bus trường (Fieldbus) nằm ngay phía dưới Bus hệ thống (System bus). Do đó, cấp mạng nằm ngay phía trên Bus trường là Bus hệ thống.",
+        "calc_output": "",
+        "latency_ms": 10685
+      },
+      {
+        "id": "G03",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "PYTHON OUTPUT không cung cấp số liệu cụ thể, nhưng từ tài liệu có thể thấy phương pháp truyền bit song song được sử dụng phổ biến trong các bus nội bộ máy tính như địa chỉ, dữ liệu, điều khiển. Tài liệu cũng chỉ ra rằng phương pháp này gặp trở ngại về đồng bộ ",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 14955
+      },
+      {
+        "id": "G04",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Mệnh đề đề cập rằng 'phương thức truyền tải dải rộng và kỹ thuật dồn kênh phân tần hầu như không đóng vai trò gì trong các hệ thống truyền thông công nghiệp', điều này khớp với thông tin trong tài liệu, đặc biệt là đoạn trích từ chương 1.1 về mạng truyền thông",
+        "calc_output": "",
+        "latency_ms": 13159
+      },
+      {
+        "id": "G05",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Trong tài liệu, phương thức truyền tải dải mang chỉ áp dụng cho một kênh truyền tin duy nhất, giống như truyền tải dải cơ sở. Điều này phù hợp với đáp án C.",
+        "calc_output": "",
+        "latency_ms": 8332
+      },
+      {
+        "id": "G06",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Trong tài liệu, mô tả kiểu liên kết nhiều điểm (multipoint) cho biết mỗi đối tác có quyền phát và bất cứ trạm nào cũng nghe được trên một cáp dẫn chung. Điều này khớp với đáp án D.",
+        "calc_output": "",
+        "latency_ms": 12808
+      },
+      {
+        "id": "G07",
+        "split": "golden_std",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B",
+          "C"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "C"
+        ],
+        "pass": false,
+        "reasoning": "PROFIBUS-FMS có lớp liên kết dữ liệu và lớp vật lý, trong khi TCP/IP chỉ có lớp ứng dụng.",
+        "calc_output": "",
+        "latency_ms": 22748
+      },
+      {
+        "id": "G08",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, giao thức IP được thực hiện không chỉ ở các thiết bị đầu cuối mà còn ở các bộ Router, điều này phù hợp với đáp án C.",
+        "calc_output": "",
+        "latency_ms": 8214
+      },
+      {
+        "id": "G09",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, các trạm tớ chỉ có quyền truy nhập bus và gửi tín hiệu đi khi có yêu cầu từ trạm chủ. Điều này phù hợp với đáp án A.",
+        "calc_output": "",
+        "latency_ms": 9385
+      },
+      {
+        "id": "G10",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "CSMA/CD được mô tả rõ ràng trong tài liệu liên quan đến Ethernet (IEEE 802.3), không đề cập đến AS-i, INTERBUS hoặc Modbus RTU.",
+        "calc_output": "",
+        "latency_ms": 11956
+      },
+      {
+        "id": "G11",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Trong tài liệu, cơ chế truy nhập bus trong PROFIBUS kết hợp giữa Token Passing và Master/Slave, không đề cập đến TDMA, CSMA/CD, FDM hoặc CSMA/CA. Tài liệu chỉ rõ rằng cơ chế truy nhập bus kết hợp giữa các trạm chủ tích cực (Master) và các trạm tớ thụ động (Sla",
+        "calc_output": "",
+        "latency_ms": 16758
+      },
+      {
+        "id": "G12",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu chỉ ra rằng nếu hai bit bị lỗi nằm cùng một hàng hoặc cùng một cột, bên nhận chỉ có thể phát hiện lỗi nhưng không định vị được để sửa được. Điều này khớp với mệnh đề được đưa ra.",
+        "calc_output": "",
+        "latency_ms": 12071
+      },
+      {
+        "id": "G13",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, CRC được mô tả là phương pháp mã đa thức hoặc mã vòng. Điều này khớp với phương án B.",
+        "calc_output": "",
+        "latency_ms": 6322
+      },
+      {
+        "id": "G14",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Kết quả từ tài liệu cho thấy trong phương pháp RZ, mức tín hiệu cao chỉ tồn tại trong nửa đầu của chu kỳ bit T rồi quay trở lại mức 0. Điều này khớp với phương án C.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 15523
+      },
+      {
+        "id": "G15",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Chính sách RS-422 trong tài liệu chỉ cho phép duy nhất một trạm phát tín hiệu trên một đôi dây, không cho phép nhiều trạm cùng phát trên cùng một bus chung. Mệnh đề đề cập đến khả năng của RS-422 cho phép nhiều trạm phát tín hiệu cùng một lúc, trái với thông t",
+        "calc_output": "",
+        "latency_ms": 17062
+      },
+      {
+        "id": "G16",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Trong tài liệu, RS-422 được mô tả có khả năng ghép nối điểm-point hoặc điểm-nhiều điểm, với tối đa 1 trạm phát và 10 trạm nhận. Điều này phù hợp với đáp án A.",
+        "calc_output": "",
+        "latency_ms": 13395
+      },
+      {
+        "id": "G17",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Trong tài liệu, kỹ thuật MBP được mô tả để đáp ứng các yêu cầu an toàn cháy nổ và cấp nguồn cho các thiết bị trong công nghiệp chế biến, cụ thể là lọc dầu và hóa chất. Điều này loại bỏ các phương án A, B và C liên quan đến mạng không dây, kết nối CPU và truyền",
+        "calc_output": "",
+        "latency_ms": 15196
+      },
+      {
+        "id": "G18",
+        "split": "golden_std",
+        "category": "table_protocol",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, số lượng trạm tối đa theo quy định trong một đoạn mạng MBP là 32, không đề cập đến giới hạn nguồn nuôi an toàn riêng.",
+        "calc_output": "",
+        "latency_ms": 7162
+      },
+      {
+        "id": "G19",
+        "split": "golden_std",
+        "category": "table_protocol",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Python output cho thấy tốc độ truyền tối đa là 167 kbit/s và chiều dài tối đa không dùng bộ lặp là 200 m. Phương án khớp nhất với kết quả này là A. 167 kbit/s và 200 m.",
+        "calc_output": "stdout:\n167 200",
+        "latency_ms": 23872
+      },
+      {
+        "id": "G20",
+        "split": "golden_std",
+        "category": "table_protocol",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": false,
+        "reasoning": "Từ bảng 3.1, cáp cỡ 22 AWG có tiết diện dây 0.32 mm² và điện trở ΔR 0.178 Ω/m. Phương án khớp nhất là C. Tiết diện 0,50 mm² và điện trở 0,070 Ω/m.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 18226
+      },
+      {
+        "id": "G21",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Phép tính cho chu kỳ bit T_B = 1 / v = 0.1 μs (0.0001 ms) cho thấy hệ thống bus trường RS-485 cần tốc độ truyền tối đa 10 Mbit/s. Trong bảng 3.1, STP có tốc độ truyền tối đa 12 Mbit/s, phù hợp hơn. Phương án D (Cáp đôi dây xoắn có vỏ bọc chống nhiễu (STP)) khớ",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 0.1 μs (0.0001 ms)",
+        "latency_ms": 21723
+      },
+      {
+        "id": "G22",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "PYTHON OUTPUT không cung cấp thông tin cụ thể về vai trò của các thiết bị liên kết mạng. Theo tài liệu, bộ lặp (Repeater) có vai trò sao chép, khuếch đại và hồi phục tín hiệu trên đường truyền, mở rộng chiều dài cáp và số trạm. Phương án C khớp với thông tin n",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 16796
+      },
+      {
+        "id": "G23",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, router liên kết hai mạng dựa trên lớp 3 (lớp mạng) và yêu cầu hai mạng phải giống nhau ở lớp 3 nhưng có thể khác nhau ở lớp 1 và 2. Điều này phù hợp với đáp án B.",
+        "calc_output": "",
+        "latency_ms": 11157
+      },
+      {
+        "id": "G24",
+        "split": "golden_std",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B",
+          "C"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "C"
+        ],
+        "pass": false,
+        "reasoning": "Cầu nối (Bridge) không được đề cập trong tài liệu. Router và Gateway được mô tả trong tài liệu. Bộ lặp (Repeater) cũng được đề cập. Cảm biến nhiệt độ cặp nhiệt điện không được đề cập trong tài liệu.",
+        "calc_output": "",
+        "latency_ms": 23059
+      },
+      {
+        "id": "G25",
+        "split": "golden_std",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B",
+          "C"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Tất cả các giao thức PROFIBUS-FMS, PROFIBUS-DP và PROFIBUS-PA được đề cập trong tài liệu, nhưng PROFIBUS-CAN không được đề cập.",
+        "calc_output": "",
+        "latency_ms": 20725
+      },
+      {
+        "id": "G26",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, để tích hợp các đoạn mạng PROFIBUS-DP và PROFIBUS-PA, người ta thường sử dụng DP/PA-Link hoặc DP/PA-Coupler. Đây là thiết bị chuyển đổi được đề cập trong tài liệu.",
+        "calc_output": "",
+        "latency_ms": 11734
+      },
+      {
+        "id": "G27",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, chiều dài tối đa của một đoạn mạng PROFIBUS sử dụng kỹ thuật MBP là 1900m. Số lượng bộ lặp tối đa là 4, tạo thành 5 đoạn mạng. Tổng chiều dài tối đa của toàn mạng là 5 * 1900m = 9500m. Phương án A khớp với kết quả này.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 45026
+      },
+      {
+        "id": "G28",
+        "split": "golden_std",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B",
+          "C"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "C"
+        ],
+        "pass": false,
+        "reasoning": "Theo tài liệu, CANopen và DeviceNet được xây dựng trên CAN, trong khi SDS và INTERBUS không được đề cập.",
+        "calc_output": "",
+        "latency_ms": 16920
+      },
+      {
+        "id": "G29",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu chỉ ra rằng trong kiến trúc giao thức CAN, các lớp từ 3 đến 6 không thể hiện, giống như nhiều chuẩn bus trường khác.",
+        "calc_output": "",
+        "latency_ms": 5985
+      },
+      {
+        "id": "G30",
+        "split": "golden_std",
+        "category": "table_protocol",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Giá trị tính được cho ô dữ liệu là 8 byte và ô kiểm soát lỗi CRC là 15 bit. Phương án B khớp với giá trị này.",
+        "calc_output": "stdout:\n{'Data_Field_bytes': 8, 'CRC_bits': 15}",
+        "latency_ms": 29234
+      },
+      {
+        "id": "G31",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": false,
+        "reasoning": "Tài liệu chỉ nói rằng bit lặn tương ứng với mức logic 1, không xác định bit trội tương ứng với mức logic 0. Kết thúc khung được đánh dấu bằng 7 bit lặn, không phải 7 bit trội.",
+        "calc_output": "",
+        "latency_ms": 9286
+      },
+      {
+        "id": "G32",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Trong tài liệu, đa thức phát CRC của mạng CAN được mô tả là \\(G = X^{15} + X^{14} + X^{10} + X^8 + X^7 + X^4 + X^3 + 1\\). Điều này khớp với đáp án D.",
+        "calc_output": "",
+        "latency_ms": 11197
+      },
+      {
+        "id": "G33",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu chỉ rõ DeviceNet được Allen-Bradley phát triển dựa trên CAN, sau đó chuyển sang quản lý mở bởi ODVA. Phương án B đúng.",
+        "calc_output": "",
+        "latency_ms": 8294
+      },
+      {
+        "id": "G34",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Trong tài liệu, Modbus không tuân theo nguyên tắc chủ/tớ khi gửi thông báo đồng loạt (broadcast). Thay vào đó, tài liệu chỉ ra rằng chỉ khi nhận được yêu cầu riêng, các trạm tớ mới gửi thông báo đáp ứng lại trạm chủ. Thông báo đồng loạt không yêu cầu tất cả cá",
+        "calc_output": "",
+        "latency_ms": 14054
+      },
+      {
+        "id": "G35",
+        "split": "golden_std",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "A",
+          "B"
+        ],
+        "pass": false,
+        "reasoning": "Chỉ chế độ ASCII và RTU được đề cập trong tài liệu, trong khi các chế độ còn lại không liên quan đến Modbus.",
+        "calc_output": "",
+        "latency_ms": 22486
+      },
+      {
+        "id": "G36",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Trong tài liệu, mô tả về cấu trúc mạch vòng của INTERBUS cho thấy cả đường đi và đường về của mạch vòng đều được đặt trong một cáp truyền duy nhất đi qua tất cả các trạm, tạo ra cảm giác là mạng có cấu trúc đường thẳng hoặc cấu trúc cây. Điều này khớp với mệnh",
+        "calc_output": "",
+        "latency_ms": 13024
+      },
+      {
+        "id": "G37",
+        "split": "golden_std",
+        "category": "true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Mệnh đề đề cập đến cơ chế giao tiếp chủ-tớ (Master/Slave) và việc trạm chủ hỏi tuần tự (polling) từng trạm tớ trong mỗi chu kỳ bus, điều này khớp với thông tin được cung cấp trong tài liệu về AS-i.",
+        "calc_output": "",
+        "latency_ms": 12325
+      },
+      {
+        "id": "G38",
+        "split": "golden_std",
+        "category": "table_protocol",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Theo bảng 4.9 trong tài liệu, cáp loại A (đôi dây xoắn STP, cỡ #18 AWG / 0,8 mm²) cho phép chiều dài tối đa một đoạn mạng là 1900 m. Phương án A khớp với giá trị này.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 16341
+      },
+      {
+        "id": "G39",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu chỉ đề cập đến Ethernet như cấu trúc bus logic và có thể cấu trúc vật lý là đường thẳng hoặc hình sao. Không có thông tin về cấu trúc logic là hình sao chuyển mạch kênh hoặc về mặt vật lý là sóng vô tuyến.",
+        "calc_output": "",
+        "latency_ms": 9235
+      },
+      {
+        "id": "G40",
+        "split": "golden_std",
+        "category": "single_lookup",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu chỉ rõ OPC được xây dựng dựa trên mô hình đối tượng thành phần (D)COM của hãng Microsoft, không đề cập đến các mô hình khác.",
+        "calc_output": "",
+        "latency_ms": 8910
+      },
+      {
+        "id": "G41",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": false,
+        "reasoning": "Từ kết quả Python, chu kỳ bit T_B = 4 μs. Trong các phương án, chỉ có A. 40 μs khớp với kết quả này.",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 4 μs (0.004 ms)",
+        "latency_ms": 11142
+      },
+      {
+        "id": "G42",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Thời gian lan truyền 1 chiều T_S = 1000 / 2.0100e+08 = 4.975 μs (xấp xỉ 5 μs). Phương án C khớp với giá trị gần nhất.",
+        "calc_output": "Hệ số giảm tốc k = 1/√(2.3) = 0.6700 (xấp xỉ ~0.67), v_s = 2.0100e+08 m/s\nThời gian lan truyền 1 chiều T_S = l / v_s = 4.975 μs (xấp xỉ v_s≈2e8: 5 μs) | Khứ hồi 2 chiều 2·T_S = 9.95 μs (xấp xỉ: 10 μs)",
+        "latency_ms": 10523
+      },
+      {
+        "id": "G43",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Từ Python output, được biết chu kỳ bit TB = 1 μs. Thời gian lan truyền 1 chiều TS ≈ 2 μs, do đó tỷ số TS/TB ≈ 2.0221. Phương án C (2.0) gần đúng với giá trị này.",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 1 μs (0.001 ms)\nHệ số giảm tốc k = 1/√(2.3) = 0.6594 (xấp xỉ ~0.66), v_s = 1.9781e+08 m/s\nThời gian lan truyền 1 chiều T_S = l / v_s = 2.022 μs (xấp xỉ v_s≈2e8: 2 μs) | Khứ hồ",
+        "latency_ms": 12127
+      },
+      {
+        "id": "G44",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Tốc độ truyền bit v = 500 kbit/s = 0.5 Mbit/s. Chu kỳ bit T_B = 1 / v = 0.002 ms. Tốc độ lan truyền v_s = 0.67 * 3*10^8 m/s = 2.01*10^8 m/s. Điều kiện CSMA/CA (l·v < 10^8): l_max = 10^8 / 0.5 = 200 m. Phương án B khớp với kết quả tính toán.",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 2 μs (0.002 ms)\nTốc độ lan truyền v_s = k·c = 2.0100e+08 m/s\nĐiều kiện CSMA/CA (l·v < 10^8): l_max = 10^8 / 500000 = 200 m",
+        "latency_ms": 17622
+      },
+      {
+        "id": "G45",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Theo điều kiện ràng buộc CSMA/CA (l·v < 10^8), với l = 1000 m và hệ số k = 0.67, ta có v_max = 10^8 / 1000 = 100 kbit/s. Phương án khớp nhất là A. 100 kbit/s.",
+        "calc_output": "Tốc độ lan truyền v_s = k·c = 2.0100e+08 m/s\nThời gian lan truyền 1 chiều T_S = l / v_s = 4.975 μs (xấp xỉ v_s≈2e8: 4.975 μs) | Khứ hồi 2 chiều 2·T_S = 9.95 μs (xấp xỉ: 9.95 μs)\nĐiều kiện CSMA/CA (l·v",
+        "latency_ms": 11086
+      },
+      {
+        "id": "G46",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": false,
+        "reasoning": "Theo bảng 3.1, điện trở ΔR của cáp STP cỡ 24 AWG là 0.178 Ω/m. Với chiều dài dây dẫn là 500 m, điện trở của một sợi dây là 0.178 × 500 = 89 Ω. Phương án khớp nhất là A. 178 Ω, vì đây là tổng điện trở của hai sợi dây (đi và về).",
+        "calc_output": "Điện trở 1 sợi dây R = ΔR · l = 0.178 × 500 = 89 Ω | Điện trở vòng kín 2 sợi (đi & về) = 2·R = 178 Ω",
+        "latency_ms": 13475
+      },
+      {
+        "id": "G47",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": false,
+        "reasoning": "Theo bảng 3.1, điện trở ΔR của cáp STP cỡ 20 AWG là 0.070 Ω/m. Với dây dẫn dài 2000 m, điện trở R của một sợi dây là 0.070 × 2000 = 140 Ω. Đối với vòng kín (đi & về), điện trở là 2 × 140 = 280 Ω. Phương án khớp nhất là C. 280 Ω.",
+        "calc_output": "Điện trở 1 sợi dây R = ΔR · l = 0.07 × 2000 = 140 Ω | Điện trở vòng kín 2 sợi (đi & về) = 2·R = 280 Ω",
+        "latency_ms": 15339
+      },
+      {
+        "id": "G48",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": false,
+        "reasoning": "PYTHON OUTPUT cho biết mã FT2 (8i+8, 8i) với i=7 có tổng 64 bit (56 bit dữ liệu + 8 bit kiểm lỗi). Phương án khớp nhất là C. 72 bit (64 bit dữ liệu và 8 bit kiểm lỗi).",
+        "calc_output": "Mã FT2 (8i+8, 8i) với i=7: tổng 64 bit (56 bit dữ liệu + 8 bit kiểm lỗi), hiệu suất mã hóa = 56/64 = 87.50%",
+        "latency_ms": 14720
+      },
+      {
+        "id": "G49",
+        "split": "golden_std",
+        "category": "calculation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": false,
+        "reasoning": "Giá trị của hệ số giảm tốc k được tính từ công thức k = 1 / √ε, với ε = 4.0. Do đó, k ≈ 1.0. Tốc độ lan truyền tín hiệu v_s được tính từ công thức v_s = l / (k * c), với c = 3×10^8 m/s và k ≈ 1.0. Do đó, v_s ≈ 3×10^8 m/s. Phương án khớp nhất là A với hệ số giả",
+        "calc_output": "Hệ số giảm tốc k = 1/√(4) = 1.0000 (xấp xỉ ~1.0), v_s = 3.0000e+08 m/s",
+        "latency_ms": 16178
+      },
+      {
+        "id": "G50",
+        "split": "golden_std",
+        "category": "multi_select",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "D"
+        ],
+        "pass": false,
+        "reasoning": "Dựa vào thông tin trong tài liệu, A và B đều đúng, còn C và D không được đề cập.",
+        "calc_output": "",
+        "latency_ms": 23004
+      },
+      {
+        "id": "H01",
+        "split": "golden_hard",
+        "category": "trap_true_false",
+        "question_type": "true_false",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Từ tài liệu, tốc độ truyền tối đa cho RS-485 với STP là 10-12 Mbit/s và chiều dài tối đa là 100m. Tuy nhiên, Python output cho thấy chu kỳ bit T_B = 0.08333 μs, cho tốc độ truyền tối đa 12 Mbit/s. Điều này không phù hợp với thông tin về chiều dài tối đa 100m. ",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 0.08333 μs (8.333e-05 ms)",
+        "latency_ms": 16270
+      },
+      {
+        "id": "H02",
+        "split": "golden_hard",
+        "category": "trap_true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, khi hai bit bị lỗi nằm cùng một hàng hoặc cùng một cột, bên nhận chỉ phát hiện được lỗi nhưng không thể tự động sửa được. Tài liệu chỉ ra rằng trong trường hợp này, bên nhận không thể xác định chính xác số lỗi là 1 hay 3, dẫn đến nhầm lẫn khi sử",
+        "calc_output": "",
+        "latency_ms": 9888
+      },
+      {
+        "id": "H03",
+        "split": "golden_hard",
+        "category": "trap_true_false",
+        "question_type": "true_false",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Kết quả tính toán cho chu kỳ bit T_B = 1 / v = 0.01 μs (1e-05 ms) không phù hợp với thông tin trong tài liệu, vì tài liệu chỉ nói thời gian bit giảm từ 100ns xuống 10ns. Phương án khớp nhất là B. Sai.",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 0.01 μs (1e-05 ms)",
+        "latency_ms": 10505
+      },
+      {
+        "id": "H04",
+        "split": "golden_hard",
+        "category": "trap_true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, thời gian lan truyền tín hiệu (TS) được tính bằng công thức \\( T_S = \frac{l}{k \\cdot c} \\), trong đó \\( k \\) phụ thuộc vào hằng số điện môi của lớp cách ly. Do đó, TS phụ thuộc trực tiếp vào chiều dài dây dẫn (l) và ngược lại. Tuy nhiên, tài liệ",
+        "calc_output": "",
+        "latency_ms": 15942
+      },
+      {
+        "id": "H05",
+        "split": "golden_hard",
+        "category": "trap_true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, router liên kết hai mạng dựa trên lớp 3 OSI, nghĩa là hai mạng cần giống nhau ở lớp 3 nhưng có thể khác nhau ở lớp 1 (vật lý) và lớp 2 (liên kết dữ liệu). Mệnh đề đề cập rằng hai mạng cần giống nhau ở cả lớp 1 và lớp 2, điều này không đúng với t",
+        "calc_output": "",
+        "latency_ms": 17712
+      },
+      {
+        "id": "H06",
+        "split": "golden_hard",
+        "category": "trap_true_false",
+        "question_type": "true_false",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Tài liệu chỉ nói rằng việc bổ sung hoặc tháo tách một trạm khỏi mạng Ethernet không ảnh hưởng tới hoạt động của hệ thống, và không yêu cầu các trạm phải biết cấu hình mạng. Tài liệu cũng không đề cập đến việc cần cấu hình lại địa chỉ cho toàn bộ các trạm khác.",
+        "calc_output": "",
+        "latency_ms": 13653
+      },
+      {
+        "id": "H07",
+        "split": "golden_hard",
+        "category": "trap_negation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": false,
+        "reasoning": "Phương án A sai vì theo bảng 3.1, cáp 28 AWG có tiết diện 0.08 mm² và điện trở 0.436 Ω/m, không phải 0.08 mm². Phương án B khớp với thông tin trong bảng 3.1, cáp 24 AWG có đường kính dây 0.51 mm và điện trở 0.178 Ω/m. Phương án C khớp với thông tin trong bảng ",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 27787
+      },
+      {
+        "id": "H08",
+        "split": "golden_hard",
+        "category": "trap_negation",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": false,
+        "reasoning": "Phương án B đúng vì Industrial Ethernet làm việc trong dải nhiệt độ 0°C..+60°C, rộng hơn mức 5°C..+40°C của Ethernet văn phòng.",
+        "calc_output": "",
+        "latency_ms": 7810
+      },
+      {
+        "id": "H09",
+        "split": "golden_hard",
+        "category": "trap_negation",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Phát biểu B sai vì RS-422 chỉ cho phép duy nhất một trạm phát và 10 trạm nhận, không cho phép nhiều trạm phát đồng thời như RS-485.",
+        "calc_output": "",
+        "latency_ms": 12132
+      },
+      {
+        "id": "H10",
+        "split": "golden_hard",
+        "category": "trap_negation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "PYTHON OUTPUT không trích xuất được code Python, nên suy luận trực tiếp: \n- Ô kiểm soát lỗi CRC dài 15 bit kèm 1 bit lặn phân cách, với đa thức bậc 15 (phương án A đúng).\n- Ô điều khiển dài 6 bit, trong đó 4 bit cuối mã hóa chiều dài dữ liệu từ 0..8 byte (phươ",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 31786
+      },
+      {
+        "id": "H11",
+        "split": "golden_hard",
+        "category": "trap_negation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Kết quả từ tài liệu cho thấy tốc độ cố định của phiên bản H1 của Foundation Fieldbus là 31,25 kbit/s, không phải 100 Mbit/s. Phương án A sai. Phiên bản tốc độ cao hơn của Foundation Fieldbus là High-Speed Ethernet (HSE), nên phương án C đúng. Fieldbus Foundati",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 21749
+      },
+      {
+        "id": "H12",
+        "split": "golden_hard",
+        "category": "trap_negation",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "PYTHON OUTPUT không trích xuất được code, nên suy luận trực tiếp: \n- Phương án A sai vì router không xác định đường đi tối ưu, mà chỉ liên kết và xác định mạng.\n- Phương án B đúng vì bộ lặp khuếch đại tín hiệu.\n- Phương án C đúng vì cầu nối liên kết mạng con ở",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 20692
+      },
+      {
+        "id": "H13",
+        "split": "golden_hard",
+        "category": "hard_table",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Theo Bảng 2.7, với bộ cung cấp nguồn Kiểu IV (24 V) và tổng dòng tiêu hao tối đa là 500 mA, chiều dài cáp tối đa khi dùng cáp tiết diện 0,8 mm² là 650 m. Với tiết diện 1,5 mm², chiều dài cáp tối đa là 1900 m. Do đó, với tiết diện 0,8 mm², chiều dài cáp tối đa ",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 20652
+      },
+      {
+        "id": "H14",
+        "split": "golden_hard",
+        "category": "hard_table",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Khi sử dụng bộ nguồn Kiểu III (13,5 V; dòng tối đa 250 mA), chiều dài tối đa với cáp 0,8 mm² được tìm thấy là 400 m. Chiều dài tối đa với cáp 1,5 mm² được tìm thấy là 500 m.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 12883
+      },
+      {
+        "id": "H15",
+        "split": "golden_hard",
+        "category": "hard_table",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Từ bảng 4.11, 100BASE-T4 dùng cáp đôi dây xoắn hạng 3, 100BASE-TX dùng cáp đôi dây xoắn hạng 5, và 100BASE-FX dùng cáp quang với chiều dài đoạn tối đa 2000 m. Phương án khớp nhất là A. 100BASE-T4 dùng hạng 3 (100 m), 100BASE-TX dùng hạng 5 (100 m), 100BASE-FX ",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 29808
+      },
+      {
+        "id": "H16",
+        "split": "golden_hard",
+        "category": "hard_table",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C"
+        ],
+        "pass": true,
+        "reasoning": "Ký hiệu `10BASE5` trong tài liệu biểu thị tốc độ truyền tối đa 10 Mbit/s, phương pháp truyền tải dải cơ sở (baseband), và chiều dài tối đa một đoạn cáp đồng trục dày 500 m. Phương án C khớp với thông tin này.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 21076
+      },
+      {
+        "id": "H17",
+        "split": "golden_hard",
+        "category": "hard_table",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Khoảng cách Hamming của phương pháp bit chẵn lẻ một chiều (1D parity) là 2. Mã CRC lớp FT2 dạng (8i+8, 8i) có khoảng cách Hamming là 8.",
+        "calc_output": "(Không trích xuất được code Python, suy luận trực tiếp)",
+        "latency_ms": 15793
+      },
+      {
+        "id": "H18",
+        "split": "golden_hard",
+        "category": "hard_table",
+        "question_type": "single",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Theo tài liệu, trong mạng PROFIBUS-PA sử dụng kỹ thuật truyền dẫn MBP, số lượng trạm tối đa trong một đoạn là 32, nhưng số lượng thực tế phụ thuộc vào công suất nguồn nuôi. Tài liệu chỉ rõ rằng số lượng trạm tối đa là 32, nhưng có thể giảm xuống tùy thuộc vào ",
+        "calc_output": "",
+        "latency_ms": 17001
+      },
+      {
+        "id": "H19",
+        "split": "golden_hard",
+        "category": "hard_calc",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Tính toán cho chu kỳ bit (TB) và thời gian lan truyền tín hiệu (TS) cho tuyến cáp Polyethylen. Chu kỳ bit TB = 0.5 μs. Thời gian lan truyền tín hiệu TS ≈ 6 μs. Thời gian lan truyền hai chiều 2·TS ≈ 12 μs. Tỷ số TS/TB ≈ 12. Phương án khớp nhất là D với giá trị ",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 0.5 μs (0.0005 ms)\nHệ số giảm tốc k = 1/√(2.3) = 0.6594 (xấp xỉ ~0.66), v_s = 1.9781e+08 m/s\nThời gian lan truyền 1 chiều T_S = l / v_s = 6.066 μs (xấp xỉ v_s≈2e8: 6 μs) | Khứ",
+        "latency_ms": 15773
+      },
+      {
+        "id": "H20",
+        "split": "golden_hard",
+        "category": "hard_calc",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A"
+        ],
+        "pass": true,
+        "reasoning": "Tính toán cho biết TS / TB = 2.5, T_B = 1 μs, v_s = 1.9781e+08 m/s, k ≈ 0.66. Từ công thức l = (TS / TB) * TB * v_s, ta có l ≈ 500 m. Phương án khớp nhất là A. 500 m.",
+        "calc_output": "Chu kỳ bit T_B = 1 / v = 1 μs (0.001 ms)\nHệ số giảm tốc k = 1/√(2.3) = 0.6594 (xấp xỉ ~0.66), v_s = 1.9781e+08 m/s\nSuy ngược chiều dài cáp l = (T_S/T_B) · T_B · v_s = 2.5 × 1μs × 2e8 = 500 m",
+        "latency_ms": 13393
+      },
+      {
+        "id": "H21",
+        "split": "golden_hard",
+        "category": "hard_calc",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "Theo bảng 3.1, điện trở ΔR của cáp STP cỡ 26 AWG là 0.280 Ω/m. Với chiều dài dây dẫn là 250 m, điện trở 1 sợi dây là 0.280 × 250 = 70 Ω. Tổng điện trở vòng kín (đi và về) của một đôi dây xoắn là 2 × 70 = 140 Ω. Phương án D khớp nhất với kết quả này.",
+        "calc_output": "Điện trở 1 sợi dây R = ΔR · l = 0.28 × 250 = 70 Ω | Điện trở vòng kín 2 sợi (đi & về) = 2·R = 140 Ω",
+        "latency_ms": 17817
+      },
+      {
+        "id": "H22",
+        "split": "golden_hard",
+        "category": "hard_calc",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "Từ Python output, tốc độ truyền tối đa v_max = 250 kbit/s. Phương án B khớp với giá trị này.",
+        "calc_output": "Tốc độ lan truyền v_s = k·c = 2.0100e+08 m/s\nThời gian lan truyền 1 chiều T_S = l / v_s = 1.99 μs (xấp xỉ v_s≈2e8: 1.99 μs) | Khứ hồi 2 chiều 2·T_S = 3.98 μs (xấp xỉ: 3.98 μs)\nĐiều kiện CSMA/CA (l·v <",
+        "latency_ms": 9470
+      },
+      {
+        "id": "H23",
+        "split": "golden_hard",
+        "category": "hard_calc",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "B"
+        ],
+        "gold": [
+          "B"
+        ],
+        "pass": true,
+        "reasoning": "PYTHON OUTPUT cho biết tổng chiều dài tối đa của mạng PROFIBUS-PA bằng 7600 m khi chỉ lắp đặt 3 bộ lặp (4 đoạn mạng). Phương án khớp nhất là B. 7600 m (gồm 4 đoạn mạng).",
+        "calc_output": "Tổng chiều dài (3 bộ lặp = 4 đoạn × 1900 m) = 7600 m",
+        "latency_ms": 10821
+      },
+      {
+        "id": "H24",
+        "split": "golden_hard",
+        "category": "hard_calc",
+        "question_type": "single",
+        "used_calculator": true,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "D"
+        ],
+        "pass": true,
+        "reasoning": "PYTHON OUTPUT cho biết mã FT2 (8i+8, 8i) với i=12 có tổng chiều dài là 104 bit, trong đó 96 bit là dữ liệu và 8 bit là kiểm lỗi. Hiệu suất mã hóa là 96/104 ≈ 92,3%. Phương án khớp nhất là D. 104 bit (96 bit dữ liệu + 8 bit kiểm lỗi), hiệu suất ≈ 92,3%",
+        "calc_output": "Mã FT2 (8i+8, 8i) với i=12: tổng 104 bit (96 bit dữ liệu + 8 bit kiểm lỗi), hiệu suất mã hóa = 96/104 = 92.31%",
+        "latency_ms": 16281
+      },
+      {
+        "id": "H25",
+        "split": "golden_hard",
+        "category": "hard_multi",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "D"
+        ],
+        "gold": [
+          "A",
+          "C",
+          "D"
+        ],
+        "pass": false,
+        "reasoning": "Trong tài liệu, chỉ có PROFIBUS-DP, CANopen và Foundation Fieldbus được mô tả là hệ thống bus công nghiệp.",
+        "calc_output": "",
+        "latency_ms": 18008
+      },
+      {
+        "id": "H26",
+        "split": "golden_hard",
+        "category": "hard_multi",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "C"
+        ],
+        "gold": [
+          "C",
+          "D"
+        ],
+        "pass": false,
+        "reasoning": "ARP và RARP không được liệt kê trong mô hình lớp lớp của TCP/IP, trái với yêu cầu đề bài.",
+        "calc_output": "",
+        "latency_ms": 15054
+      },
+      {
+        "id": "H27",
+        "split": "golden_hard",
+        "category": "hard_multi",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "B"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "D"
+        ],
+        "pass": false,
+        "reasoning": "TDMA và Master/Slave đều là phương pháp tiền định với tính năng thời gian thực tốt hơn CSMA/CD.",
+        "calc_output": "",
+        "latency_ms": 16823
+      },
+      {
+        "id": "H28",
+        "split": "golden_hard",
+        "category": "hard_multi",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A",
+          "C"
+        ],
+        "gold": [
+          "A",
+          "C",
+          "D"
+        ],
+        "pass": false,
+        "reasoning": "Bảng 4.11 và thông tin tài liệu xác nhận 100BASE-TX và 100BASE-T4 sử dụng cáp đôi dây xoắn, trong khi 10BASE5 và 10BASE-T sử dụng cáp đồng trục.",
+        "calc_output": "",
+        "latency_ms": 19164
+      },
+      {
+        "id": "H29",
+        "split": "golden_hard",
+        "category": "hard_multi",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "A"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "D"
+        ],
+        "pass": false,
+        "reasoning": "Chỉ phương án A đúng theo tài liệu.",
+        "calc_output": "",
+        "latency_ms": 17174
+      },
+      {
+        "id": "H30",
+        "split": "golden_hard",
+        "category": "hard_multi",
+        "question_type": "multi",
+        "used_calculator": false,
+        "consensus": "1/1",
+        "pred": [
+          "B",
+          "D"
+        ],
+        "gold": [
+          "A",
+          "B",
+          "D"
+        ],
+        "pass": false,
+        "reasoning": "Phương án B và D đều đúng theo tài liệu.",
+        "calc_output": "",
+        "latency_ms": 15611
+      }
+    ],
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "phase": "model_compare",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 0.9,
+      "repetition_penalty": 1.03,
+      "final_top_k": 6,
+      "voting": false
+    }
+  }
+]

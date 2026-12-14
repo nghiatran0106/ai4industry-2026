@@ -12,7 +12,7 @@ services:
   # Service 1: Local vLLM OpenAI-Compatible Server (<= 7B, BF16, 100% Offline)
   # ----------------------------------------------------------------------------
   vllm:
-    image: vllm/vllm-openai:v0.8.5
+    image: vllm/vllm-openai:v0.9.1
     container_name: ai4i-vllm
     restart: unless-stopped
     ipc: host
@@ -23,11 +23,9 @@ services:
       - VLLM_NO_USAGE_STATS=1
     command:
       - --model
-      - ${LLM_MODEL:-Qwen/Qwen2.5-7B-Instruct}
+      - ${LLM_MODEL:-Qwen/Qwen3-4B}
       - --dtype
       - bfloat16
-      - --quantization
-      - fp8
       - --kv-cache-dtype
       - fp8
       - --guided-decoding-backend
@@ -35,7 +33,7 @@ services:
       - --max-model-len
       - "8192"
       - --gpu-memory-utilization
-      - "0.68"
+      - "0.72"
       - --enable-prefix-caching
       - --enable-chunked-prefill
       - --enable-auto-tool-choice
@@ -44,7 +42,7 @@ services:
       - --api-key
       - offline-local-key
       - --served-model-name
-      - ${LLM_MODEL:-Qwen/Qwen2.5-7B-Instruct}
+      - ${LLM_MODEL:-Qwen/Qwen3-4B}
       - --port
       - "8000"
     volumes:
@@ -84,22 +82,23 @@ services:
     environment:
       - VLLM_BASE_URL=http://vllm:8000/v1
       - VLLM_API_KEY=offline-local-key
-      - LLM_MODEL=${LLM_MODEL:-Qwen/Qwen2.5-7B-Instruct}
+      - LLM_MODEL=${LLM_MODEL:-Qwen/Qwen3-4B}
       - EMBED_MODEL=BAAI/bge-m3
       - RERANK_MODEL=BAAI/bge-reranker-v2-m3
       - EMBEDDINGS_PATH=/app/data/index_cache/embeddings.npy
       - ENABLE_DENSE=1
       - ENABLE_RERANKER=1
       - ENABLE_PARENT_EXPANSION=1
-      - ENABLE_SELF_CONSISTENCY=1
+      - ENABLE_SELF_CONSISTENCY=0
       - CONSISTENCY_SAMPLES=3
       - ENABLE_GUIDED_JSON=1
-      - CONFIDENCE_THRESHOLD=0.85
+      - CONFIDENCE_THRESHOLD=0.0
       - LLM_TEMPERATURE=0.0
       - LLM_TOP_P=0.9
       - LLM_REPETITION_PENALTY=1.03
       - DEVICE=cuda
-      - FINAL_TOP_K=7
+      - RERANK_CANDIDATES=20
+      - FINAL_TOP_K=6
       - HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-0}
       - TEAM_NAME=${TEAM_NAME:-Hibiscus Company}
     volumes:

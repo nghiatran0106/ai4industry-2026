@@ -102,7 +102,7 @@ def test_parent_child_retrieval_recall_on_sample_questions():
 
 
 def test_voting_and_judge_resolution():
-    cfg = Settings()
+    cfg = Settings(enable_guided_json=False)
     ret = HybridRetriever(cfg)
     ret.load()
     solver = OfflineRAGSolver(ret, cfg)
@@ -148,7 +148,7 @@ def test_instant_textbook_formula_precalculator():
 
 
 def test_calculator_self_correction():
-    cfg = Settings()
+    cfg = Settings(enable_guided_json=False)
     ret = HybridRetriever(cfg)
     ret.load()
     solver = OfflineRAGSolver(ret, cfg)
@@ -432,7 +432,7 @@ def test_stream_sse_think_citations_and_cache_hit():
     app_solver.context_mgr.exact_cache.clear()
     app_solver.context_mgr.clear_session("sse-test")
 
-    async def fake_stream(prompt, max_tokens=None, temperature=None):
+    async def fake_stream(prompt, max_tokens=None, temperature=None, enable_thinking=False):
         yield '{"answers": ["A"], "reasoning": "Tỷ số TS/TB tính được là 1.52 ≈ 1.5.", "citations": ["Trang sách 19"]}'
 
     orig_stream = app_solver._chat_completion_stream

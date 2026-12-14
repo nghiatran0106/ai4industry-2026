@@ -89,7 +89,7 @@ def start_vllm_server(model_name: str, port: int = 8001) -> subprocess.Popen:
             tail = Path(log_file.name).read_text()[-1500:]
             raise RuntimeError(f"vLLM exited early for {model_name}:\n{tail}")
         try:
-            r = httpx.get(url, timeout=2.0)
+            r = httpx.get(url, headers={"Authorization": "Bearer offline-local-key"}, timeout=2.0)
             if r.status_code == 200:
                 print(f">>> vLLM READY for {model_name} in {time.time() - t0:.1f}s!", flush=True)
                 return proc
@@ -115,6 +115,7 @@ async def eval_dataset(
     items: list[dict],
     use_voting: bool,
     tag: str,
+    concurrency: int = 6,
 ) -> dict:
     correct = 0
     pub_ok, pub_tot = 0, 0
@@ -126,15 +127,25 @@ async def eval_dataset(
     details = []
     json_ok = 0
 
-    print(f"\n--- Running {tag} ({len(items)} questions, voting={use_voting}) ---", flush=True)
-    for idx, item in enumerate(items, start=1):
-        pq = parse_raw_question(item["raw_text"])
-        res = await solver.solve(
-            question=pq.question,
-            options=pq.options,
-            question_type=pq.question_type,
-            use_voting=use_voting,
-        )
+    print(f"\n--- Running {tag} ({len(items)} questions, voting={use_voting}, conc={concurrency}) ---", flush=True)
+    sem = asyncio.Semaphore(max(1, concurrency))
+    t_wall0 = time.perf_counter()
+
+    async def _run_one(item: dict):
+        async with sem:
+            pq = parse_raw_question(item["raw_text"])
+            res = await solver.solve(
+                question=pq.question,
+                options=pq.options,
+                question_type=pq.question_type,
+                use_voting=use_voting,
+            )
+            return item, res
+
+    results_list = await asyncio.gather(*[_run_one(it) for it in items])
+    wall_s = time.perf_counter() - t_wall0
+
+    for idx, (item, res) in enumerate(results_list, start=1):
         gold = sorted(item["gold"])
         ok = sorted(res.answers) == gold
         correct += int(ok)
@@ -157,10 +168,10 @@ async def eval_dataset(
                 std_tot += 1
         latencies.append(res.latency_ms)
 
-        if not ok or idx <= 10 or idx % 10 == 0:
+        if not ok:
             print(
-                f"  [{'PASS' if ok else 'FAIL'}] {item['id']:4s} ({cat:13s} | {res.consensus:18s}) "
-                f"pred={res.answers} gold={gold} {res.latency_ms/1000:.2f}s",
+                f"  [FAIL] {item['id']:4s} ({cat:14s} | {res.consensus:18s}) "
+                f"pred={res.answers} gold={gold} | reason={res.reasoning[:120]}",
                 flush=True,
             )
         details.append(
@@ -174,6 +185,8 @@ async def eval_dataset(
                 "pred": res.answers,
                 "gold": gold,
                 "pass": ok,
+                "reasoning": res.reasoning[:260],
+                "calc_output": res.calc_output[:200],
                 "latency_ms": res.latency_ms,
             }
         )
@@ -197,6 +210,7 @@ async def eval_dataset(
         "json_valid_pct": round(100.0 * json_ok / max(1, len(items)), 2),
         "avg_latency_s": round(avg_s, 2),
         "p95_latency_s": round(p95_s, 2),
+        "wall_time_s": round(wall_s, 1),
         "by_category": {
             k: {"correct": v[0], "total": v[1], "acc": round(100.0 * v[0] / max(1, v[1]), 1)}
             for k, v in sorted(cat_stats.items())
@@ -205,9 +219,8 @@ async def eval_dataset(
     }
     print(
         f"==> {tag}: OVERALL={summary['overall_acc']}% ({correct}/{len(items)}) | "
-        f"PUBLIC={summary['public_score']} ({summary['public_acc']}%) | "
-        f"GOLDEN={summary['golden_score']} ({summary['golden_acc']}%) | "
-        f"avg={avg_s:.2f}s p95={p95_s:.2f}s",
+        f"PUB={summary['public_score']} STD={summary['std_score']} HARD={summary['hard_score']} | "
+        f"wall={wall_s:.1f}s avg={avg_s:.2f}s",
         flush=True,
     )
     return summary

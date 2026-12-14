@@ -65,7 +65,9 @@ def main():
 
     img_files = sorted(img_dir.glob("page_*.png"))
     if not img_files:
-        img_files = sorted(img_dir.rglob("page_*.png"))
+        img_files = sorted(img_dir.glob("page_*.webp"))
+    if not img_files:
+        img_files = sorted(img_dir.rglob("page_*.png")) or sorted(img_dir.rglob("page_*.webp"))
     print(f"Total cropped page images found: {len(img_files)}")
 
     selected = set(int(x) for x in args.pages.split(",") if x.strip()) if args.pages else None

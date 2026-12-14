@@ -948,7 +948,7 @@
         document.getElementById('multiCard').classList.remove('hidden');
         document.getElementById('multiBody').innerHTML = keys.map(k => {
           const it = checks[k] || {};
-          const ok = it.correct === true;
+          const ok = it.select === true || it.correct === true;
           return `<tr><td><b>${esc(k)}</b></td><td class="${ok ? 'ok-v' : 'no-v'}">${ok ? '✓ ĐÚNG' : '✗ SAI'}</td><td>${esc(it.reason || '')}</td></tr>`;
         }).join('');
       } else {

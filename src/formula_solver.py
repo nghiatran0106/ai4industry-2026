@@ -39,21 +39,24 @@ def precompute_textbook_formulas(question: str) -> tuple[str, str]:
     lines_out: list[str] = []
     code_lines: list[str] = ["import math"]
 
-    # Extract epsilon (dielectric constant)
+    # Extract epsilon (dielectric constant) — check both accented/Greek and accent-folded text!
     eps = None
-    m_eps = re.search(r"(?:[εϵ]|epsilon|hang so dien moi)[^0-9]{0,12}(\d+(?:[.,]\d+)?)", question, re.I)
+    m_eps = re.search(r"[εϵ]\s*(?:_?r)?\s*(?:=|la|bang|:)?\s*(\d+(?:[.,]\d+)?)", question, re.I)
+    if not m_eps:
+        m_eps = re.search(r"(?:epsilon|hang so dien moi)[^0-9]{0,16}(\d+(?:[.,]\d+)?)", folded, re.I)
     if m_eps:
         eps = _to_float(m_eps.group(1))
     elif "polyethylen" in folded:
         eps = 2.3
 
-    # Extract explicit k factor if given
+    # Extract explicit k factor if given (exclude formula expressions like "k = 1 / sqrt(eps)")
     k_factor = None
-    m_k = re.search(r"\bk\s*[=≈]\s*(\d+(?:[.,]\d+)?)", folded)
-    if m_k:
-        k_factor = _to_float(m_k.group(1))
-    elif eps is not None:
+    if eps is not None:
         k_factor = 1.0 / math.sqrt(eps)
+    else:
+        m_k = re.search(r"\bk\s*[=≈]\s*(\d+(?:[.,]\d+)?)(?!\s*/)", folded)
+        if m_k:
+            k_factor = _to_float(m_k.group(1))
 
     # Extract cable length l (in meters) — strictly exclude velocities like "m/s"!
     length_m = None

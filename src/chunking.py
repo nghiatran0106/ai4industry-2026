@@ -46,6 +46,34 @@ def strip_accents(text: str) -> str:
     return "".join(ch for ch in nfkd if not unicodedata.combining(ch))
 
 
+def _merge_split_table_rows(lines: list[str]) -> list[str]:
+    """Merge multi-line wrapped Markdown table row labels (e.g. col0 continuation with empty trailing cells)."""
+    out: list[str] = []
+    for line in lines:
+        if (
+            out
+            and line.startswith("|")
+            and line.endswith("|")
+            and out[-1].startswith("|")
+            and out[-1].endswith("|")
+            and not re.match(r"^\|\s*[-:]+", out[-1])
+        ):
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            prev_cells = [c.strip() for c in out[-1].strip("|").split("|")]
+            if (
+                len(cells) >= 3
+                and len(cells) == len(prev_cells)
+                and cells[0]
+                and cells[0][0].islower()
+                and all(c == "" for c in cells[1:])
+            ):
+                prev_cells[0] = f"{prev_cells[0]} ({cells[0]})"
+                out[-1] = "| " + " | ".join(prev_cells) + " |"
+                continue
+        out.append(line)
+    return out
+
+
 def clean_ocr_page_text(raw: str) -> str:
     """Normalize OCR/VLM output while strictly preserving Markdown tables, LaTeX, numbers, and terms."""
     text = raw.replace("\r\n", "\n").replace("\r", "\n").strip()
@@ -68,6 +96,7 @@ def clean_ocr_page_text(raw: str) -> str:
         if len(s) == 1 and s in {"|", "!", "~", "-", "_", ".", ",", "`", "'", '"', "\\", "/"}:
             continue
         cleaned_lines.append(s)
+    cleaned_lines = _merge_split_table_rows(cleaned_lines)
     text = "\n".join(cleaned_lines)
     text = re.sub(r"\n{3,}", "\n\n", text)
     text = re.sub(r"([a-zA-ZÀ-ỹ])-\n([a-zà-ỹ])", r"\1\2", text)

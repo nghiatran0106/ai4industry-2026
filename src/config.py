@@ -47,17 +47,17 @@ class Settings:
     # Local OpenAI-compatible LLM server (vLLM running <=7B model offline)
     vllm_base_url: str = os.getenv("VLLM_BASE_URL", "http://vllm:8000/v1")
     vllm_api_key: str = os.getenv("VLLM_API_KEY", "offline-local-key")
-    llm_model: str = os.getenv("LLM_MODEL", "Qwen/Qwen2.5-7B-Instruct")
+    llm_model: str = os.getenv("LLM_MODEL", "Qwen/Qwen3-4B")
     llm_timeout_sec: float = float(os.getenv("LLM_TIMEOUT_SEC", "60.0"))
     llm_temperature: float = float(os.getenv("LLM_TEMPERATURE", "0.0"))
     llm_top_p: float = float(os.getenv("LLM_TOP_P", "0.9"))
     llm_repetition_penalty: float = float(os.getenv("LLM_REPETITION_PENALTY", "1.03"))
     llm_max_tokens: int = int(os.getenv("LLM_MAX_TOKENS", "512"))
 
-    # v3 SOTA Reasoning: Guided JSON (XGrammar) + Logprobs Confidence-Gated Adaptive Voting
-    enable_guided_json: bool = _env_bool("ENABLE_GUIDED_JSON", False)
-    confidence_threshold: float = float(os.getenv("CONFIDENCE_THRESHOLD", "0.85"))
-    enable_self_consistency: bool = _env_bool("ENABLE_SELF_CONSISTENCY", True)
+    # v4 SOTA Reasoning: Guided JSON (XGrammar) + Qwen3 Hybrid Adaptive Thinking
+    enable_guided_json: bool = _env_bool("ENABLE_GUIDED_JSON", True)
+    confidence_threshold: float = float(os.getenv("CONFIDENCE_THRESHOLD", "0.0"))
+    enable_self_consistency: bool = _env_bool("ENABLE_SELF_CONSISTENCY", False)
     consistency_samples: int = int(os.getenv("CONSISTENCY_SAMPLES", "3"))
     enable_parent_expansion: bool = _env_bool("ENABLE_PARENT_EXPANSION", True)
     parent_expand_top_n: int = int(os.getenv("PARENT_EXPAND_TOP_N", "2"))
@@ -72,8 +72,8 @@ class Settings:
     # RAG Hyperparameters
     bm25_top_k: int = int(os.getenv("BM25_TOP_K", "28"))
     dense_top_k: int = int(os.getenv("DENSE_TOP_K", "28"))
-    rerank_candidates: int = int(os.getenv("RERANK_CANDIDATES", "28"))
-    final_top_k: int = int(os.getenv("FINAL_TOP_K", "7"))
+    rerank_candidates: int = int(os.getenv("RERANK_CANDIDATES", "20"))
+    final_top_k: int = int(os.getenv("FINAL_TOP_K", "6"))
     rrf_k: int = int(os.getenv("RRF_K", "60"))
 
     # Server

@@ -119,9 +119,11 @@ class HybridRetriever:
         if self.cfg.enable_dense:
             try:
                 from sentence_transformers import SentenceTransformer
+                import torch
 
                 logger.info("Loading embedding model %s on %s...", self.cfg.embed_model, self.device)
-                self.embed_model = SentenceTransformer(self.cfg.embed_model, device=self.device)
+                st_kwargs = {"model_kwargs": {"torch_dtype": torch.float16}} if self.device == "cuda" else {}
+                self.embed_model = SentenceTransformer(self.cfg.embed_model, device=self.device, **st_kwargs)
                 chunks_hash = hashlib.sha256(self.cfg.chunks_path.read_bytes()).hexdigest()[:16]
                 hash_file = self.cfg.embeddings_path.with_suffix(".sha256")
                 if (
@@ -156,9 +158,14 @@ class HybridRetriever:
         if self.cfg.enable_reranker:
             try:
                 from sentence_transformers import CrossEncoder
+                import torch
 
                 logger.info("Loading reranker %s on %s...", self.cfg.rerank_model, self.device)
-                self.reranker = CrossEncoder(self.cfg.rerank_model, device=self.device, max_length=1024)
+                ce_kwargs = {"automodel_args": {"torch_dtype": torch.float16}} if self.device == "cuda" else {}
+                try:
+                    self.reranker = CrossEncoder(self.cfg.rerank_model, device=self.device, max_length=512, **ce_kwargs)
+                except TypeError:
+                    self.reranker = CrossEncoder(self.cfg.rerank_model, device=self.device, max_length=512)
                 self.reranker_ready = True
                 logger.info("Cross-Encoder reranker ready.")
             except Exception as e:
@@ -199,6 +206,7 @@ class HybridRetriever:
         query: str,
         extra_queries: Iterable[str] = (),
         top_k: int | None = None,
+        use_reranker: bool = True,
     ) -> list[RetrievedChunk]:
         """Multi-query Hybrid RRF + Cross-Encoder Reranking with Parent attachment."""
         k_final = top_k or self.cfg.final_top_k
@@ -232,9 +240,9 @@ class HybridRetriever:
             : self.cfg.rerank_candidates
         ]
 
-        if self.reranker_ready and self.reranker is not None and len(candidate_ids) > 1:
+        if use_reranker and self.reranker_ready and self.reranker is not None and len(candidate_ids) > 1:
             pairs = [(query, self.chunks[idx].search_text) for idx in candidate_ids]
-            ce_scores = self.reranker.predict(pairs, batch_size=16, show_progress_bar=False)
+            ce_scores = self.reranker.predict(pairs, batch_size=32, show_progress_bar=False)
             scored = [
                 self._attach_parent(
                     RetrievedChunk(
@@ -295,14 +303,21 @@ class HybridRetriever:
         if question_type != "multi" or not meaningful_opts:
             return base_hits
 
-        # Ensure every option in multi-choice gets direct evidence coverage
+        # Ensure EVERY option in multi-choice gets direct, undiluted evidence coverage (fast RRF)
         seen_ids = {h.chunk.chunk_id for h in base_hits}
-        merged = list(base_hits)
+        merged = list(base_hits[: max(4, k_target - 1)])
+        seen_ids = {h.chunk.chunk_id for h in merged}
         for _, opt_text in meaningful_opts:
-            opt_hits = self.retrieve(f"{question[:140]} {opt_text}", top_k=2)
-            for oh in opt_hits[:1]:
+            opt_expanded = expand_technical_query(opt_text)
+            extra_opt = [opt_expanded] if opt_expanded else []
+            opt_hits = self.retrieve(opt_text, extra_queries=extra_opt, top_k=2, use_reranker=False)
+            added = 0
+            for oh in opt_hits:
                 if oh.chunk.chunk_id not in seen_ids:
                     seen_ids.add(oh.chunk.chunk_id)
                     merged.append(oh)
+                    added += 1
+                    if added >= 2:
+                        break
 
-        return merged[: k_target + 3]
+        return merged[: k_target + 5]
