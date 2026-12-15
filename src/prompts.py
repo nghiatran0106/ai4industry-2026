@@ -119,3 +119,22 @@ Trả về DUY NHẤT JSON:
 ```json
 {{"reasoning": "Đối chiếu trực tiếp tài liệu để chọn ứng viên đúng", "answers": ["<chữ cái đúng>"], "citations": ["Trang ..."]}}
 ```"""
+
+
+ATOMIC_OPTION_VERIFY_PROMPT = """Bạn đang kiểm tra ĐỘC LẬP DUY NHẤT 1 phương án ({letter}) của một câu hỏi CHỌN NHIỀU ĐÁP ÁN. Trả lời hoàn toàn bằng TIẾNG VIỆT.
+Quy tắc nghiêm ngặt:
+- Đọc kỹ yêu cầu câu hỏi, đặc biệt phát hiện từ PHỦ ĐỊNH ("KHÔNG thuộc", "KHÔNG phải", "SAI", "ngoại trừ"):
+  + Nếu câu hỏi là PHỦ ĐỊNH: chỉ đánh `"select": true` khi phương án ({letter}) THỎA MÃN yêu cầu phủ định (tức là KHÔNG thuộc nhóm nêu trong đề / SAI so với tài liệu). Nếu phương án ({letter}) CÓ thuộc / ĐÚNG thì đánh `"select": false`.
+  + Nếu câu hỏi là KHẲNG ĐỊNH và phương án ({letter}) liệt kê nhiều mục/giao thức: kiểm tra TỪNG mục một trong TÀI LIỆU. CHỈ đánh `"select": true` khi TẤT CẢ các mục đều đáp ứng yêu cầu đề bài; nếu có dù chỉ 1 mục sai nhóm/mâu thuẫn tài liệu thì `"select": false`.
+- Không được suy diễn ngoài TÀI LIỆU; nếu TÀI LIỆU xác nhận từng mục thuộc đúng nhóm hỏi (kể cả phân loại chung như bus trường / bus cảm biến-chấp hành / bus công nghiệp), hãy kết luận chính xác theo nguyên văn sách.
+
+TÀI LIỆU ĐỐI CHỨNG RIÊNG CHO PHƯƠNG ÁN {letter}:
+{context}
+
+CÂU HỎI GỐC: {question}
+PHƯƠNG ÁN CẦN KIỂM TRA ({letter}): {option_text}
+
+Trả về DUY NHẤT JSON:
+```json
+{{"reasoning": "Kiểm tra ngắn từng mục trong phương án {letter} theo tài liệu (1-2 câu)", "select": true/false, "citations": ["Trang ..."]}}
+```"""

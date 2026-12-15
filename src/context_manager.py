@@ -255,7 +255,7 @@ def pack_smart_context(
             and (has_table_or_math or len(rc.parent_text) <= 1800)
         )
         if should_expand and pdf_p not in seen_pages:
-            body = rc.parent_text[:1900]
+            body = rc.parent_text[:2800]
             tag = "Toàn trang"
             if pdf_p > 0:
                 seen_pages.add(pdf_p)

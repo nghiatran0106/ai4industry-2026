@@ -23,8 +23,8 @@ OCR_PROMPT = (
     "2. Mọi công thức toán học, chỉ số trên/dưới, phân số, căn bậc hai và ký hiệu Hy Lạp phải viết bằng LaTeX chính xác "
     "(VD: $T_S = l / (k \\cdot c)$, $k = 1 / \\sqrt{\\varepsilon}$, $T_B = 1/v$, $G = X^{15} + X^{14} + ...$, $\\mu s$, $\\Omega/m$, $\\Delta R$).\n"
     "3. Mọi bảng biểu phải chuyển thành bảng Markdown chuẩn (`| col1 | col2 |`), giữ đúng 100% số liệu từng ô.\n"
-    "4. Nếu có hình vẽ/sơ đồ (Hình X.Y), giữ nguyên chú thích hình và thêm 1-2 dòng mô tả kỹ thuật ngắn gọn nội dung/nhãn chữ trong sơ đồ trong ngoặc `[Sơ đồ: ...]`.\n"
-    "5. Tuyệt đối không tự bịa thêm kiến thức ngoài trang sách, không thêm lời mở đầu hay giải thích."
+    "4. Nếu có hình vẽ/sơ đồ (Hình X.Y), giữ nguyên chú thích hình và Liệt kê ĐẦY ĐỦ toàn bộ các khối/nhãn chữ/mũi tên từ trên xuống dưới trong sơ đồ đặt trong ngoặc `[Sơ đồ: ...]`.\n"
+    "5. Đọc đầy đủ 100% từ dòng đầu tiên đến dòng cuối cùng của trang sách, tuyệt đối không dừng sớm hay bỏ sót đoạn cuối trang, không tự bịa kiến thức ngoài trang sách."
 )
 
 
@@ -34,6 +34,7 @@ def main():
     parser.add_argument("--out-json", default="/content/book_ocr_vlm.json")
     parser.add_argument("--model", default="auto")
     parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--max-tokens", type=int, default=1800)
     parser.add_argument("--max-side", type=int, default=1280)
     parser.add_argument("--pages", default="", help="Optional comma-separated pdf pages to test")
     args = parser.parse_args()
@@ -96,7 +97,7 @@ def main():
     if quant:
         llm_kwargs["quantization"] = "awq" if major < 8 else quant
     llm = LLM(**llm_kwargs)
-    sampling = SamplingParams(temperature=0.0, max_tokens=1400, repetition_penalty=1.08)
+    sampling = SamplingParams(temperature=0.0, max_tokens=args.max_tokens, repetition_penalty=1.08)
     print(f"Model loaded in {time.time() - t0:.1f}s. Processing {len(todo)} pages in batches of {args.batch_size}...")
 
     t_run = time.time()
