@@ -3,7 +3,7 @@
 # ==============================================================================
 # Huong dan deploy cho BTC (1 service duy nhat, 1 pre-built image tu Docker Hub):
 #   1. Chay: docker compose pull && docker compose up -d
-#   2. Truy cap Web UI qua port 8000 (hoac doi RAG_PORT neu can)
+#   2. Truy cap Web UI qua port 9017 (port BTC cap cho doi Hibiscus Company)
 #   3. Khi cap nhat phien ban moi: docker compose pull && docker compose up -d
 # ==============================================================================
 
@@ -14,8 +14,9 @@ services:
     restart: unless-stopped
     ipc: host
     ports:
-      - "${RAG_PORT:-8000}:8000"
+      - "9017:9017"
     environment:
+      - PORT=9017
       - TEAM_NAME=Hibiscus Company
       - LLM_MODEL=${LLM_MODEL:-Qwen/Qwen3-4B}
       - VLLM_BASE_URL=http://127.0.0.1:8001/v1
@@ -52,7 +53,7 @@ services:
               count: 1
               capabilities: [gpu]
     healthcheck:
-      test: ["CMD-SHELL", "curl -sf http://localhost:8000/api/health || exit 1"]
+      test: ["CMD-SHELL", "curl -sf http://localhost:9017/api/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 10
