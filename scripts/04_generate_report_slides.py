@@ -405,12 +405,12 @@ def build_deck():
     s7 = prs.slides.add_slide(blank)
     add_header(s7, "6. Triển khai Docker Compose & Tối ưu hiệu năng trên NVIDIA L40S", "Chạy Qwen/Qwen3-4B (4.0B BF16) + FP8 KV-Cache + XGrammar, phản hồi ~1.5–3.5 giây/câu", 7)
 
-    add_card(s7, 0.55, 1.3, 6.0, 5.75, title="Kiến trúc Docker Compose (2 Container nội bộ)")
+    add_card(s7, 0.55, 1.3, 6.0, 5.75, title="Kiến trúc Docker Compose (Đóng gói gọn 1 Service / 1 Image)")
     add_bullets(s7, 0.72, 1.9, 5.65, 4.9, [
-        ("Container 1 — ai4i-vllm (vllm/vllm-openai:v0.9.1):", "Chạy Qwen/Qwen3-4B (4.0B tham số — nghiêm ngặt ≤ 7.0B) ở chuẩn bfloat16 nguyên bản, FP8 KV-Cache, XGrammar Guided JSON, Prefix Caching & Chunked Prefill."),
-        ("Container 2 — ai4i-rag-app (Docker Hub :latest):", "FastAPI SSE + Single-Page Match Cockpit (port 8000) + Dual-BM25 + BGE-M3 FP16 + BGE-Reranker FP16 + 271 ảnh WebP trích dẫn PDF gốc + OCR ảnh Tesseract offline."),
-        ("Thông số tối ưu từ Grid-Search thực nghiệm:", "temperature=0.0, top_p=0.9, repetition_penalty=1.03, final_top_k=6, rerank_candidates=20, Hybrid Adaptive Thinking."),
-        ("Cập nhật tức thì cho BTC:", "Chạy `docker compose pull rag-app && docker compose up -d`; trọng số model giữ nguyên trong volume `hf_cache`."),
+        ("1 Service duy nhất — hibiscus-app (tphunghia0106/ai4industry-2026:latest):", "Đóng gói trọn gói từ base vllm/vllm-openai:v0.9.1: chạy nội bộ vLLM (127.0.0.1:8001) + FastAPI RAG Cockpit (0.0.0.0:8000) trong cùng 1 container."),
+        ("Tự động nhận diện GPU (L40S / L4 / A100 / 4090 / T4):", "Entrypoint tự động bật BF16 + FP8 KV-Cache trên SM≥8.9 (L40S), BF16 trên SM≥8.0, FP16 trên SM<8.0 — không lỗi phần cứng."),
+        ("Thông số tối ưu từ Grid-Search thực nghiệm:", "Qwen/Qwen3-4B (4.0B ≤ 7B), temperature=0.0, top_p=0.9, repetition_penalty=1.03, final_top_k=6, Hybrid Adaptive Thinking."),
+        ("Triển khai siêu gọn cho BTC (không cần build):", "Chỉ 1 lệnh `docker compose pull && docker compose up -d`, mở duy nhất 1 port 8000, model cache sẵn trong volume."),
     ], font_size=11.2)
 
     add_card(s7, 6.8, 1.3, 6.0, 2.75, title="Phân bổ VRAM trên GPU NVIDIA L40S (48 GB)", title_color=BLUE)

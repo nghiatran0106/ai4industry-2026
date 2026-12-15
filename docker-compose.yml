@@ -1,52 +1,49 @@
 # ==============================================================================
-# AI4Industry Challenge 2026 — Offline RAG + <=7B LLM Deployment (NVIDIA L40S)
+# AI4Industry Challenge 2026 — Hibiscus Company (Single-Service / Single-Image)
 # ==============================================================================
-# Huong dan deploy cho BTC:
-#   1. Chay: docker-compose pull && docker-compose up -d
+# Huong dan deploy cho BTC (1 service duy nhat, 1 pre-built image tu Docker Hub):
+#   1. Chay: docker compose pull && docker compose up -d
 #   2. Truy cap Web UI qua port 8000 (hoac doi RAG_PORT neu can)
-#   3. Khi cap nhat phien ban moi: docker-compose pull rag-app && docker-compose up -d
+#   3. Khi cap nhat phien ban moi: docker compose pull && docker compose up -d
 # ==============================================================================
 
 services:
-  # ----------------------------------------------------------------------------
-  # Service 1: Local vLLM OpenAI-Compatible Server (<= 7B, BF16, 100% Offline)
-  # ----------------------------------------------------------------------------
-  vllm:
-    image: vllm/vllm-openai:v0.9.1
-    container_name: ai4i-vllm
+  hibiscus-app:
+    image: tphunghia0106/ai4industry-2026:latest
+    container_name: hibiscus-ai4industry-2026
     restart: unless-stopped
     ipc: host
+    ports:
+      - "${RAG_PORT:-8000}:8000"
     environment:
+      - TEAM_NAME=Hibiscus Company
+      - LLM_MODEL=${LLM_MODEL:-Qwen/Qwen3-4B}
+      - VLLM_BASE_URL=http://127.0.0.1:8001/v1
+      - VLLM_API_KEY=offline-local-key
+      - VLLM_GPU_MEMORY_UTILIZATION=0.68
+      - VLLM_MAX_MODEL_LEN=8192
+      - EMBED_MODEL=BAAI/bge-m3
+      - RERANK_MODEL=BAAI/bge-reranker-v2-m3
+      - EMBEDDINGS_PATH=/app/data/index_cache/embeddings.npy
+      - ENABLE_DENSE=1
+      - ENABLE_RERANKER=1
+      - ENABLE_PARENT_EXPANSION=1
+      - ENABLE_SELF_CONSISTENCY=0
+      - ENABLE_GUIDED_JSON=1
+      - CONFIDENCE_THRESHOLD=0.0
+      - LLM_TEMPERATURE=0.0
+      - LLM_TOP_P=0.9
+      - LLM_REPETITION_PENALTY=1.03
+      - RERANK_CANDIDATES=20
+      - FINAL_TOP_K=6
+      - DEVICE=cuda
       - HUGGING_FACE_HUB_TOKEN=${HF_TOKEN:-}
       # Bat HF_HUB_OFFLINE=1 sau khi da cache model trong volume hf_cache
       - HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-0}
       - VLLM_NO_USAGE_STATS=1
-    command:
-      - --model
-      - ${LLM_MODEL:-Qwen/Qwen3-4B}
-      - --dtype
-      - bfloat16
-      - --kv-cache-dtype
-      - fp8
-      - --guided-decoding-backend
-      - xgrammar
-      - --max-model-len
-      - "8192"
-      - --gpu-memory-utilization
-      - "0.72"
-      - --enable-prefix-caching
-      - --enable-chunked-prefill
-      - --enable-auto-tool-choice
-      - --tool-call-parser
-      - hermes
-      - --api-key
-      - offline-local-key
-      - --served-model-name
-      - ${LLM_MODEL:-Qwen/Qwen3-4B}
-      - --port
-      - "8000"
     volumes:
-      - hf_cache:/root/.cache/huggingface
+      - hibiscus_hf_cache:/root/.cache/huggingface
+      - hibiscus_rag_index:/app/data/index_cache
     deploy:
       resources:
         reservations:
@@ -55,69 +52,12 @@ services:
               count: 1
               capabilities: [gpu]
     healthcheck:
-      test: ["CMD-SHELL", "curl -sf http://localhost:8000/health || exit 1"]
-      interval: 15s
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/api/health || exit 1"]
+      interval: 30s
       timeout: 10s
-      retries: 30
-      start_period: 90s
-    networks:
-      - ai4i-net
-
-  # ----------------------------------------------------------------------------
-  # Service 2: Hybrid RAG (Dual-BM25 + BGE-M3 + BGE-Reranker-v2-M3) + Web UI
-  # ----------------------------------------------------------------------------
-  rag-app:
-    # Thay <DOCKERHUB_USERNAME> bang tai khoan Docker Hub cua doi truoc khi nop
-    image: ${RAG_IMAGE:-tphunghia0106/ai4industry-2026:latest}
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: ai4i-rag-app
-    restart: unless-stopped
-    depends_on:
-      vllm:
-        condition: service_started
-    ports:
-      - "${RAG_PORT:-8000}:8000"
-    environment:
-      - VLLM_BASE_URL=http://vllm:8000/v1
-      - VLLM_API_KEY=offline-local-key
-      - LLM_MODEL=${LLM_MODEL:-Qwen/Qwen3-4B}
-      - EMBED_MODEL=BAAI/bge-m3
-      - RERANK_MODEL=BAAI/bge-reranker-v2-m3
-      - EMBEDDINGS_PATH=/app/data/index_cache/embeddings.npy
-      - ENABLE_DENSE=1
-      - ENABLE_RERANKER=1
-      - ENABLE_PARENT_EXPANSION=1
-      - ENABLE_SELF_CONSISTENCY=0
-      - CONSISTENCY_SAMPLES=3
-      - ENABLE_GUIDED_JSON=1
-      - CONFIDENCE_THRESHOLD=0.0
-      - LLM_TEMPERATURE=0.0
-      - LLM_TOP_P=0.9
-      - LLM_REPETITION_PENALTY=1.03
-      - DEVICE=cuda
-      - RERANK_CANDIDATES=20
-      - FINAL_TOP_K=6
-      - HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-0}
-      - TEAM_NAME=${TEAM_NAME:-Hibiscus Company}
-    volumes:
-      - hf_cache:/root/.cache/huggingface
-      - rag_index:/app/data/index_cache
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: 1
-              capabilities: [gpu]
-    networks:
-      - ai4i-net
+      retries: 10
+      start_period: 120s
 
 volumes:
-  hf_cache:
-  rag_index:
-
-networks:
-  ai4i-net:
-    driver: bridge
+  hibiscus_hf_cache:
+  hibiscus_rag_index:

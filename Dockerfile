@@ -1,11 +1,14 @@
-# Production RAG App image for AI4Industry Challenge 2026 (L40S GPU + 100% Offline Runtime)
-FROM pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime
+# ==============================================================================
+# All-in-One Production Image for AI4Industry Challenge 2026 — Hibiscus Company
+# Single Service / Single Image: vLLM v0.9.1 (Qwen3-4B <=7B) + Hybrid RAG + UI
+# ==============================================================================
+FROM vllm/vllm-openai:v0.9.1
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
+    VLLM_NO_USAGE_STATS=1 \
     HF_HOME=/root/.cache/huggingface \
-    TRANSFORMERS_CACHE=/root/.cache/huggingface \
     SENTENCE_TRANSFORMERS_HOME=/root/.cache/huggingface
 
 WORKDIR /app
@@ -18,28 +21,31 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     tesseract-ocr-eng \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Python dependencies (PyTorch CUDA already included in base image)
-COPY requirements.txt /app/requirements.txt
-RUN pip install --upgrade pip && pip install -r /app/requirements.txt
+# Install lightweight RAG packages WITHOUT downgrading vLLM's pinned torch/transformers (Qwen3 support)
+RUN pip install --no-cache-dir \
+    rank-bm25==0.2.2 \
+    python-multipart>=0.0.18 \
+    sentence-transformers>=3.4.1 \
+    httpx>=0.27.0 \
+    && python3 -c "import vllm, transformers, torch, sentence_transformers, rank_bm25, fastapi, uvicorn, httpx, PIL; \
+       from transformers import Qwen3ForCausalLM; \
+       print('SINGLE_IMAGE_OK:', vllm.__version__, transformers.__version__, torch.__version__)"
 
-# Copy source code, pre-processed Knowledge Base index, and cropped original textbook pages (for instant PDF visual citations)
+# Copy application source, 100%-VLM Knowledge Base index (903 chunks + 271 parents),
+# and 271 compact WebP original textbook scans (23.7 MB) for <15ms visual PDF citations
 COPY src /app/src
 COPY scripts /app/scripts
 COPY data/index /app/data/index
 COPY data/page_images /app/data/page_images
 COPY data/sample_questions.docx /app/data/sample_questions.docx
 
-# Optional build-arg to bake BGE-M3 & BGE-Reranker weights directly inside image for zero-network cold start
-ARG PRELOAD_RETRIEVAL_MODELS=0
-RUN if [ "$PRELOAD_RETRIEVAL_MODELS" = "1" ]; then \
-      python -c "from sentence_transformers import SentenceTransformer, CrossEncoder; \
-                 SentenceTransformer('BAAI/bge-m3'); \
-                 CrossEncoder('BAAI/bge-reranker-v2-m3')"; \
-    fi
+RUN chmod +x /app/scripts/entrypoint.sh && mkdir -p /app/data/index_cache
 
 EXPOSE 8000
 
-HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=5 \
-  CMD curl -f http://localhost:8000/api/health || exit 1
+HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --retries=5 \
+  CMD curl -sf http://localhost:8000/api/health || exit 1
 
-CMD ["uvicorn", "src.app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+# Explicitly override vllm/vllm-openai base ENTRYPOINT
+ENTRYPOINT ["/app/scripts/entrypoint.sh"]
+CMD []
