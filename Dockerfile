@@ -21,12 +21,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     tesseract-ocr-eng \
     && rm -rf /var/lib/apt/lists/*
 
-# Install lightweight RAG packages WITHOUT downgrading vLLM's pinned torch/transformers (Qwen3 support)
-RUN pip install --no-cache-dir \
-    rank-bm25==0.2.2 \
-    python-multipart>=0.0.18 \
-    sentence-transformers>=3.4.1 \
-    httpx>=0.27.0 \
+# Install lightweight RAG packages while STRICTLY pinning vLLM's exact torch/transformers versions!
+RUN python3 -c "import transformers, torch; open('/tmp/constraints.txt','w').write(f'transformers=={transformers.__version__}\ntorch=={torch.__version__}\n')" \
+    && pip install --no-cache-dir -c /tmp/constraints.txt \
+       rank-bm25==0.2.2 \
+       sentence-transformers==3.4.1 \
+       python-multipart \
+       httpx \
+    && rm -f /tmp/constraints.txt \
     && python3 -c "import vllm, transformers, torch, sentence_transformers, rank_bm25, fastapi, uvicorn, httpx, PIL; \
        from transformers import Qwen3ForCausalLM; \
        print('SINGLE_IMAGE_OK:', vllm.__version__, transformers.__version__, torch.__version__)"
