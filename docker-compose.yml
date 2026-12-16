@@ -14,9 +14,9 @@ services:
     restart: unless-stopped
     ipc: host
     ports:
-      - "9017:9017"
+      - "9017:8000"
     environment:
-      - PORT=9017
+      - PORT=8000
       - TEAM_NAME=Hibiscus Company
       - LLM_MODEL=${LLM_MODEL:-Qwen/Qwen3-4B}
       - VLLM_BASE_URL=http://127.0.0.1:8001/v1
@@ -53,7 +53,7 @@ services:
               count: 1
               capabilities: [gpu]
     healthcheck:
-      test: ["CMD-SHELL", "curl -sf http://localhost:9017/api/health || exit 1"]
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/api/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 10
