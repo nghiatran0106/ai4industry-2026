@@ -427,6 +427,16 @@ ATOMIC_OPTION_SCHEMA: dict[str, Any] = {
 }
 
 
+def _supports_qwen3_thinking(model_name: str) -> bool:
+    """Return True ONLY for hybrid-thinking Qwen3 checkpoints (not pure Instruct-2507 or Gemma/Nemotron)."""
+    m = model_name.lower()
+    if "qwen3" not in m:
+        return False
+    if "instruct-2507" in m or "instruct_2507" in m:
+        return False
+    return True
+
+
 def _split_option_entities(opt_text: str) -> list[str]:
     """Split compact compound option lists (e.g. 'AS-i, PROFIBUS-PA, SDS') into individual entities for atomic retrieval."""
     s = opt_text.strip()
@@ -520,7 +530,7 @@ class OfflineRAGSolver:
             "max_tokens": max_tokens or 260,
             "stream": True,
         }
-        if "qwen3" in self.cfg.llm_model.lower():
+        if _supports_qwen3_thinking(self.cfg.llm_model):
             payload["chat_template_kwargs"] = {"enable_thinking": enable_thinking}
         headers = {
             "Authorization": f"Bearer {self.cfg.vllm_api_key}",
@@ -572,7 +582,7 @@ class OfflineRAGSolver:
                 "type": "json_schema",
                 "json_schema": {"name": "mcq_response", "schema": json_schema},
             }
-        if "qwen3" in self.cfg.llm_model.lower():
+        if _supports_qwen3_thinking(self.cfg.llm_model):
             payload["chat_template_kwargs"] = {"enable_thinking": enable_thinking}
 
         headers = {
@@ -580,7 +590,20 @@ class OfflineRAGSolver:
             "Content-Type": "application/json",
         }
         client = self._get_client()
-        resp = await client.post(url, json=payload, headers=headers)
+        last_err: Exception | None = None
+        for attempt in range(2):
+            try:
+                resp = await client.post(url, json=payload, headers=headers)
+                break
+            except (httpx.RemoteProtocolError, httpx.ReadError, httpx.ConnectError) as e:
+                last_err = e
+                if attempt == 0:
+                    await asyncio.sleep(0.35)
+                else:
+                    raise
+        else:
+            assert last_err is not None
+            raise last_err
         # Graceful fallback if backend (e.g. Ollama) rejects vLLM-specific extra fields
         if resp.status_code in (400, 422):
             for extra in ("response_format", "guided_json", "repetition_penalty", "logprobs", "chat_template_kwargs"):
@@ -942,24 +965,29 @@ class OfflineRAGSolver:
                 )
 
             elif q_type == "multi":
-                use_think = "qwen3" in self.cfg.llm_model.lower()
-                prompt = MULTI_CHOICE_PROMPT.format(
-                    context=context, question=question, options_block=options_block
-                )
-                if use_think:
-                    prompt += "\n(Suy nghĩ ngắn gọn trong <think> dưới 180 từ để kiểm từng phương án A/B/C/D, đặc biệt chú ý câu phủ định KHÔNG/SAI, rồi xuất DUY NHẤT JSON.)"
-                result_dict, consensus = await self._run_with_voting(
-                    prompt,
-                    context,
-                    question,
-                    options_block,
-                    valid_keys,
-                    q_type,
-                    retrieved,
-                    max_tokens=2400 if use_think else 620,
-                    use_voting=voting_on,
-                    enable_thinking=use_think,
-                )
+                if self.cfg.enable_atomic_multi and len(options) >= 2:
+                    result_dict, consensus = await self._solve_multi_atomic(
+                        question=question, options=options, base_retrieved=retrieved
+                    )
+                else:
+                    use_think = _supports_qwen3_thinking(self.cfg.llm_model)
+                    prompt = MULTI_CHOICE_PROMPT.format(
+                        context=context, question=question, options_block=options_block
+                    )
+                    if use_think:
+                        prompt += "\n(Suy nghĩ ngắn gọn trong <think> dưới 180 từ để kiểm từng phương án A/B/C/D, đặc biệt chú ý câu phủ định KHÔNG/SAI, rồi xuất DUY NHẤT JSON.)"
+                    result_dict, consensus = await self._run_with_voting(
+                        prompt,
+                        context,
+                        question,
+                        options_block,
+                        valid_keys,
+                        q_type,
+                        retrieved,
+                        max_tokens=2400 if use_think else 620,
+                        use_voting=voting_on,
+                        enable_thinking=use_think,
+                    )
 
             elif q_type == "true_false":
                 prompt = TRUE_FALSE_PROMPT.format(
@@ -1150,7 +1178,7 @@ class OfflineRAGSolver:
                 )
                 max_toks = 300
             elif q_type == "multi":
-                use_think = "qwen3" in self.cfg.llm_model.lower()
+                use_think = _supports_qwen3_thinking(self.cfg.llm_model)
                 prompt = MULTI_CHOICE_PROMPT.format(context=context, question=effective_question, options_block=options_block)
                 if use_think:
                     prompt += "\n(Suy nghĩ ngắn gọn trong <think> dưới 180 từ để kiểm từng phương án A/B/C/D, đặc biệt chú ý câu phủ định KHÔNG/SAI, rồi xuất DUY NHẤT JSON.)"

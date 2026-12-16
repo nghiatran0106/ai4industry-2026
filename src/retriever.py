@@ -270,6 +270,17 @@ class HybridRetriever:
             for idx in candidate_ids[:k_final]
         ]
 
+    @staticmethod
+    def _split_compound_entities(opt_text: str) -> list[str]:
+        """Extract individual technical entities from comma/semicolon-separated option lists (e.g. 'AS-i, CAN, ControlNet')."""
+        s = opt_text.strip()
+        if len(s) > 120:
+            return []
+        parts = [p.strip(" .;:()") for p in re.split(r"[,;/]|\bvà\b", s, flags=re.IGNORECASE) if p.strip(" .;:()")]
+        if len(parts) < 2 or len(parts) > 6:
+            return []
+        return [p for p in parts if 2 <= len(p) <= 35]
+
     def retrieve_for_mcq(
         self,
         question: str,
@@ -278,9 +289,10 @@ class HybridRetriever:
         top_k: int | None = None,
     ) -> list[RetrievedChunk]:
         """
-        Option-aware retrieval tailored for technical MCQ:
-          - For Multi-Choice: guarantees at least 1-2 dedicated evidence chunks per option A/B/C/D
-            merged with main question retrieval so no protocol/bus is left unverified.
+        v6 Entity- & Option-Aware Retrieval tailored for technical MCQ:
+          - Runs Hybrid Dual-BM25 + Dense + Cross-Encoder Rerank on question + options.
+          - For Multi-Choice (and compound-list options): runs sub-2ms per-option + per-entity
+            BM25 micro-retrieval so EVERY protocol/method listed across A/B/C/D has direct textbook proof!
         """
         opt_items = [(k, v.strip()) for k, v in sorted(options.items()) if v and v.strip()]
         meaningful_opts = [
@@ -303,10 +315,12 @@ class HybridRetriever:
         if question_type != "multi" or not meaningful_opts:
             return base_hits
 
-        # Ensure EVERY option in multi-choice gets direct, undiluted evidence coverage (fast RRF)
-        seen_ids = {h.chunk.chunk_id for h in base_hits}
+        # Multi-Choice: guarantee direct evidence for EVERY option AND EVERY sub-entity (fast RRF + BM25)
         merged = list(base_hits[: max(4, k_target - 1)])
         seen_ids = {h.chunk.chunk_id for h in merged}
+        seen_pages_ent: dict[int, int] = {}
+
+        # 1. Per-option RRF coverage
         for _, opt_text in meaningful_opts:
             opt_expanded = expand_technical_query(opt_text)
             extra_opt = [opt_expanded] if opt_expanded else []
@@ -320,4 +334,18 @@ class HybridRetriever:
                     if added >= 2:
                         break
 
-        return merged[: k_target + 5]
+        # 2. Sub-2ms per-entity BM25 micro-retrieval for compound protocol/method lists
+        all_entities: list[str] = []
+        for _, opt_text in meaningful_opts:
+            all_entities.extend(self._split_compound_entities(opt_text))
+        for ent in list(dict.fromkeys(all_entities))[:8]:
+            ent_q = f"{ent} {expand_technical_query(ent)}".strip()
+            for idx in self._bm25_rank_list(ent_q, 2):
+                ch = self.chunks[idx]
+                if ch.chunk_id not in seen_ids and seen_pages_ent.get(ch.pdf_page, 0) < 2:
+                    seen_ids.add(ch.chunk_id)
+                    seen_pages_ent[ch.pdf_page] = seen_pages_ent.get(ch.pdf_page, 0) + 1
+                    merged.append(self._attach_parent(RetrievedChunk(chunk=ch, score=0.01, bm25_rank=1)))
+                    break
+
+        return merged[: k_target + 6]

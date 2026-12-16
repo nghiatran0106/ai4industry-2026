@@ -54,8 +54,9 @@ class Settings:
     llm_repetition_penalty: float = float(os.getenv("LLM_REPETITION_PENALTY", "1.03"))
     llm_max_tokens: int = int(os.getenv("LLM_MAX_TOKENS", "512"))
 
-    # v4 SOTA Reasoning: Guided JSON (XGrammar) + Qwen3 Hybrid Adaptive Thinking
+    # v4-v6 SOTA Reasoning: Guided JSON (XGrammar), Hybrid Adaptive Thinking & Atomic Multi A/B
     enable_guided_json: bool = _env_bool("ENABLE_GUIDED_JSON", True)
+    enable_atomic_multi: bool = _env_bool("ENABLE_ATOMIC_MULTI", False)
     confidence_threshold: float = float(os.getenv("CONFIDENCE_THRESHOLD", "0.0"))
     enable_self_consistency: bool = _env_bool("ENABLE_SELF_CONSISTENCY", False)
     consistency_samples: int = int(os.getenv("CONSISTENCY_SAMPLES", "3"))

@@ -288,6 +288,22 @@ def split_paragraphs_with_overlap(text: str, max_chars: int = 850, overlap_chars
     return chunks
 
 
+def _is_non_content_page(pdf_page: int, cleaned: str) -> bool:
+    """Exclude front-matter TOC/List-of-Figures/Preface and back-of-book keyword index from RAG chunks."""
+    if pdf_page <= 15:
+        return True
+    head = strip_accents(cleaned[:180]).lower()
+    if any(k in head for k in ("muc luc", "danh muc hinh ve", "danh muc thuat ngu", "loi noi dau")):
+        return True
+    # Detect back-of-book index pages where most non-empty lines end with page numbers (e.g. "Manchester, 78, 82")
+    lines = [ln.strip() for ln in cleaned.splitlines() if ln.strip()]
+    if len(lines) >= 12:
+        index_like = sum(1 for ln in lines if re.search(r",\s*\d{1,3}(?:\s*,\s*\d{1,3})*\s*$", ln))
+        if index_like / len(lines) >= 0.45:
+            return True
+    return False
+
+
 def build_chunks_and_parents(
     pages: list[dict],
     max_chars: int = 850,
@@ -296,12 +312,13 @@ def build_chunks_and_parents(
 ) -> tuple[list[Chunk], dict[str, dict]]:
     """
     Build Parent-Child contextual index:
+      - Filters out non-content front-matter TOC/List-of-Figures & back-of-book keyword index pages
       - Child chunks (~850 chars) for sharp BM25 + BGE-M3 + Reranker matching
       - Parent records (full cleaned page + header) for rich formula/table expansion at inference time
     """
     chunks: list[Chunk] = []
     parents: dict[str, dict] = {}
-    cur_chapter = "Mở đầu / Mục lục"
+    cur_chapter = "Chương 1: Mở đầu"
     cur_section = ""
 
     for rec in sorted(pages, key=lambda r: r["pdf_page"]):
@@ -309,6 +326,9 @@ def build_chunks_and_parents(
         raw_text = rec.get("text", "") or ""
         cleaned = clean_ocr_page_text(raw_text)
         if len(cleaned) < 25:
+            continue
+
+        if _is_non_content_page(pdf_page, cleaned):
             continue
 
         book_page, cur_chapter, cur_section, body = extract_running_header(
